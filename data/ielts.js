@@ -1,7 +1,9 @@
 // Вкладка IELTS: разговорная практика. Учитель 25.11.2026: после муниципального этапа — разговорная практика, ученица B2, цель C1.
 // Учитель 30.11: урок i1 — «чиловый» урок-разминка целиком: просто болтать, разные кусочки разных тем, рулетка случайных вопросов;
 // без советов, слов, грамматики и оценки; на уроке ничего не печатаем. Её картинки (media/memes/p01…p08) — заставки разделов,
-// «чисто по приколу», как в прошлых уроках; «Picture talk» по мемам она убрала («не интересно»). p08 — в запасе.
+// «чисто по приколу», как в прошлых уроках; «Picture talk» по мемам она убрала («не интересно»).
+// Последний раздел (её просьба 30.11) — настоящий IELTS Speaking, все 3 части: официальный образец ielts.org
+// (source-ielts/ielts-speaking-sample-tasks-2023.pdf) — свежее официального в открытом доступе нет, реальные вопросы экзамена не публикуют.
 // Уроки рисует js/lesson-ui.js (тот же движок, что вкладка Lesson). Шпаргалка — teacher/16-….
 (function () {
   function img(name) { return "media/memes/" + name + ".jpg"; }
@@ -19,7 +21,7 @@
         {
           "stage": "warm-up",
           "title": "Warm-up",
-          "minutes": 7,
+          "minutes": 5,
           "image": img("p01-choose-cake"),
           "imageFull": true,
           "blocks": [
@@ -36,7 +38,7 @@
         {
           "stage": "practice",
           "title": "Roulette",
-          "minutes": 15,
+          "minutes": 10,
           "image": img("p06-where-are-you"),
           "blocks": [
             {
@@ -87,7 +89,7 @@
         {
           "stage": "practice",
           "title": "Just a minute",
-          "minutes": 10,
+          "minutes": 8,
           "blocks": [
             {
               "type": "brief",
@@ -129,7 +131,7 @@
         {
           "stage": "practice",
           "title": "Would you rather",
-          "minutes": 8,
+          "minutes": 7,
           "blocks": [
             {
               "type": "brief",
@@ -164,7 +166,7 @@
         {
           "stage": "production",
           "title": "Devil's advocate",
-          "minutes": 10,
+          "minutes": 8,
           "image": img("p03-deep-talk"),
           "blocks": [
             {
@@ -198,7 +200,7 @@
         {
           "stage": "production",
           "title": "Tell me about it",
-          "minutes": 10,
+          "minutes": 8,
           "blocks": [
             {
               "type": "brief",
@@ -231,6 +233,89 @@
             }
           ],
           "image": img("p07-do-you-speak-english")
+        },
+        {
+          "stage": "production",
+          "title": "IELTS Speaking",
+          "minutes": 14,
+          "image": img("p08-my-vocabulary"),
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "A real IELTS Speaking test",
+              "items": [
+                "Three parts, like in the exam: 11–14 minutes.",
+                "Your teacher is the examiner."
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "Part 1 · Official IELTS sample · ielts.org",
+              "items": [
+                "Questions about you. Answer in 2–3 sentences."
+              ]
+            },
+            {
+              "type": "talk",
+              "items": [
+                "What kind of place is it?",
+                "What’s the most interesting part of your town/village?",
+                "What kind of jobs do the people in your town/village do?",
+                "Would you say it’s a good place to live? (Why?)",
+                "Tell me about the kind of accommodation you live in?",
+                "How long have you lived there?",
+                "What do you like about living there?",
+                "What sort of accommodation would you most like to live in?"
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "Part 2 · Official IELTS sample · ielts.org",
+              "items": [
+                "You have 1 minute to think. Then talk for 1–2 minutes."
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Think: 1 minute"
+            },
+            {
+              "type": "speak",
+              "title": "Describe something you own which is very important to you.",
+              "seconds": 120,
+              "plan": [
+                "You should say: where you got it from",
+                "how long you have had it",
+                "what you use it for",
+                "and explain why it is important to you."
+              ],
+              "phrases": []
+            },
+            {
+              "type": "list",
+              "title": "Rounding off",
+              "items": [
+                "Is it valuable in terms of money?",
+                "Would it be easy to replace?"
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "Part 3 · Official IELTS sample · ielts.org",
+              "items": [
+                "A discussion: bigger questions on the same topic."
+              ]
+            },
+            {
+              "type": "talk",
+              "items": [
+                "What kind of things give status to people in your country?",
+                "Have things changed since your parents’ time?",
+                "Do you think advertising influences what people buy?"
+              ]
+            }
+          ]
         }
       ]
     }

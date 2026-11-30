@@ -65,9 +65,11 @@ class ChillTalk(unittest.TestCase):
     def test_whole_lesson_is_a_warm_up(self):
         self.assertEqual(self.l["date"], "2026-11-30")
         # Учитель 30.11, позже: Picture talk убрать — картинки только заставками разделов.
-        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up"] + list(self.ROUL))
+        # Учитель 30.11, ещё позже: «последним разделом… реальную часть из спикинга IELTS… все 3 задания».
+        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up"] + list(self.ROUL) + ["IELTS Speaking"])
         self.assertEqual(sum(s["minutes"] for s in self.l["steps"]), 60)
         self.assertFalse(any(s.get("home") for s in self.l["steps"]), "домашки нет")
+        self.assertGreaterEqual(self.l["steps"][-1]["minutes"], 11, "настоящий Speaking — 11–14 минут")
         text = json.dumps(self.l, ensure_ascii=False).lower()
         for no in (r"\bband\b", r"\bgrammar\b", r"\bvocabulary\b(?!\.jpg)", r"\btips?\b", r"\bfeedback\b", r"\bexpressions?\b"):
             self.assertNotRegex(text.replace("p08-my-vocabulary", ""), no, "без советов, слов, грамматики и оценки")
@@ -75,7 +77,7 @@ class ChillTalk(unittest.TestCase):
     def test_only_talking_blocks(self):
         for st in self.l["steps"]:
             for b in st["blocks"]:
-                self.assertIn(b["type"], ("brief", "roulette", "timer", "list"), st["title"])
+                self.assertIn(b["type"], ("brief", "roulette", "timer", "list", "talk", "speak"), st["title"])
             html = ielts("i1", self.l["steps"].index(st), expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
             self.assertNotRegex(html, r"<textarea|<input|<select", st["title"])
 
@@ -109,7 +111,7 @@ class ChillTalk(unittest.TestCase):
     def test_old_layout_saved_today_does_not_open_mid_lesson(self):
         old = {"step": {"i1": 7}, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:2:1": {"cur": 99, "seen": "x"}}, "timer": {"key": "i1:3:1", "end": 1}}
         out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
-        self.assertIn("Section 1 of 6", out["html"], "старая позиция прежнего урока сброшена")
+        self.assertIn("Section 1 of 7", out["html"], "старая позиция прежнего урока сброшена")
         self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
         out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 2}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
@@ -136,6 +138,20 @@ class ChillTalk(unittest.TestCase):
         self.assertEqual(len(set(imgs)), len(imgs), "картинки не повторяются")
         self.assertEqual(imgs[0], "media/memes/p01-choose-cake.jpg")
         self.assertRegex(self.l["cover"], r"^media/memes/p0[1-8]-")
+
+    def test_last_section_is_the_official_ielts_speaking_sample(self):
+        sample = re.sub(r"\s+", " ", (ROOT.parent / "source-ielts" / "ielts-speaking-sample-tasks-2023.txt").read_text(encoding="utf-8"))
+        st = self.l["steps"][-1]
+        talks = [b for b in st["blocks"] if b["type"] == "talk"]
+        self.assertEqual(len(talks), 2, "Part 1 и Part 3")
+        card = [b for b in st["blocks"] if b["type"] == "speak"][0]
+        rounding = [b for b in st["blocks"] if b["type"] == "list"][0]["items"]
+        qs = talks[0]["items"] + talks[1]["items"] + rounding + [card["title"].rstrip(".")] + [x.replace("You should say: ", "").rstrip(".") for x in card["plan"]]
+        for q in qs:
+            self.assertIn(q, sample, "дословно из официального образца: " + q)
+        self.assertEqual((len(talks[0]["items"]), len(talks[1]["items"])), (8, 3), "все вопросы образца")
+        self.assertIn("ielts.org", json.dumps(st, ensure_ascii=False))
+        self.assertTrue([b for b in st["blocks"] if b["type"] == "timer"], "минута на подготовку к Part 2")
 
     def test_cake_has_no_channel_name(self):
         # Учитель 30.11: «обрежь… чтобы не было нижней части… название канала». Подпись была в нижних ~7% картинки 1100×1100.
