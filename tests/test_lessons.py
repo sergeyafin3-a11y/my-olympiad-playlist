@@ -121,7 +121,8 @@ class Lessons(unittest.TestCase):
         # Картинки — только те, что прислала учитель (media/memes), и каждая где-то стоит.
         # m18 — в запасе: раздел «итог», где она стояла, учитель 27.10 убрала; пойдёт в следующий урок.
         SPARE = {"media/memes/m18-all-good.jpg", "media/memes/m06-succeed.jpg"}
-        files = sorted("media/memes/" + f.name for f in (ROOT / "media" / "memes").glob("*.jpg"))
+        # p01…p08 — её картинки для вкладки IELTS (учитель 30.11), их проверяет tests/test_ielts.py.
+        files = sorted("media/memes/" + f.name for f in (ROOT / "media" / "memes").glob("*.jpg") if not f.name.startswith("p0"))
         self.assertEqual(sorted(set(r["pics"]) | SPARE), files, "каждая картинка учителя — на своём месте")
         # Обложка урока видна только в списке уроков, поэтому может стать и картинкой шага;
         # но внутри урока шаги друг друга не повторяют.

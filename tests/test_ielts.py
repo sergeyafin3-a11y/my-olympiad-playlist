@@ -63,18 +63,48 @@ class SuccessAndAmbition(unittest.TestCase):
         mins = sum(s["minutes"] for s in self.l["steps"] if not s.get("home"))
         self.assertEqual(mins, 60)
 
+    # Учитель 30.11: «лёгкий свободный урок, чисто на говорение… вообще ничего не печатали, не писали… warm-up из Pinterest»,
+    # её картинки — вместо прежних. Правил IELTS и полей для печати на уроке нет; новые слова — угадать и сказать.
     def test_sections_in_order(self):
         self.assertEqual([s["title"] for s in self.l["steps"]],
-                         ["Chat", "How IELTS Speaking works", "Picture talk", "Words", "Upgrade the answer", "Part 2", "Part 3", "Fix it", "Homework"])
+                         ["Warm-up", "Picture talk", "Words", "Part 2", "Part 3", "Say it better", "Feedback", "Homework"])
         hw = self.l["steps"][-1]
         self.assertTrue(hw.get("home"))
         self.assertEqual(hw.get("tries"), 2)
 
-    def test_words_match_has_twelve_expressions_with_valid_keys(self):
-        t = self.tasks["i1-words"]
-        keys = [o["k"] for o in t["opts"]]
-        self.assertEqual(len(t["items"]), 12)
-        self.assertEqual(sorted(it["a"][0] for it in t["items"]), sorted(keys), "каждое значение — ровно одному выражению")
+    def test_nothing_to_type_in_class(self):
+        for i, st in enumerate(self.l["steps"]):
+            if st.get("home"):
+                continue
+            for b in st["blocks"]:
+                self.assertNotIn(b["type"], ("storymap", "writebox", "minitask", "vtable"), "%s: только говорим" % st["title"])
+            html = ielts("i1", i, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+            self.assertNotRegex(html, r"<textarea|<input|<select", st["title"])
+
+    def test_her_pictures_instead_of_the_old_ones(self):
+        imgs = [st.get("image") for st in self.l["steps"] if st.get("image")] + [self.l["cover"]]
+        for st in self.l["steps"]:
+            for b in st["blocks"]:
+                if b["type"] == "pics":
+                    imgs += [x["src"] for x in b["items"]]
+        self.assertGreaterEqual(len(set(imgs)), 8)
+        for src in imgs:
+            self.assertRegex(src, r"^media/memes/p0[1-8]-", "только её новые картинки")
+            self.assertTrue((ROOT / src).exists(), src)
+        self.assertEqual(self.l["steps"][0]["image"], "media/memes/p01-cake.jpg", "warm-up — кусочек торта")
+
+    def test_picture_talk_shows_each_picture_with_a_question(self):
+        k = [j for j, b in enumerate(self.l["steps"][1]["blocks"]) if b["type"] == "pics"][0]
+        b = self.l["steps"][1]["blocks"][k]
+        html = ielts("i1", 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        for x in b["items"]:
+            self.assertIn('src="%s"' % x["src"], html)
+            self.assertTrue(x["ask"])
+
+    def test_words_are_guessed_then_shown(self):
+        st = self.l["steps"][2]
+        rev = [b for b in st["blocks"] if b["type"] == "reveal"]
+        self.assertEqual(len(rev), 12, "12 выражений: угадать значение, потом открыть")
 
     def test_homework_hints_do_not_give_the_answer(self):
         t = self.tasks["i1-home"]
