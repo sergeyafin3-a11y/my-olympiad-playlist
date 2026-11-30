@@ -1,7 +1,7 @@
 """Вкладка IELTS: разговорная практика по темам IELTS Speaking (учитель 25.11.2026).
 
 После муниципального этапа — «а-ля репетиционная разговорная практика», одна тема на урок:
-сначала Success and ambition. Урок — тем же движком, что и вкладка Lesson (js/lesson-ui.js),
+сначала Success and ambition, с 30.11 — урок-разминка Talk about anything. Урок — тем же движком, что и вкладка Lesson (js/lesson-ui.js),
 но уроки свои (data/ielts.js) и список свой: олимпиадные уроки там не смешиваются.
 """
 import json
@@ -16,11 +16,13 @@ IELTS_SRC = (ROOT / "data" / "ielts.js").read_text(encoding="utf-8") if (ROOT / 
 
 
 def ielts(lesson_id, step, **kw):
+    # Сброс прежнего варианта урока i1 (i1rev) — только для старых сохранений; по умолчанию сохранение уже новое.
+    kw.setdefault("init", {"i1rev": 2})
     return render_step(lesson_id, step, pre=IELTS_SRC, **kw)
 
 
 def data():
-    out = ielts("l7", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-1'] && window.PRACTICE['ielts-1'].all}")
+    out = ielts("l7", 0, expose="{lessons: window.IELTS}")
     return out["exposed"]
 
 
@@ -62,17 +64,18 @@ class ChillTalk(unittest.TestCase):
 
     def test_whole_lesson_is_a_warm_up(self):
         self.assertEqual(self.l["date"], "2026-11-30")
-        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up", "Picture talk"] + list(self.ROUL))
+        # Учитель 30.11, позже: Picture talk убрать — картинки только заставками разделов.
+        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up"] + list(self.ROUL))
         self.assertEqual(sum(s["minutes"] for s in self.l["steps"]), 60)
         self.assertFalse(any(s.get("home") for s in self.l["steps"]), "домашки нет")
         text = json.dumps(self.l, ensure_ascii=False).lower()
-        for no in ("band", "grammar", "vocabulary:", "tip", "feedback", "expression"):
-            self.assertNotIn(no, text, "без советов, слов, грамматики и оценки: " + no)
+        for no in (r"\bband\b", r"\bgrammar\b", r"\bvocabulary\b(?!\.jpg)", r"\btips?\b", r"\bfeedback\b", r"\bexpressions?\b"):
+            self.assertNotRegex(text.replace("p08-my-vocabulary", ""), no, "без советов, слов, грамматики и оценки")
 
     def test_only_talking_blocks(self):
         for st in self.l["steps"]:
             for b in st["blocks"]:
-                self.assertIn(b["type"], ("brief", "pics", "roulette", "timer", "list"), st["title"])
+                self.assertIn(b["type"], ("brief", "roulette", "timer", "list"), st["title"])
             html = ielts("i1", self.l["steps"].index(st), expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
             self.assertNotRegex(html, r"<textarea|<input|<select", st["title"])
 
@@ -88,28 +91,51 @@ class ChillTalk(unittest.TestCase):
         self.assertGreaterEqual(total, 70)
 
     def test_spin_shows_a_random_question_and_never_repeats_until_all_seen(self):
-        k = [j for j, b in enumerate(self.l["steps"][2]["blocks"]) if b["type"] == "roulette"][0]
-        items = self.l["steps"][2]["blocks"][k]["items"]
-        key = "i1:2:%d" % k
+        k = [j for j, b in enumerate(self.l["steps"][1]["blocks"]) if b["type"] == "roulette"][0]
+        items = self.l["steps"][1]["blocks"][k]["items"]
+        key = "i1:1:%d" % k
         page = "window.App.routes.ielts(['ielts', 'i1'])"
-        before = ielts("i1", 2, expose=page)["exposed"]
+        before = ielts("i1", 1, expose=page)["exposed"]
         self.assertIn('data-lsspin="%s"' % key, before)
         self.assertFalse(any(q in before for q in items), "до первого Spin вопроса нет")
-        out = ielts("i1", 2, events=[["click", "lsspin", key]] * len(items), expose="{html: %s, seen: JSON.parse(localStorage.getItem('olymp-lessons')).games['%s'].seen}" % (page, key))["exposed"]
+        out = ielts("i1", 1, events=[["click", "lsspin", key]] * len(items), expose="{html: %s, seen: JSON.parse(localStorage.getItem('olymp-lessons')).games['%s'].seen}" % (page, key))["exposed"]
         self.assertEqual(sorted(out["seen"]), list(range(len(items))), "за один круг — каждый вопрос ровно раз")
-        self.assertTrue(any(q.replace("'", "&#39;") in out["html"] or q in out["html"] for q in items))
+        self.assertTrue(any(q in out["html"] for q in items))
+        # Проверка PR 90: новый круг после всех вопросов — без повтора подряд.
+        nxt = ielts("i1", 1, events=[["click", "lsspin", key]] * (len(items) + 1),
+                    expose="JSON.parse(localStorage.getItem('olymp-lessons')).games['%s']" % key)["exposed"]
+        self.assertEqual(len(nxt["seen"]), 1, "новый круг")
 
-    def test_her_pictures(self):
-        imgs = [st.get("image") for st in self.l["steps"] if st.get("image")] + [self.l["cover"]]
+    def test_old_layout_saved_today_does_not_open_mid_lesson(self):
+        old = {"step": {"i1": 7}, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:2:1": {"cur": 99, "seen": "x"}}, "timer": {"key": "i1:3:1", "end": 1}}
+        out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
+        self.assertIn("Section 1 of 6", out["html"], "старая позиция прежнего урока сброшена")
+        self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
+        out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 2}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
+
+    def test_spin_restarts_the_timer(self):
+        st = [s for s in self.l["steps"] if s["title"] == "Just a minute"][0]
+        i = self.l["steps"].index(st)
+        k = [j for j, b in enumerate(st["blocks"]) if b["type"] == "roulette"][0]
+        key = "i1:%d:%d" % (i, k)
+        out = ielts("i1", i, events=[["click", "lstimer", key + "t"], ["click", "lsspin", key]], expose="JSON.parse(localStorage.getItem('olymp-lessons')).timer")["exposed"]
+        self.assertIsNone(out, "новая тема — таймер с нуля")
+
+    def test_think_timer_after_the_question(self):
+        st = [s for s in self.l["steps"] if s["title"] == "Tell me about it"][0]
+        types = [b["type"] for b in st["blocks"]]
+        self.assertLess(types.index("roulette"), types.index("timer"), "сначала вопрос, потом минута подумать")
+
+    def test_her_pictures_open_every_section(self):
         for st in self.l["steps"]:
-            for b in st["blocks"]:
-                if b["type"] == "pics":
-                    imgs += [x["src"] for x in b["items"]]
-        self.assertGreaterEqual(len(set(imgs)), 8)
-        for src in imgs:
-            self.assertRegex(src, r"^media/memes/p0[1-8]-")
-            self.assertTrue((ROOT / src).exists(), src)
-        self.assertEqual(self.l["steps"][0]["image"], "media/memes/p01-cake.jpg")
+            self.assertRegex(st.get("image", ""), r"^media/memes/p0[1-8]-", "у каждого раздела — её картинка: " + st["title"])
+            self.assertTrue((ROOT / st["image"]).exists())
+            self.assertNotIn("pics", [b["type"] for b in st["blocks"]], "разговора по мемам нет")
+        imgs = [st["image"] for st in self.l["steps"]]
+        self.assertEqual(len(set(imgs)), len(imgs), "картинки не повторяются")
+        self.assertEqual(imgs[0], "media/memes/p01-cake.jpg")
+        self.assertRegex(self.l["cover"], r"^media/memes/p0[1-8]-")
 
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
