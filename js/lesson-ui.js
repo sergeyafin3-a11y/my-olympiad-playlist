@@ -26,6 +26,14 @@
     if (st.timer && st.timer.key) st.timer.key = mv(st.timer.key);
     st.l6rev = 1; save();
   }
+  // Проверка PR 90: урок IELTS i1 30.11 пересобран целиком — ответы и позиция прежнего варианта («Success and ambition») не подходят.
+  if (st.i1rev !== 2) {
+    Object.keys(st).forEach(function (k) { var o = st[k]; if (!o || typeof o !== "object" || Array.isArray(o)) return;
+      if (k === "step") { delete o.i1; return; }
+      Object.keys(o).forEach(function (x) { if (x.indexOf("i1:") === 0) delete o[x]; }); });
+    if (st.timer && typeof st.timer.key === "string" && st.timer.key.indexOf("i1:") === 0) st.timer = null;
+    st.i1rev = 2; save();
+  }
   // Буквы, напечатанные в настоящем задании урока: "l2:1:1" → {"6": "D"}. Помнятся, пока ходим по шагам.
   if (!st.paper || typeof st.paper !== "object" || Array.isArray(st.paper)) st.paper = {};
   // Записи ученицы в уроке (карта сюжета, свои версии фраз, абзац): "l3:5:1" → {text: "…"}. Помнятся между шагами.
@@ -728,10 +736,15 @@
     }
     if (d.lscheck) { game(d.lscheck).checked = true; stay(); return; }
     if (d.lsspin) {
-      var sg = game(d.lsspin), sn = blockOf(d.lsspin).items.length, seen = sg.seen && sg.seen.length < sn ? sg.seen : [], left = [];
-      for (var si = 0; si < sn; si++) if (seen.indexOf(si) < 0 && si !== sg.cur) left.push(si);
-      if (!left.length) left = [0];
-      sg.cur = left[Math.floor(Math.random() * left.length)]; seen.push(sg.cur); sg.seen = seen; stay(); return;
+      // Испорченное сохранение (не массив, чужие номера) не ломает Spin; новая тема — таймер блока с нуля (проверка PR 90).
+      var sg = game(d.lsspin), sn = blockOf(d.lsspin).items.length, pool = [];
+      var seen = Array.isArray(sg.seen) ? sg.seen.filter(function (x) { return x >= 0 && x < sn; }) : [];
+      if (seen.length >= sn) seen = [];
+      for (var si = 0; si < sn; si++) if (seen.indexOf(si) < 0 && si !== sg.cur) pool.push(si);
+      if (!pool.length) pool = [0];
+      sg.cur = pool[Math.floor(Math.random() * pool.length)]; seen.push(sg.cur); sg.seen = seen;
+      if (st.timer && st.timer.key === d.lsspin + "t") st.timer = null;
+      stay(); return;
     }
     if (d.lstry) {
       var tk = d.lstry, tb = blockOf(tk), tmi = taskById(tb.task), tgm = game(tk), twrong = [];
