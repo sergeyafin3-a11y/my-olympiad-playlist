@@ -20,7 +20,7 @@
           "stage": "warm-up",
           "title": "Warm-up",
           "minutes": 7,
-          "image": img("p01-cake"),
+          "image": img("p01-choose-cake"),
           "imageFull": true,
           "blocks": [
             {
