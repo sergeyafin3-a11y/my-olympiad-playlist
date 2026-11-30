@@ -134,8 +134,18 @@ class ChillTalk(unittest.TestCase):
             self.assertNotIn("pics", [b["type"] for b in st["blocks"]], "разговора по мемам нет")
         imgs = [st["image"] for st in self.l["steps"]]
         self.assertEqual(len(set(imgs)), len(imgs), "картинки не повторяются")
-        self.assertEqual(imgs[0], "media/memes/p01-cake.jpg")
+        self.assertEqual(imgs[0], "media/memes/p01-choose-cake.jpg")
         self.assertRegex(self.l["cover"], r"^media/memes/p0[1-8]-")
+
+    def test_cake_has_no_channel_name(self):
+        # Учитель 30.11: «обрежь… чтобы не было нижней части… название канала». Подпись была в нижних ~7% картинки 1100×1100.
+        d = (ROOT / "media/memes/p01-choose-cake.jpg").read_bytes()
+        i = 2
+        while d[i] == 0xFF and d[i + 1] not in (0xC0, 0xC2):
+            i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+        h, w = int.from_bytes(d[i + 5:i + 7], "big"), int.from_bytes(d[i + 7:i + 9], "big")
+        self.assertEqual(w, 1100)
+        self.assertLessEqual(h, 940, "низ с названием канала обрезан")
 
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
