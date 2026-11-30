@@ -117,7 +117,7 @@
     ".ls-photo{position:relative}",
     ".ls-sticker{position:absolute;left:12px;bottom:12px;transform:rotate(-4deg);padding:6px 12px;border-radius:10px;background:#FFF3B0;color:#111;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35);letter-spacing:.01em}",
     ".ls-meme{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}",
-    ".ls-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}.ls-pics figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.ls-pics img{display:block;width:100%;height:auto}.ls-pics figcaption{padding:10px 12px;font-size:16px;line-height:1.4}",
+    ".ls-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:12px}.ls-pics figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.ls-pics img{display:block;width:100%;height:auto}.ls-pics figcaption{padding:10px 12px;font-size:16px;line-height:1.4}",
     ".ls-meme .row{display:grid;grid-template-columns:72px 1fr;align-items:center;min-height:72px}",
     ".ls-meme .row span{font-size:42px;text-align:center}",
     ".ls-meme .row p{margin:0;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.35}",

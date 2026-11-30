@@ -77,7 +77,8 @@ class SuccessAndAmbition(unittest.TestCase):
             if st.get("home"):
                 continue
             for b in st["blocks"]:
-                self.assertNotIn(b["type"], ("storymap", "writebox", "minitask", "vtable"), "%s: только говорим" % st["title"])
+                # Проверка PR 88: разрешённые блоки, а не запрещённые — кнопки выбора (quiz, sort…) тоже не нужны.
+                self.assertIn(b["type"], ("brief", "list", "pics", "reveal", "timer", "speak", "talk"), "%s: только говорим" % st["title"])
             html = ielts("i1", i, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
             self.assertNotRegex(html, r"<textarea|<input|<select", st["title"])
 
@@ -92,6 +93,8 @@ class SuccessAndAmbition(unittest.TestCase):
             self.assertRegex(src, r"^media/memes/p0[1-8]-", "только её новые картинки")
             self.assertTrue((ROOT / src).exists(), src)
         self.assertEqual(self.l["steps"][0]["image"], "media/memes/p01-cake.jpg", "warm-up — кусочек торта")
+        fb = [st for st in self.l["steps"] if st["title"] == "Feedback"][0]
+        self.assertEqual([b["type"] for b in fb["blocks"]], ["list"], "в Feedback ей делать нечего — без «What to do»")
 
     def test_picture_talk_shows_each_picture_with_a_question(self):
         k = [j for j, b in enumerate(self.l["steps"][1]["blocks"]) if b["type"] == "pics"][0]
@@ -105,6 +108,17 @@ class SuccessAndAmbition(unittest.TestCase):
         st = self.l["steps"][2]
         rev = [b for b in st["blocks"] if b["type"] == "reveal"]
         self.assertEqual(len(rev), 12, "12 выражений: угадать значение, потом открыть")
+        # Проверка PR 88: на уроке — те же 12 выражений, что в домашке.
+        home = [o["t"] for o in self.tasks["i1-home"]["opts"]]
+        labels = [b["label"].split(" · ", 1)[1] for b in rev]
+        for h in home:
+            self.assertTrue(any(h in x for x in labels), h)
+        st = self.l["steps"][1]
+        html = ielts("i1", 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"].replace("&#39;", "'")
+        for b in st["blocks"]:
+            if b["type"] == "pics":
+                for x in b["items"]:
+                    self.assertIn(x["ask"].replace("**", ""), html)
 
     def test_homework_hints_do_not_give_the_answer(self):
         t = self.tasks["i1-home"]

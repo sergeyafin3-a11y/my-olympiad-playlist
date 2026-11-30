@@ -2,7 +2,7 @@
 // «репетиционная разговорная практика», одна тема на урок, «без воды»; ученица B2, цель — C1 и высокий балл IELTS.
 // Учитель 30.11: урок i1 — «лёгкий свободный урок, чисто на говорение… вообще ничего не печатали, не писали», warm-up из Pinterest
 // (её картинки media/memes/p01…p08 вместо прежних мемов), без правил IELTS. Новые слова — угадать значение и открыть, потом сказать о себе.
-// Всё на английском, без пояснений учителю: ключи, образцы ответов и вопросы для разговора — в шпаргалке teacher/15-….
+// Всё на английском, без пояснений учителю: ключи, образцы ответов и вопросы для разговора — в шпаргалке teacher/16-… (15 — к прежнему варианту урока).
 // Уроки рисует js/lesson-ui.js (тот же движок, что вкладка Lesson); задания с проверкой — в PRACTICE["ielts-1"],
 // вкладка Exam этот ключ не показывает.
 (function () {
@@ -44,7 +44,7 @@
   window.IELTS = [
     {
       id: "i1", date: "2026-11-30", title: "Success and ambition", emoji: "🚀", cover: img("p01-cake"),
-      aims: ["🎯 Goal: talk a lot about success — and use 12 new expressions."],
+      aims: ["🎯 Goal: talk freely about success — and use 12 new expressions."],
       steps: [
         {
           stage: "warm-up", title: "Warm-up", minutes: 7, image: img("p01-cake"), imageFull: true,
@@ -61,7 +61,7 @@
               { src: img("p04-pelmany"), ask: "Pel one, pel two… What's the joke? Make your own pun in English." },
               { src: img("p06-where-are-you"), ask: "Why is it funny? Have you ever answered like this?" },
               { src: img("p07-do-you-speak-english"), ask: "When do you feel like this?" },
-              { src: img("p05-how-to-be-happy"), ask: "How to be happy? What would your note say — in English?" }
+              { src: img("p05-how-to-be-happy"), ask: "What would your note say? Say it in English." }
             ] }
           ]
         },
@@ -118,7 +118,7 @@
         {
           stage: "practice", title: "Say it better", minutes: 6,
           blocks: [
-            { type: "brief", title: "Band 6 → band 8", items: ["Read the answer aloud.", "Now say it better: 2 new expressions and 1 structure from the box."] },
+            { type: "brief", title: "Band 6 → band 8", items: ["Read each answer aloud.", "Now say it better: 2 of today's expressions and 1 structure from the box."] },
             { type: "list", title: "🗣️ Band-6 answers", items: [
               "**Is it important to be ambitious?** — Yes, I think it is important. Ambitious people work hard and they get good results. But sometimes it is bad, because they are very tired.",
               "**Does success make people happy?** — I think success makes people happy, but not always. Some successful people are not happy. Money is not everything."
@@ -135,7 +135,7 @@
         {
           stage: "feedback", title: "Feedback", minutes: 5,
           blocks: [
-            { type: "brief", title: "Your teacher's feedback", items: ["3 things you did well.", "3 things to fix.", "3 new words to keep."] }
+            { type: "list", title: "💬 Your teacher's feedback", items: ["3 things you did well.", "3 things to fix.", "3 new words to keep."] }
           ]
         },
         {
