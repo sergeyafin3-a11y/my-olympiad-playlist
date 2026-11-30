@@ -117,6 +117,7 @@
     ".ls-photo{position:relative}",
     ".ls-sticker{position:absolute;left:12px;bottom:12px;transform:rotate(-4deg);padding:6px 12px;border-radius:10px;background:#FFF3B0;color:#111;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35);letter-spacing:.01em}",
     ".ls-meme{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}",
+    ".ls-roul{margin-top:12px;padding:18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}.ls-roul .q{font-size:22px;line-height:1.35;font-weight:700;min-height:60px;margin:0 0 14px}.ls-roul .q.idle{font-weight:400;color:var(--mute)}.ls-roul small{display:block;margin-top:8px;color:var(--mute)}",
     ".ls-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:12px}.ls-pics figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.ls-pics img{display:block;width:100%;height:auto}.ls-pics figcaption{padding:10px 12px;font-size:16px;line-height:1.4}",
     ".ls-meme .row{display:grid;grid-template-columns:72px 1fr;align-items:center;min-height:72px}",
     ".ls-meme .row span{font-size:42px;text-align:center}",
@@ -374,6 +375,13 @@
     if (b.type === "text") return '<p class="ls-text">' + rich(b.text) + '</p>';
     if (b.type === "list") return '<div class="ls-box"><h3>' + esc(b.title) + '</h3><ul class="ls-ol">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
     if (b.type === "steps") return '<div class="ls-box"><h3>📘 ' + esc(b.title) + '</h3><ol class="ls-ol">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol></div>';
+    // Рулетка (учитель 30.11: «рулетка, рандомные вопросы»): Spin — случайный вопрос; пока не прошли все, вопросы не повторяются.
+    if (b.type === "roulette") {
+      var rg = game(key), rq = rg.cur != null ? b.items[rg.cur] : null;
+      return '<div class="ls-roul"><p class="q' + (rq ? '' : ' idle') + '">' + (rq ? rich(rq) : '🎲 Press Spin') + '</p>' +
+        '<button class="bigplay" data-lsspin="' + key + '">🎲 Spin</button><small>' + (rg.seen || []).length + ' / ' + b.items.length + '</small>' +
+        (b.seconds ? block(l, i, k + "t", { type: "timer", minutes: b.seconds / 60, label: "Start talking" }) : '') + '</div>';
+    }
     // Картинки для разговора (учитель 30.11: «warm-up из Pinterest», её мемы): картинка и вопрос к ней, без полей для ответа.
     if (b.type === "pics") return '<div class="ls-pics">' + b.items.map(function (x) { return '<figure><img src="' + esc(x.src) + '" alt="" loading="lazy"><figcaption>💬 ' + rich(x.ask) + '</figcaption></figure>'; }).join("") + '</div>';
     if (b.type === "talk") return '<ol class="ls-talk">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
@@ -719,6 +727,12 @@
       stay(); return;
     }
     if (d.lscheck) { game(d.lscheck).checked = true; stay(); return; }
+    if (d.lsspin) {
+      var sg = game(d.lsspin), sn = blockOf(d.lsspin).items.length, seen = sg.seen && sg.seen.length < sn ? sg.seen : [], left = [];
+      for (var si = 0; si < sn; si++) if (seen.indexOf(si) < 0 && si !== sg.cur) left.push(si);
+      if (!left.length) left = [0];
+      sg.cur = left[Math.floor(Math.random() * left.length)]; seen.push(sg.cur); sg.seen = seen; stay(); return;
+    }
     if (d.lstry) {
       var tk = d.lstry, tb = blockOf(tk), tmi = taskById(tb.task), tgm = game(tk), twrong = [];
       if (!tmi || (tgm.tries || 0) >= 2) return;

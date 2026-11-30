@@ -39,50 +39,67 @@ class IeltsTab(unittest.TestCase):
         self.assertIn('href="#/lesson/l7"', out["lesson"])
         # Проверка PR 87: урок IELTS открывается только во вкладке IELTS, а не под подсвеченной вкладкой Lesson.
         typed = ielts("i1", 0, expose="window.App.routes.lesson(['lesson', 'i1'])")["exposed"]
-        self.assertNotIn("Success and ambition</h1>", typed)
+        self.assertNotIn("Talk about anything</h1>", typed)
 
     def test_lesson_page_leads_back_to_ielts(self):
         out = ielts("i1", 0, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertIn('href="#/ielts"', out)
         self.assertNotIn('href="#/lesson"', out)
-        self.assertIn("Success and ambition", out)
+        self.assertIn("Talk about anything", out)
         last = len(data()["lessons"][0]["steps"]) - 1
         end = ielts("i1", last, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertIn('<a class="ghost" href="#/ielts"', end, "Finish ведёт в список IELTS")
 
 
-class SuccessAndAmbition(unittest.TestCase):
+class ChillTalk(unittest.TestCase):
+    """Учитель 30.11: «сегодня чиловый урок… просто болтать… разные кусочки разных тем… рулетка, рандомные вопросы…
+    не подготовка к IELTS… без советов, слов, грамматики, без оценки… интересно и сложно». Её картинки — warm-up."""
+    ROUL = ("Roulette", "Just a minute", "Would you rather", "Devil's advocate", "Tell me about it")
+
     def setUp(self):
         d = data()
         self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
-        self.tasks = {t["id"]: t for t in d["tasks"]}
 
-    def test_one_goal_and_one_hour(self):
-        self.assertEqual(len(self.l["aims"]), 1)
-        self.assertTrue(self.l["aims"][0].startswith("🎯 Goal:"))
-        mins = sum(s["minutes"] for s in self.l["steps"] if not s.get("home"))
-        self.assertEqual(mins, 60)
+    def test_whole_lesson_is_a_warm_up(self):
+        self.assertEqual(self.l["date"], "2026-11-30")
+        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up", "Picture talk"] + list(self.ROUL))
+        self.assertEqual(sum(s["minutes"] for s in self.l["steps"]), 60)
+        self.assertFalse(any(s.get("home") for s in self.l["steps"]), "домашки нет")
+        text = json.dumps(self.l, ensure_ascii=False).lower()
+        for no in ("band", "grammar", "vocabulary:", "tip", "feedback", "expression"):
+            self.assertNotIn(no, text, "без советов, слов, грамматики и оценки: " + no)
 
-    # Учитель 30.11: «лёгкий свободный урок, чисто на говорение… вообще ничего не печатали, не писали… warm-up из Pinterest»,
-    # её картинки — вместо прежних. Правил IELTS и полей для печати на уроке нет; новые слова — угадать и сказать.
-    def test_sections_in_order(self):
-        self.assertEqual([s["title"] for s in self.l["steps"]],
-                         ["Warm-up", "Picture talk", "Words", "Part 2", "Part 3", "Say it better", "Feedback", "Homework"])
-        hw = self.l["steps"][-1]
-        self.assertTrue(hw.get("home"))
-        self.assertEqual(hw.get("tries"), 2)
-
-    def test_nothing_to_type_in_class(self):
-        for i, st in enumerate(self.l["steps"]):
-            if st.get("home"):
-                continue
+    def test_only_talking_blocks(self):
+        for st in self.l["steps"]:
             for b in st["blocks"]:
-                # Проверка PR 88: разрешённые блоки, а не запрещённые — кнопки выбора (quiz, sort…) тоже не нужны.
-                self.assertIn(b["type"], ("brief", "list", "pics", "reveal", "timer", "speak", "talk"), "%s: только говорим" % st["title"])
-            html = ielts("i1", i, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+                self.assertIn(b["type"], ("brief", "pics", "roulette", "timer", "list"), st["title"])
+            html = ielts("i1", self.l["steps"].index(st), expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
             self.assertNotRegex(html, r"<textarea|<input|<select", st["title"])
 
-    def test_her_pictures_instead_of_the_old_ones(self):
+    def test_roulette_in_every_game_with_many_mixed_questions(self):
+        total = 0
+        for st in self.l["steps"]:
+            if st["title"] in self.ROUL:
+                r = [b for b in st["blocks"] if b["type"] == "roulette"]
+                self.assertEqual(len(r), 1, st["title"])
+                self.assertGreaterEqual(len(r[0]["items"]), 10, st["title"])
+                self.assertEqual(len(set(r[0]["items"])), len(r[0]["items"]), "без повторов")
+                total += len(r[0]["items"])
+        self.assertGreaterEqual(total, 70)
+
+    def test_spin_shows_a_random_question_and_never_repeats_until_all_seen(self):
+        k = [j for j, b in enumerate(self.l["steps"][2]["blocks"]) if b["type"] == "roulette"][0]
+        items = self.l["steps"][2]["blocks"][k]["items"]
+        key = "i1:2:%d" % k
+        page = "window.App.routes.ielts(['ielts', 'i1'])"
+        before = ielts("i1", 2, expose=page)["exposed"]
+        self.assertIn('data-lsspin="%s"' % key, before)
+        self.assertFalse(any(q in before for q in items), "до первого Spin вопроса нет")
+        out = ielts("i1", 2, events=[["click", "lsspin", key]] * len(items), expose="{html: %s, seen: JSON.parse(localStorage.getItem('olymp-lessons')).games['%s'].seen}" % (page, key))["exposed"]
+        self.assertEqual(sorted(out["seen"]), list(range(len(items))), "за один круг — каждый вопрос ровно раз")
+        self.assertTrue(any(q.replace("'", "&#39;") in out["html"] or q in out["html"] for q in items))
+
+    def test_her_pictures(self):
         imgs = [st.get("image") for st in self.l["steps"] if st.get("image")] + [self.l["cover"]]
         for st in self.l["steps"]:
             for b in st["blocks"]:
@@ -90,64 +107,16 @@ class SuccessAndAmbition(unittest.TestCase):
                     imgs += [x["src"] for x in b["items"]]
         self.assertGreaterEqual(len(set(imgs)), 8)
         for src in imgs:
-            self.assertRegex(src, r"^media/memes/p0[1-8]-", "только её новые картинки")
+            self.assertRegex(src, r"^media/memes/p0[1-8]-")
             self.assertTrue((ROOT / src).exists(), src)
-        self.assertEqual(self.l["steps"][0]["image"], "media/memes/p01-cake.jpg", "warm-up — кусочек торта")
-        fb = [st for st in self.l["steps"] if st["title"] == "Feedback"][0]
-        self.assertEqual([b["type"] for b in fb["blocks"]], ["list"], "в Feedback ей делать нечего — без «What to do»")
-
-    def test_picture_talk_shows_each_picture_with_a_question(self):
-        k = [j for j, b in enumerate(self.l["steps"][1]["blocks"]) if b["type"] == "pics"][0]
-        b = self.l["steps"][1]["blocks"][k]
-        html = ielts("i1", 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
-        for x in b["items"]:
-            self.assertIn('src="%s"' % x["src"], html)
-            self.assertTrue(x["ask"])
-
-    def test_words_are_guessed_then_shown(self):
-        st = self.l["steps"][2]
-        rev = [b for b in st["blocks"] if b["type"] == "reveal"]
-        self.assertEqual(len(rev), 12, "12 выражений: угадать значение, потом открыть")
-        # Проверка PR 88: на уроке — те же 12 выражений, что в домашке.
-        home = [o["t"] for o in self.tasks["i1-home"]["opts"]]
-        labels = [b["label"].split(" · ", 1)[1] for b in rev]
-        for h in home:
-            self.assertTrue(any(h in x for x in labels), h)
-        st = self.l["steps"][1]
-        html = ielts("i1", 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"].replace("&#39;", "'")
-        for b in st["blocks"]:
-            if b["type"] == "pics":
-                for x in b["items"]:
-                    self.assertIn(x["ask"].replace("**", ""), html)
-
-    def test_homework_hints_do_not_give_the_answer(self):
-        t = self.tasks["i1-home"]
-        block = [b for b in self.l["steps"][-1]["blocks"] if b["type"] == "minitask"][0]
-        opts = {o["k"]: o["t"] for o in t["opts"]}
-        for it in t["items"]:
-            hint, why = block["help"][str(it["n"])]
-            self.assertNotIn(opts[it["a"][0]].lower(), hint.lower(), it["n"])
-            self.assertTrue(why)
-            self.assertIn("______", it["q"])
+        self.assertEqual(self.l["steps"][0]["image"], "media/memes/p01-cake.jpg")
 
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
             html = ielts("i1", i, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
             self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
-            self.assertNotRegex(html, "[А-Яа-яЁё]", "на экране только английский")
+            self.assertNotRegex(html, "[А-Яа-яЁё]")
             self.assertNotIn("undefined", html)
-
-    def test_homework_two_tries(self):
-        hw = len(self.l["steps"]) - 1
-        k = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "minitask"][0]
-        key = "i1:%d:%d" % (hw, k)
-        page = "window.App.routes.ielts(['ielts', 'i1'])"
-        wrong = [["type", "lmsel", "%s:%d" % (key, n), "A"] for n in range(8)]  # «A» не подходит ни к одному пропуску
-        first = ielts("i1", hw, events=wrong + [["click", "lstry", key]], expose=page)["exposed"]
-        self.assertEqual(first.count('class="why hint"'), 8, "первая ошибка — подсказка")
-        self.assertNotIn("✗ Answer", first, "ответа после первой попытки нет")
-        second = ielts("i1", hw, events=wrong + [["click", "lstry", key], ["click", "lstry", key]], expose=page)["exposed"]
-        self.assertIn("✗ Answer", second)
 
 
 if __name__ == "__main__":
