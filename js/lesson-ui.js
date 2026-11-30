@@ -117,6 +117,7 @@
     ".ls-photo{position:relative}",
     ".ls-sticker{position:absolute;left:12px;bottom:12px;transform:rotate(-4deg);padding:6px 12px;border-radius:10px;background:#FFF3B0;color:#111;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35);letter-spacing:.01em}",
     ".ls-meme{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}",
+    ".ls-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}.ls-pics figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.ls-pics img{display:block;width:100%;height:auto}.ls-pics figcaption{padding:10px 12px;font-size:16px;line-height:1.4}",
     ".ls-meme .row{display:grid;grid-template-columns:72px 1fr;align-items:center;min-height:72px}",
     ".ls-meme .row span{font-size:42px;text-align:center}",
     ".ls-meme .row p{margin:0;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.35}",
@@ -373,6 +374,8 @@
     if (b.type === "text") return '<p class="ls-text">' + rich(b.text) + '</p>';
     if (b.type === "list") return '<div class="ls-box"><h3>' + esc(b.title) + '</h3><ul class="ls-ol">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
     if (b.type === "steps") return '<div class="ls-box"><h3>📘 ' + esc(b.title) + '</h3><ol class="ls-ol">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol></div>';
+    // Картинки для разговора (учитель 30.11: «warm-up из Pinterest», её мемы): картинка и вопрос к ней, без полей для ответа.
+    if (b.type === "pics") return '<div class="ls-pics">' + b.items.map(function (x) { return '<figure><img src="' + esc(x.src) + '" alt="" loading="lazy"><figcaption>💬 ' + rich(x.ask) + '</figcaption></figure>'; }).join("") + '</div>';
     if (b.type === "talk") return '<ol class="ls-talk">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
     if (b.type === "words") return '<div class="ls-words">' + b.items.map(function (x) { return '<button type="button" data-lsword="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>';
     if (b.type === "hooks") return '<div class="ls-hooks">' + b.items.map(function (x) { return '<div><b>' + esc(x.h) + '</b>' + rich(x.t) + '</div>'; }).join("") + '</div>';
