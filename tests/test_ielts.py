@@ -276,5 +276,118 @@ class Homework(unittest.TestCase):
         self.assertIn("✗ Answer", second)
 
 
+def data2():
+    out = ielts("i2", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-2'] && window.PRACTICE['ielts-2'].all}")
+    return out["exposed"]
+
+
+OFFICIAL_TFNG = "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1"
+
+
+class ReadingLesson(unittest.TestCase):
+    """Урок 7.12: Speaking-разминка + Reading «True / False / Not Given» и «Matching sentence endings».
+    Учитель 5.12: задания как в IELTS, без воды, реальной сложности; официальное задание ielts.org — по ссылке."""
+    TITLES = ["Warm-up", "How it works", "Official task", "Text 1", "Sentence endings", "Discussion", "Homework"]
+
+    def setUp(self):
+        d = data2()
+        self.l = [x for x in d["lessons"] if x["id"] == "i2"][0]
+        self.tasks = {t["id"]: t for t in d["tasks"]}
+        self.pages = "window.App.routes.ielts(['ielts', 'i2'])"
+
+    def blocks(self, title):
+        return [s for s in self.l["steps"] if s["title"] == title][0]["blocks"]
+
+    def test_lesson_shape(self):
+        self.assertEqual(self.l["date"], "2026-12-07")
+        self.assertEqual([s["title"] for s in self.l["steps"]], self.TITLES)
+        self.assertEqual(sum(s["minutes"] for s in self.l["steps"] if not s.get("home")), 60)
+        self.assertEqual(len(self.l["aims"]), 1)
+        self.assertTrue(self.l["aims"][0].startswith("🎯 Goal:"))
+        hw = self.l["steps"][-1]
+        self.assertTrue(hw.get("home"))
+        self.assertEqual(hw.get("tries"), 2)
+
+    def test_listed_in_the_ielts_tab_after_the_first_lesson(self):
+        html = ielts("i2", 0, expose="window.App.routes.ielts(['ielts'])")["exposed"]
+        self.assertIn('href="#/ielts/i1"', html)
+        self.assertIn('href="#/ielts/i2"', html)
+        self.assertNotIn("#/lesson/i2", html)
+
+    def test_task_keys_are_valid(self):
+        for tid in ("i2-tfng", "i2-tfng2"):
+            t = self.tasks[tid]
+            self.assertEqual({o["k"] for o in t["opts"]}, {"T", "F", "NG"})
+            self.assertEqual({it["a"][0] for it in t["items"]}, {"T", "F", "NG"}, tid)
+            self.assertEqual(len(t["items"]), 8, tid)
+            self.assertGreaterEqual(sum(len(x) for x in t["text"]), 1100, "настоящий академический текст, не короткая вставка")
+        e = self.tasks["i2-endings"]
+        self.assertEqual(len(e["opts"]), 8)
+        used = [it["a"][0] for it in e["items"]]
+        self.assertEqual(len(used), 6)
+        self.assertEqual(len(set(used)), 6, "каждое окончание — одному предложению")
+        self.assertEqual(len(set(o["k"] for o in e["opts"]) - set(used)), 2, "два лишних окончания, как в экзамене")
+        w = self.tasks["i2-words"]
+        self.assertEqual(sorted(it["a"][0] for it in w["items"]), sorted(o["k"] for o in w["opts"] if o["k"] not in ("I", "J")))
+
+    def test_sections_use_the_tasks_and_show_the_text(self):
+        names = {"Text 1": "i2-tfng", "Sentence endings": "i2-endings"}
+        for title, tid in names.items():
+            m = [b for b in self.blocks(title) if b["type"] == "minitask"]
+            self.assertEqual([b["task"] for b in m], [tid])
+            self.assertEqual(m[0]["paras"], list(range(len(self.tasks[tid]["text"]))), "текст виден на экране")
+        i = self.l["steps"].index([s for s in self.l["steps"] if s["title"] == "Text 1"][0])
+        html = ielts("i2", i, expose=self.pages)["exposed"]
+        self.assertIn("The sound of the city", html)
+        self.assertLess(html.index("The sound of the city"), html.index("Researchers now treat noise"))
+
+    def test_official_task_is_a_link_that_opens_a_new_tab(self):
+        links = [b for b in self.blocks("Official task") if b["type"] == "links"]
+        self.assertEqual(links[0]["items"][0]["href"], OFFICIAL_TFNG)
+        i = [j for j, s in enumerate(self.l["steps"]) if s["title"] == "Official task"][0]
+        html = ielts("i2", i, expose=self.pages)["exposed"]
+        self.assertRegex(html, r'<a href="https://ielts\.inspera\.com/[^"]*" target="_blank" rel="noopener"')
+        self.assertIn("ielts.org", html)
+
+    def test_warm_up_has_part_1_with_a_lead_in_and_the_mistakes(self):
+        talks = [b for b in self.blocks("Warm-up") if b["type"] == "talk"]
+        self.assertTrue(talks[0]["title"].startswith("Let’s talk about"))
+        self.assertTrue([b for b in self.blocks("Warm-up") if b["type"] == "storymap"], "три ошибки из домашки")
+        part3 = [b for b in self.blocks("Discussion") if b["type"] == "talk"][0]
+        self.assertTrue(part3["title"].startswith("Let’s talk about"))
+        self.assertGreaterEqual(len(part3["items"]), 4)
+
+    def test_every_section_renders_in_english(self):
+        for i in range(len(self.l["steps"])):
+            html = ielts("i2", i, expose=self.pages)["exposed"]
+            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
+            self.assertNotRegex(html, "[А-Яа-яЁё]", "на экране только английский")
+            self.assertNotIn("undefined", html)
+
+    def test_hints_do_not_give_the_answer(self):
+        hw = self.l["steps"][-1]
+        for b in [b for b in hw["blocks"] if b["type"] == "minitask"]:
+            t = self.tasks[b["task"]]
+            opts = {o["k"]: o["t"] for o in t["opts"]}
+            for it in t["items"]:
+                hint, why = b["help"][str(it["n"])]
+                self.assertTrue(why)
+                self.assertNotIn(opts[it["a"][0]].lower(), hint.lower(), (b["task"], it["n"]))
+                if b["task"] == "i2-tfng2":
+                    self.assertNotRegex(hint.lower(), r"\b(true|false|not given)\b", it["n"])
+
+    def test_homework_two_tries(self):
+        hw = len(self.l["steps"]) - 1
+        k = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "minitask"][0]
+        key = "i2:%d:%d" % (hw, k)
+        wrong = [["type", "lmsel", "%s:%d" % (key, n), "T"] for n in range(8)]
+        bad = [n for n, it in enumerate(self.tasks["i2-tfng2"]["items"]) if it["a"][0] != "T"]
+        first = ielts("i2", hw, events=wrong + [["click", "lstry", key]], expose=self.pages)["exposed"]
+        self.assertEqual(first.count('class="why hint"'), len(bad))
+        self.assertNotIn("✗ Answer", first)
+        second = ielts("i2", hw, events=wrong + [["click", "lstry", key], ["click", "lstry", key]], expose=self.pages)["exposed"]
+        self.assertIn("✗ Answer", second)
+
+
 if __name__ == "__main__":
     unittest.main()
