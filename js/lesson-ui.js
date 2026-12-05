@@ -27,12 +27,21 @@
     st.l6rev = 1; save();
   }
   // Проверка PR 90: урок IELTS i1 30.11 пересобран целиком — ответы и позиция прежнего варианта («Success and ambition») не подходят.
-  if (st.i1rev !== 2) {
+  if (st.i1rev == null) {
     Object.keys(st).forEach(function (k) { var o = st[k]; if (!o || typeof o !== "object" || Array.isArray(o)) return;
       if (k === "step") { delete o.i1; return; }
       Object.keys(o).forEach(function (x) { if (x.indexOf("i1:") === 0) delete o[x]; }); });
     if (st.timer && typeof st.timer.key === "string" && st.timer.key.indexOf("i1:") === 0) st.timer = null;
     st.i1rev = 2; save();
+  }
+  // Проверка PR 96: в домашний раздел i1 сверху добавлены «What IELTS is made of» и «How you are scored» — сохранённые ответы переезжают вслед за заданиями.
+  if (st.i1rev === 2) {
+    var mi1 = function (k) { var m = /^i1:7:(\d+)(.*)$/.exec(k), to = m && { 1: 3, 2: 4, 7: 6, 8: 7 }[m[1]]; return to ? "i1:7:" + to + m[2] : k; };
+    Object.keys(st).forEach(function (k) { var o = st[k]; if (k === "step" || !o || typeof o !== "object" || Array.isArray(o)) return;
+      var moved = {}; Object.keys(o).forEach(function (x) { if (mi1(x) !== x) { moved[mi1(x)] = o[x]; delete o[x]; } });
+      Object.keys(moved).forEach(function (x) { o[x] = moved[x]; }); });
+    if (st.timer && typeof st.timer.key === "string") st.timer.key = mi1(st.timer.key);
+    st.i1rev = 3; save();
   }
   // Буквы, напечатанные в настоящем задании урока: "l2:1:1" → {"6": "D"}. Помнятся, пока ходим по шагам.
   if (!st.paper || typeof st.paper !== "object" || Array.isArray(st.paper)) st.paper = {};
@@ -109,6 +118,7 @@
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
     ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
+    ".ls-rec{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.ls-rec h3{font-size:16px;margin-bottom:6px}.ls-rec audio{display:block;width:100%;margin:8px 0}.ls-rec .listen{margin-top:8px}.ls-rec a.ghost{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none}",
     ".ls-talk{margin:10px 0 0;padding-left:22px}.ls-talk li{margin:7px 0;font-size:16px;line-height:1.45}",
     ".ls-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}",
     ".ls-words button{border-radius:999px;padding:5px 12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink)}",
@@ -369,6 +379,60 @@
     h += '<div class="ls-nav">' + (i > 0 ? '<button class="ghost" data-lsgo="' + l.id + ':' + (i - 1) + '">← Back</button>' : '<span></span>') +
       (i < l.steps.length - 1 ? '<button class="bigplay" data-lsgo="' + l.id + ':' + (i + 1) + '">Next: ' + esc(l.steps[i + 1].title) + ' →</button>' : '<a class="ghost" href="' + home(l) + '" style="text-decoration:none">Finish ✓</a>') + '</div>';
     return h + '</div>';
+  }
+
+  // Запись голоса (учитель 5.12.2026: «записывать и отправлять учителю — Speaking»). Сервера нет, как у «Отправить ответ»:
+  // запись в браузере (MediaRecorder), послушать, «Поделиться» телефона или сохранить файлом. Запись живёт, пока открыта страница.
+  var REC = {};
+  function recSupported() { var n = window.navigator; return !!(window.MediaRecorder && n && n.mediaDevices && n.mediaDevices.getUserMedia); }
+  function recExt(mime) { return /mp4/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : "webm"; }
+  function recName(key, mime) { return "ielts-" + key.replace(/:/g, "-") + "." + recExt(mime || ""); }
+  function recBlock(key, b) {
+    var r = REC[key] || {}, h = '<div class="ls-rec"><h3>🎙 ' + esc(b.title) + '</h3>';
+    if (!recSupported()) return h + '<p class="why">Recording is not available in this browser. Record on your phone and send it to your teacher.</p></div>';
+    if (r.state === "wait") return h + '<p class="why">Allow the microphone to start…</p></div>';
+    if (r.state === "rec") return h + '<div class="listen"><button class="bigplay" data-lsrecstop="' + key + '">⏹ Stop</button></div><p class="why">Recording… speak now.</p></div>';
+    if (r.state === "done") {
+      var canShare = typeof navigator !== "undefined" && navigator.share;
+      h += '<audio controls src="' + esc(r.url) + '"></audio>' +
+        (canShare ? '<div class="listen"><button class="bigplay" data-lsrecshare="' + key + '">📤 Send to my teacher</button></div>' : '<p class="why">Save the recording and send the file to your teacher.</p>') +
+        '<a class="ghost" download="' + esc(recName(key, r.mime)) + '" href="' + esc(r.url) + '">⬇ Save the recording</a>' +
+        '<button class="ghost" data-lsrec="' + key + '">↺ Record again</button>' + (r.note ? '<p class="why">' + esc(r.note) + '</p>' : '');
+      return h + '</div>';
+    }
+    return h + '<div class="listen"><button class="bigplay" data-lsrec="' + key + '">🎙 Record my answer</button></div>' +
+      (r.state === "err" ? '<p class="why">The microphone is not available. Allow it in the browser settings and try again.</p>' : '') + '</div>';
+  }
+  // Микрофон гасим, когда уходим из раздела или начинаем другую запись: сама запись остаётся.
+  function recStopAll() { Object.keys(REC).forEach(function (k) { var r = REC[k]; if (r && r.state === "rec" && r.mr) r.mr.stop(); }); }
+  function recStart(key) {
+    var cur = REC[key]; if (cur && (cur.state === "wait" || cur.state === "rec")) return;
+    recStopAll();
+    var got = null, had = cur && cur.state === "done" ? cur : null;
+    REC[key] = { state: "wait" }; stay();
+    window.navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      got = stream;
+      var mr = new window.MediaRecorder(stream), chunks = [];
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var mime = mr.mimeType || "audio/webm", blob = new window.Blob(chunks, { type: mime });
+        if (had && had.url && window.URL) window.URL.revokeObjectURL(had.url);
+        REC[key] = { state: "done", blob: blob, mime: mime, url: window.URL.createObjectURL(blob) }; stay();
+      };
+      mr.start(); REC[key] = { state: "rec", mr: mr }; stay();
+    }).catch(function () {
+      if (got) got.getTracks().forEach(function (t) { t.stop(); });
+      REC[key] = had ? { state: "done", blob: had.blob, mime: had.mime, url: had.url, note: "The microphone is not available. Allow it in the browser settings and try again." } : { state: "err" };
+      stay();
+    });
+  }
+  function recShare(key) {
+    var r = REC[key]; if (!r || !r.blob) return;
+    var f = new window.File([r.blob], recName(key, r.mime), { type: r.mime });
+    var saveNote = function () { r.note = "Sharing is not available here. Press “Save the recording” and send the file."; stay(); };
+    if (navigator.canShare && !navigator.canShare({ files: [f] })) { saveNote(); return; }
+    navigator.share({ files: [f], title: "My speaking answer" }).then(function () {}, function (err) { if (!err || err.name !== "AbortError") saveNote(); });
   }
 
   // Ссылка наружу (официальное задание ielts.org) — в новой вкладке, чтобы урок не потерялся.
@@ -638,6 +702,7 @@
       return '<div class="ls-tot">' + ["a", "b"].map(function (side) { return '<button class="' + (g.side === side ? 'on' : '') + '" data-lstot="' + key + ':' + n + ':' + side + '">' + esc(it[side]) + '</button>'; }).join("") +
         (g.side ? '<div class="ask">💬 ' + esc(it.ask) + '</div>' : '') + '</div>';
     }).join("") + '</div>';
+    if (b.type === "record") return recBlock(key, b);
     if (b.type === "speak") return '<div class="ls-speak"><h3>' + esc(b.title) + '</h3><ol class="ls-ol">' + b.plan.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>' +
       '<div class="ls-words">' + b.phrases.map(function (x) { return '<button type="button" data-lsword="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>' +
       block(l, i, k + "s", { type: "timer", minutes: (b.seconds || 60) / 60, label: "Start talking" }) + '</div>';
@@ -715,12 +780,13 @@
     if (!st.timer) return;
     document.querySelectorAll(".ls-clock").forEach(function (el) { if (el.dataset.key === st.timer.key) el.textContent = left(st.timer.end); });
   }, 1000);
+  window.addEventListener("hashchange", recStopAll);
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[data-lsfrom]");
     if (a) { var m = /^#\/(?:lesson|ielts)\/([^/]+)/.exec(location.hash); st.from = m ? { lesson: m[1] } : null; save(); return; }
     var b = e.target.closest("button"); if (!b) return;
     var d = b.dataset;
-    if (d.lsgo) { var p = d.lsgo.split(":"); st.step[p[0]] = +p[1]; save(); A.render(); window.scrollTo(0, 0); return; }
+    if (d.lsgo) { recStopAll(); var p = d.lsgo.split(":"); st.step[p[0]] = +p[1]; save(); A.render(); window.scrollTo(0, 0); return; }
     if (d.lspick) { var q = d.lspick.split(":"), j = +q.pop(), pk = q.join(":"); if (picked[pk] == null) { picked[pk] = j; stay(); } return; }
     if (d.lstot) { var t3 = d.lstot.split(":"), side = t3.pop(); game(t3.join(":")).side = side; stay(); return; }
     if (d.lsbin) {
@@ -811,6 +877,9 @@
     }
     if (d.lsreset) { games[d.lsreset] = {}; stay(); return; }
     if (d.lsword) { if (A.words && A.words.offer) A.words.offer(d.lsword, "Lesson"); return; }
+    if (d.lsrec) { recStart(d.lsrec); return; }
+    if (d.lsrecstop) { var rr = REC[d.lsrecstop]; if (rr && rr.mr) rr.mr.stop(); return; }
+    if (d.lsrecshare) { recShare(d.lsrecshare); return; }
     if (d.lstimer) { st.timer = { key: d.lstimer, end: Date.now() + (+d.min) * 60000 }; save(); stay(); return; }
   });
   // Буква в настоящем задании: только A–K, заглавная; в пропуске всегда одна буква — новая заменяет старую.

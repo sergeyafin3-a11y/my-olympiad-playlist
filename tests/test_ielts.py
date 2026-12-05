@@ -17,7 +17,7 @@ IELTS_SRC = (ROOT / "data" / "ielts.js").read_text(encoding="utf-8") if (ROOT / 
 
 def ielts(lesson_id, step, **kw):
     # Сброс прежнего варианта урока i1 (i1rev) — только для старых сохранений; по умолчанию сохранение уже новое.
-    kw.setdefault("init", {"i1rev": 2})
+    kw.setdefault("init", {"i1rev": 3})
     return render_step(lesson_id, step, pre=IELTS_SRC, **kw)
 
 
@@ -118,7 +118,7 @@ class ChillTalk(unittest.TestCase):
         out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
         self.assertIn("Section 1 of 8", out["html"], "старая позиция прежнего урока сброшена")
         self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
-        out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 2}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 3}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
 
     def test_spin_restarts_the_timer(self):
@@ -226,16 +226,31 @@ class Homework(unittest.TestCase):
                 self.assertTrue(why, it["n"])
                 self.assertNotIn(opts[it["a"][0]].lower(), hint.lower(), (b["task"], it["n"]))
 
-    def test_speaking_at_home_has_the_lead_ins_and_a_new_card(self):
-        talks = [b for b in self.hw["blocks"] if b["type"] == "talk"]
-        self.assertGreaterEqual(len(talks), 3, "Part 1 (две темы с вводными) и Part 3")
-        for b in talks[:2]:
-            self.assertIn(b["title"], SAMPLE, "вводная — дословно из образца ielts.org")
-        self.assertIn("What kind of place is it?", talks[0]["items"])
-        card = [b for b in self.hw["blocks"] if b["type"] == "speak"][0]
+    def test_speaking_at_home_is_new_not_the_lesson_again(self):
+        # Учитель 5.12: «Part 1 дома — это буквально то, что делали на уроке. Зачем опять?»
+        class_talk = {q for st in self.l["steps"][:-1] for bl in st["blocks"] if bl["type"] == "talk" for q in bl["items"]}
+        home_talk = [bl for bl in self.hw["blocks"] if bl["type"] == "talk"]
+        self.assertTrue(home_talk, "Part 3 дома остаётся")
+        for bl in home_talk:
+            self.assertFalse(class_talk & set(bl["items"]), "вопросы урока дома не повторяются")
+        self.assertFalse([bl for bl in self.hw["blocks"] if bl["type"] == "brief" and "Part 1" in bl["title"]])
+        card = [bl for bl in self.hw["blocks"] if bl["type"] == "speak"][0]
         self.assertNotIn("something you own", card["title"], "карточка новая, не из урока")
-        self.assertTrue([b for b in self.hw["blocks"] if b["type"] == "timer"], "минута на подготовку")
-        self.assertTrue([b for b in self.hw["blocks"] if b["type"] == "brief"])
+        self.assertTrue([bl for bl in self.hw["blocks"] if bl["type"] == "timer"], "минута на подготовку")
+
+    def test_homework_explains_the_exam_before_the_quiz(self):
+        # Учитель 5.12: «сначала объяснение, из чего строится IELTS, а уже потом тест».
+        kinds = [bl["type"] for bl in self.hw["blocks"]]
+        first_task = kinds.index("minitask")
+        self.assertTrue([bl for bl in self.hw["blocks"][:first_task] if bl["type"] == "vtable"], "таблица «из чего состоит IELTS» перед заданиями")
+        text = json.dumps(self.hw["blocks"][:first_task], ensure_ascii=False)
+        for fact in ("Listening", "Reading", "Writing", "Speaking", "30 minutes", "60 minutes", "11–14 minutes", "40 questions",
+                     "150 words", "250 words", "0 to 9", "average", "4 parts", "3 parts", "2 tasks", "40 minutes"):
+            self.assertIn(fact, text, "в объяснении есть факт для теста: " + fact)
+
+    def test_homework_has_voice_recording_for_speaking(self):
+        recs = [bl for bl in self.hw["blocks"] if bl["type"] == "record"]
+        self.assertGreaterEqual(len(recs), 2, "запись Part 2 и Part 3")
 
     def test_homework_renders_in_english(self):
         html = ielts("i1", len(self.l["steps"]) - 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
@@ -282,6 +297,110 @@ def data2():
 
 
 OFFICIAL_TFNG = "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1"
+
+
+REC_STUB = """
+  var navigator = {mediaDevices: {getUserMedia: function(){ window.__gum = (window.__gum || 0) + 1; return {then: function(f){ f({getTracks: function(){ return [{stop: function(){}}]; }}); return {catch: function(){}}; }}; }},
+                   share: function(d){ window.__shared = (window.__shared || []).concat([d.files[0].name]); return {then: function(f){ f(); }}; },
+                   canShare: function(){ return true; }};
+  window.MediaRecorder = function(){ var me = this; this.mimeType = "audio/webm"; this.start = function(){}; this.stop = function(){ window.__stopped = (window.__stopped || 0) + 1; me.ondataavailable({data: {size: 3}}); me.onstop(); }; };
+  var Blob = function(p, o){ this.type = o.type; }; window.Blob = Blob; var File = function(p, n, o){ this.name = n; this.type = o.type; }; window.File = File;
+  var URL = {createObjectURL: function(){ return "blob:fake"; }, revokeObjectURL: function(){}}; window.URL = URL;
+"""
+
+
+class VoiceRecording(unittest.TestCase):
+    """Учитель 5.12: «сделай навык: записывать и отправлять учителю — Speaking». Сервера нет, как у «Отправить ответ»:
+    запись в браузере (MediaRecorder), прослушать, отправить через меню «Поделиться» телефона или сохранить файлом."""
+
+    def setUp(self):
+        d = data()
+        self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
+        self.hw = len(self.l["steps"]) - 1
+        self.k = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "record"][0]
+        self.key = "i1:%d:%d" % (self.hw, self.k)
+        self.page = "window.App.routes.ielts(['ielts', 'i1'])"
+
+    def run_(self, events=(), stub=True, expose=None):
+        return render_step("i1", self.hw, pre=(REC_STUB if stub else "") + IELTS_SRC, init={"i1rev": 3}, events=list(events),
+                           expose=expose or self.page)["exposed"]
+
+    def test_start_button_and_text_are_english(self):
+        html = self.run_()
+        self.assertIn('data-lsrec="%s"' % self.key, html)
+        self.assertIn("Record", html)
+        self.assertNotRegex(html, "[А-Яа-яЁё]")
+
+    def test_no_recorder_in_the_browser_says_so(self):
+        html = self.run_(stub=False)
+        self.assertNotIn('data-lsrec="%s"' % self.key, html)
+        self.assertIn("Recording is not available in this browser", html)
+
+    def test_record_stop_then_listen_send_and_save(self):
+        mid = self.run_([["click", "lsrec", self.key]])
+        self.assertIn('data-lsrecstop="%s"' % self.key, mid)
+        self.assertNotIn('data-lsrec="%s"' % self.key, mid)
+        done = self.run_([["click", "lsrec", self.key], ["click", "lsrecstop", self.key]])
+        self.assertIn('<audio controls src="blob:fake"', done)
+        self.assertIn('data-lsrecshare="%s"' % self.key, done)
+        self.assertIn("📤 Send to my teacher", done)
+        self.assertRegex(done, r'<a class="ghost" download="[^"]+\.webm" href="blob:fake">')
+        self.assertIn('data-lsrec="%s"' % self.key, done, "можно записать заново")
+
+    def test_send_opens_the_share_menu_with_the_file(self):
+        out = self.run_([["click", "lsrec", self.key], ["click", "lsrecstop", self.key], ["click", "lsrecshare", self.key]],
+                        expose="window.__shared")
+        self.assertEqual(len(out), 1)
+        self.assertRegex(out[0], r"^ielts-i1-.*\.webm$")
+
+    def test_each_record_block_keeps_its_own_recording(self):
+        recs = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "record"]
+        k1, k2 = ["i1:%d:%d" % (self.hw, j) for j in recs[:2]]
+        html = self.run_([["click", "lsrec", k1], ["click", "lsrecstop", k1]])
+        self.assertEqual(html.count("<audio"), 1)
+        self.assertIn('data-lsrec="%s"' % k2, html)
+
+    def test_double_tap_starts_one_recording_only(self):
+        out = self.run_([["click", "lsrec", self.key], ["click", "lsrec", self.key]], expose="window.__gum")
+        self.assertEqual(out, 1)
+
+    def test_starting_another_recording_stops_the_first(self):
+        recs = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "record"]
+        k1, k2 = ["i1:%d:%d" % (self.hw, j) for j in recs[:2]]
+        html = self.run_([["click", "lsrec", k1], ["click", "lsrec", k2]])
+        self.assertEqual(html.count("<audio"), 1, "первая записана и остановлена")
+        self.assertIn('data-lsrecstop="%s"' % k2, html)
+
+    def test_leaving_the_section_stops_the_microphone(self):
+        out = self.run_([["click", "lsrec", self.key], ["click", "lsgo", "i1:6"]], expose="window.__stopped")
+        self.assertEqual(out, 1)
+
+    def test_denied_microphone_is_explained_and_can_retry(self):
+        deny = REC_STUB + 'navigator.mediaDevices.getUserMedia = function(){ return {then: function(){ return {catch: function(g){ g(); }}; }}; };'
+        html = render_step("i1", self.hw, pre=deny + IELTS_SRC, init={"i1rev": 3}, events=[["click", "lsrec", self.key]], expose=self.page)["exposed"]
+        self.assertIn("The microphone is not available", html)
+        self.assertIn('data-lsrec="%s"' % self.key, html)
+
+    def test_failed_share_points_to_save(self):
+        bad = REC_STUB + 'navigator.share = function(){ return {then: function(a, b){ b({name: "NotAllowedError"}); }}; };'
+        html = render_step("i1", self.hw, pre=bad + IELTS_SRC, init={"i1rev": 3},
+                           events=[["click", "lsrec", self.key], ["click", "lsrecstop", self.key], ["click", "lsrecshare", self.key]], expose=self.page)["exposed"]
+        self.assertIn("Press “Save the recording”", html)
+        ok = REC_STUB + 'navigator.share = function(){ return {then: function(a, b){ b({name: "AbortError"}); }}; };'
+        html = render_step("i1", self.hw, pre=ok + IELTS_SRC, init={"i1rev": 3},
+                           events=[["click", "lsrec", self.key], ["click", "lsrecstop", self.key], ["click", "lsrecshare", self.key]], expose=self.page)["exposed"]
+        self.assertNotIn("Press “Save the recording”", html, "отмена меню — не ошибка")
+
+    def test_saved_answers_move_with_the_blocks(self):
+        # Проверка PR 96: перед заданиями домашки добавлены два блока — ответы, сохранённые раньше, переезжают вслед за заданиями.
+        init = {"i1rev": 2, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:7:2": {"tries": 2}, "i1:7:2:4": {"v": "x"}, "i1:7:8s": {"x": 1}, "i1:1:1": {"cur": 1}},
+                "picked": {"i1:7:1:0": 4}, "timer": {"key": "i1:7:7", "end": 1}}
+        out = render_step("i1", self.hw, pre=IELTS_SRC, init=init, expose="JSON.parse(localStorage.getItem('olymp-lessons'))")["exposed"]
+        self.assertEqual(sorted(out["games"]), ["i1:1:1", "i1:7:3", "i1:7:4", "i1:7:4:4", "i1:7:7s"])
+        self.assertEqual(out["games"]["i1:7:3"]["first"], 3)
+        self.assertEqual(list(out["picked"]), ["i1:7:3:0"])
+        self.assertEqual(out["timer"]["key"], "i1:7:6")
+        self.assertEqual(out["i1rev"], 3)
 
 
 class ReadingLesson(unittest.TestCase):
