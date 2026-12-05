@@ -244,6 +244,23 @@ class Homework(unittest.TestCase):
         self.assertNotIn("undefined", html)
         self.assertIn("Homework", html)
 
+    def test_tfng_passage_is_on_the_screen(self):
+        # Проверка PR 94: без paras движок не рисует текст, и задание не решить.
+        html = ielts("i1", len(self.l["steps"]) - 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        self.assertIn("IELTS: the basics", html)
+        self.assertIn("jointly owned", html)
+        self.assertLess(html.index("jointly owned"), html.index("IELTS belongs to more than one organisation"))
+
+    def test_tfng_hints_never_name_the_verdict(self):
+        b = [b for b in self.mini() if b["task"] == "i1-tfng"][0]
+        for n, (hint, why) in b["help"].items():
+            self.assertNotRegex(hint.lower(), r"\b(true|false|not given)\b", n)
+
+    def test_format_hints_do_not_name_the_answer_shape(self):
+        b = [b for b in self.mini() if b["task"] == "i1-format"][0]
+        for n in ("6", "7"):
+            self.assertNotRegex(b["help"][n][0].lower(), r"\b(three|two|3|2)\b", n)
+
     def test_two_tries_on_the_format_task(self):
         hw = len(self.l["steps"]) - 1
         k = [j for j, b in enumerate(self.hw["blocks"]) if b["type"] == "minitask"][0]

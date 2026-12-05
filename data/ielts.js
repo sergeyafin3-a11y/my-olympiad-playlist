@@ -37,7 +37,7 @@
       ] },
     { id: "i1-tfng", type: "choice", title: "True / False / Not Given", textTitle: "IELTS: the basics",
       intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).",
-      text: ["IELTS is jointly owned by the British Council, IDP: IELTS Australia and Cambridge University Press & Assessment. It is accepted by thousands of universities and employers around the world and can be taken on paper or on a computer. Candidates choose between two versions: Academic, which is required by most universities, and General Training, which is used for work and migration purposes. The Listening and Speaking tests are identical in both versions, while Reading and Writing differ. Results are reported as band scores from 0 to 9. They are valid for two years, although many institutions ask for a more recent certificate."],
+      text: ["IELTS is jointly owned by the British Council, IDP IELTS and Cambridge University Press & Assessment. It is accepted by thousands of universities and employers around the world and can be taken on paper or on a computer. Candidates choose between two versions: Academic, which is required by most universities, and General Training, which is used for work and migration purposes. The Listening and Speaking tests are identical in both versions, while Reading and Writing differ. Results are reported as band scores from 0 to 9. They are valid for two years, although many institutions ask for a more recent certificate."],
       opts: [{ k: "T", t: "agrees with the text" }, { k: "F", t: "contradicts the text" }, { k: "NG", t: "is not in the text" }],
       items: [
         { n: 1, q: "IELTS belongs to more than one organisation.", a: ["T"] },
@@ -51,13 +51,13 @@
   ] };
 
   var HELP_FORMAT = {
-    1: ["Think about the shortest of the four tests that has questions to answer.", "Listening: 30 minutes, plus extra time to copy answers on paper."],
+    1: ["Think about the test where you listen to recordings.", "Listening: 30 minutes, plus extra time to copy answers on paper."],
     2: ["Count how many recordings or sections you hear.", "Listening has 4 parts."],
     3: ["Reading is longer than Listening. It has three long texts.", "Reading: 60 minutes, and no extra time at the end."],
     4: ["The same number of questions in two different tests.", "Listening and Reading: 40 questions each."],
     5: ["This test is a conversation with an examiner, so it is the shortest.", "Speaking: 11–14 minutes."],
-    6: ["Think: introduction and interview, a long turn, a discussion.", "Speaking has 3 parts."],
-    7: ["Not parts, not texts: a chart or graph, and an essay.", "Writing has 2 tasks."],
+    6: ["Think about how the test is built: it starts with an interview and ends with a discussion.", "Speaking has 3 parts."],
+    7: ["What do you have to produce? A description of a chart or graph, and an essay.", "Writing has 2 tasks."],
     8: ["Task 1 is the shorter one: you describe a graph, chart, table or diagram.", "Task 1: at least 150 words."],
     9: ["Task 2 is the essay. It needs more words than Task 1.", "Task 2: at least 250 words."],
     10: ["Bands go from 0 to the top.", "The highest band is 9."],
@@ -410,7 +410,7 @@
           "blocks": [
             TRIES,
             { "type": "minitask", "title": "The IELTS test", "task": "i1-format", "help": HELP_FORMAT, "items": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "source": "IELTS · Test format" },
-            { "type": "minitask", "title": "True / False / Not Given", "task": "i1-tfng", "help": HELP_TFNG, "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · True / False / Not Given" },
+            { "type": "minitask", "title": "True / False / Not Given", "task": "i1-tfng", "help": HELP_TFNG, "paras": [0], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · True / False / Not Given" },
             {
               "type": "brief",
               "title": "Speaking Part 1 at home",
