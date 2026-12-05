@@ -485,44 +485,35 @@
           "minutes": 30,
           "tries": 2,
           "blocks": [
+            {
+              "type": "vtable",
+              "title": "📚 What IELTS is made of",
+              "cols": [
+                { "h": "Listening", "lines": ["30 minutes", "4 parts, 40 questions", "You hear each recording once."] },
+                { "h": "Reading", "lines": ["60 minutes", "3 long texts, 40 questions", "No extra time at the end."] },
+                { "h": "Writing", "lines": ["60 minutes, 2 tasks", "Task 1: describe a graph, chart, table or diagram. At least 150 words (about 20 minutes).", "Task 2: an essay. At least 250 words (about 40 minutes)."] },
+                { "h": "Speaking", "lines": ["11–14 minutes", "3 parts: interview, long turn, discussion", "Face to face with an examiner."] }
+              ]
+            },
+            {
+              "type": "list",
+              "title": "⚖️ How you are scored",
+              "items": [
+                "Each skill gets a band score from 0 to 9, in steps of 0.5.",
+                "Your overall band is the average of the four skills.",
+                "Task 2 counts for twice as much as Task 1 in Writing."
+              ]
+            },
             TRIES,
             { "type": "minitask", "title": "The IELTS test", "task": "i1-format", "help": HELP_FORMAT, "items": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "source": "IELTS · Test format" },
             { "type": "minitask", "title": "True / False / Not Given", "task": "i1-tfng", "help": HELP_TFNG, "paras": [0], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · True / False / Not Given" },
             {
               "type": "brief",
-              "title": "Speaking Part 1 at home",
-              "items": [
-                "Record yourself on your phone. Answer in 2–3 sentences. Don’t read.",
-                "Listen once. Write down 3 mistakes you hear."
-              ]
-            },
-            {
-              "type": "talk",
-              "title": "Let’s talk about your home town or village.",
-              "items": [
-                "What kind of place is it?",
-                "What’s the most interesting part of your town/village?",
-                "What kind of jobs do the people in your town/village do?",
-                "Would you say it’s a good place to live? (Why?)"
-              ]
-            },
-            {
-              "type": "talk",
-              "title": "Let’s move on to talk about accommodation.",
-              "start": 5,
-              "items": [
-                "Tell me about the kind of accommodation you live in?",
-                "How long have you lived there?",
-                "What do you like about living there?",
-                "What sort of accommodation would you most like to live in?"
-              ]
-            },
-            {
-              "type": "brief",
               "title": "Speaking Part 2 at home",
               "items": [
                 "Make notes for 1 minute: 5–6 key words, not sentences.",
-                "Speak for 2 minutes. Then do it again, better."
+                "Speak for 2 minutes. Record yourself below.",
+                "Listen once, then send the recording to your teacher."
               ]
             },
             { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
@@ -538,12 +529,13 @@
               ],
               "phrases": []
             },
+            { "type": "record", "title": "Part 2 · Record your answer" },
             {
               "type": "brief",
               "title": "Speaking Part 3 at home",
               "items": [
                 "Answer each question: your opinion, a reason, an example.",
-                "Talk for 30–40 seconds on each."
+                "Talk for 30–40 seconds on each. Record all three answers and send them to your teacher."
               ]
             },
             {
@@ -554,7 +546,8 @@
                 "Do you think tourism does more good than harm to a place?",
                 "How might the way people travel change in the next 20 years?"
               ]
-            }
+            },
+            { "type": "record", "title": "Part 3 · Record your answers" }
           ]
         }
       ]
@@ -665,7 +658,7 @@
             TRIES,
             { "type": "minitask", "title": "True / False / Not Given", "task": "i2-tfng2", "paras": [0, 1, 2, 3], "help": HELP_TFNG2, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · True / False / Not Given" },
             { "type": "minitask", "title": "Words from the texts", "task": "i2-words", "help": HELP_WORDS, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Vocabulary" },
-            { "type": "brief", "title": "Speaking Part 2 at home", "items": ["Make notes for 1 minute: 5–6 key words.", "Speak for 2 minutes. Record yourself.", "Listen once. Write down 3 mistakes you hear."] },
+            { "type": "brief", "title": "Speaking Part 2 at home", "items": ["Make notes for 1 minute: 5–6 key words.", "Speak for 2 minutes. Record yourself below.", "Listen once and send the recording to your teacher. Write down 3 mistakes you hear."] },
             { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
             {
               "type": "speak",
@@ -673,7 +666,8 @@
               "seconds": 120,
               "plan": ["You should say: where it is", "how often you go there", "what you do there", "and explain why it is so peaceful for you."],
               "phrases": []
-            }
+            },
+            { "type": "record", "title": "Part 2 · Record your answer" }
           ]
         }
       ]
