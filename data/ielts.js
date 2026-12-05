@@ -75,6 +75,83 @@
     7: ["Compare with the sentence about Listening and Speaking.", "False: Reading and Writing differ between the versions."]
   };
 
+  // Урок 7.12.2026: Reading — True / False / Not Given и Matching sentence endings. Тексты наши, в стиле IELTS Academic Reading
+  // (официальный образец ielts.org подключён ссылкой). Ключи и места в тексте — в шпаргалке teacher/18-….
+  var TEXT1 = ["For most of human history, the loudest sounds that people heard were thunder and the occasional avalanche. Today, the average city resident lives with a constant background of traffic, construction and amplified music, and researchers increasingly regard noise as a pollutant in its own right. Studies conducted in several European cities suggest that long-term exposure to road noise above 55 decibels is associated with raised blood pressure, although the precise mechanism remains unclear. Some scientists argue that the body interprets unwanted sound as a threat, triggering the release of stress hormones even during sleep, when the individual is unaware of the disturbance.", "The effects on children appear to be particularly worrying. A frequently cited survey of primary schools near a major airport found that pupils in the noisiest classrooms were, on average, several months behind in reading compared with peers at quieter schools. Critics have pointed out, however, that the schools in the noisiest areas also tended to serve poorer communities, which makes it difficult to isolate the effect of noise from other disadvantages.", "Attempts to reduce urban noise have produced mixed results. Quieter road surfaces and electric buses have lowered levels on some streets, but planners note that most complaints from residents concern neighbours rather than traffic. In one northern city, an experiment in which residents were encouraged to report loud sources through a smartphone app led to a significant fall in complaints, yet the council later withdrew funding for the project. A growing number of architects now favour a different approach: instead of removing noise altogether, they design courtyards and parks in which pleasant natural sounds, such as running water, mask the sound of traffic."];
+  var TEXT2 = ["Over the past two decades, the keyboard has largely replaced the pen in classrooms and offices, and many schools now teach typing earlier than cursive handwriting. Advocates of the change point out that typing is faster and that it allows students with poor motor control to produce legible work. Yet a growing body of research suggests that something may be lost.", "In one widely reported experiment, students who took notes by hand during a lecture performed better on conceptual questions a week later than those who typed, even though the typists had recorded considerably more of the lecture. The researchers proposed that, because handwriting is slow, students are forced to summarise ideas in their own words, which deepens understanding. Typists, by contrast, tend to transcribe the lecturer almost word for word, a process that requires little thought. However, a later attempt to repeat the study failed to reproduce the original result, and some psychologists now believe the effect was exaggerated.", "Brain-imaging studies offer another line of evidence. When children draw letters by hand, regions associated with reading become more active than when they simply type the same letters, an observation that has led some educators to argue that handwriting supports early literacy. Nevertheless, scientists caution that these findings are based on small samples, and no one has yet shown that the difference persists into adulthood.", "Few experts, therefore, are calling for the keyboard to be abandoned. Most suggest a balance: handwriting for learning and thinking, typing for producing long documents quickly."];
+  window.PRACTICE["ielts-2"] = { all: [
+    { id: "i2-tfng", type: "choice", title: "True / False / Not Given", textTitle: "The sound of the city",
+      intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).", text: TEXT1,
+      opts: [{ k: "T", t: "agrees with the text" }, { k: "F", t: "contradicts the text" }, { k: "NG", t: "is not in the text" }],
+      items: [
+        { n: 1, q: "Researchers now treat noise as a form of pollution.", a: ["T"] },
+        { n: 2, q: "The way in which road noise raises blood pressure is fully understood.", a: ["F"] },
+        { n: 3, q: "Some scientists think that stress hormones are released only while a person is awake.", a: ["F"] },
+        { n: 4, q: "Pupils in the noisiest classrooms near the airport were, on average, behind in reading.", a: ["T"] },
+        { n: 5, q: "Electric buses are cheaper to run than diesel buses.", a: ["NG"] },
+        { n: 6, q: "Most complaints from residents are about traffic.", a: ["F"] },
+        { n: 7, q: "The smartphone project was stopped because residents stopped using the app.", a: ["NG"] },
+        { n: 8, q: "Some architects want to cover unpleasant sounds rather than remove them.", a: ["T"] }
+      ] },
+    { id: "i2-endings", type: "choice", title: "Matching sentence endings", textTitle: "The sound of the city",
+      intro: "Complete each sentence with the correct ending, A–H. There are two extra endings.", text: TEXT1,
+      opts: [ { k: "A", t: "have lowered noise on some streets." }, { k: "B", t: "reduced complaints but lost its funding." }, { k: "C", t: "is treated by the body as a possible danger." }, { k: "D", t: "are about neighbours, not about traffic." }, { k: "E", t: "pleasant sounds cover the noise of traffic." }, { k: "F", t: "the noisiest schools also served poorer areas." }, { k: "G", t: "cost more than the council had planned." }, { k: "H", t: "caused pupils to stop going to classes." } ],
+      items: [
+        { n: 1, q: "Some scientists believe that unwanted sound", a: ["C"] },
+        { n: 2, q: "The airport survey is difficult to interpret because", a: ["F"] },
+        { n: 3, q: "Quieter road surfaces and electric buses", a: ["A"] },
+        { n: 4, q: "Most complaints from residents", a: ["D"] },
+        { n: 5, q: "The smartphone project in the northern city", a: ["B"] },
+        { n: 6, q: "Some architects now design parks and courtyards in which", a: ["E"] }
+      ] },
+    { id: "i2-tfng2", type: "choice", title: "True / False / Not Given", textTitle: "Pen or keyboard?",
+      intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).", text: TEXT2,
+      opts: [{ k: "T", t: "agrees with the text" }, { k: "F", t: "contradicts the text" }, { k: "NG", t: "is not in the text" }],
+      items: [
+        { n: 1, q: "Many schools now begin teaching typing before cursive handwriting.", a: ["T"] },
+        { n: 2, q: "In the lecture experiment, the students who typed wrote less than those who used pens.", a: ["F"] },
+        { n: 3, q: "The researchers believed that slow writing makes students think about ideas.", a: ["T"] },
+        { n: 4, q: "Every later study has confirmed the result of the note-taking experiment.", a: ["F"] },
+        { n: 5, q: "The brain-imaging studies used large groups of children.", a: ["F"] },
+        { n: 6, q: "Typing is more popular in offices than in schools.", a: ["NG"] },
+        { n: 7, q: "Most experts believe that keyboards should be removed from classrooms.", a: ["F"] },
+        { n: 8, q: "Teaching typing costs schools more than teaching handwriting.", a: ["NG"] }
+      ] },
+    { id: "i2-words", type: "choice", title: "Words from the texts", intro: "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.",
+      opts: [ { k: "A", t: "to write down exactly what you hear" }, { k: "B", t: "a person who publicly supports an idea" }, { k: "C", t: "clear enough to be read" }, { k: "D", t: "to separate one thing from others so you can study it alone" }, { k: "E", t: "to make something seem bigger or more important than it is" }, { k: "F", t: "to continue to exist for a long time" }, { k: "G", t: "to cover a sound so that it is less noticeable" }, { k: "H", t: "considered separately, not as part of something else" }, { k: "I", t: "to remove something completely" }, { k: "J", t: "to make a problem worse" } ],
+      items: [
+        { n: 1, q: "The word “mask” in: “…pleasant natural sounds, such as running water, mask the sound of traffic.”", a: ["G"] },
+        { n: 2, q: "The word “isolate” in: “…which makes it difficult to isolate the effect of noise from other disadvantages.”", a: ["D"] },
+        { n: 3, q: "The word “exaggerated” in: “…some psychologists now believe the effect was exaggerated.”", a: ["E"] },
+        { n: 4, q: "The word “legible” in: “…to produce legible work.”", a: ["C"] },
+        { n: 5, q: "The word “transcribe” in: “Typists, by contrast, tend to transcribe the lecturer almost word for word.”", a: ["A"] },
+        { n: 6, q: "The word “persist” in: “…the difference persists into adulthood.”", a: ["F"] },
+        { n: 7, q: "The word “advocate” in: “Advocates of the change point out that typing is faster…”", a: ["B"] },
+        { n: 8, q: "The phrase “in its own right” in: “…noise as a pollutant in its own right.”", a: ["H"] }
+      ] }
+  ] };
+
+  var HELP_TFNG2 = {
+    1: ["Find the sentence about schools. What do they teach earlier?", "The text says many schools now teach typing earlier than cursive handwriting."],
+    2: ["Compare how much the typists and the pen users wrote down.", "The typists recorded considerably more, so the statement says the opposite."],
+    3: ["Look for the researchers’ explanation of why slow writing helps.", "They proposed that slow handwriting makes students put ideas in their own words, which deepens understanding."],
+    4: ["Look at what happened when the study was repeated.", "A later attempt failed to reproduce the original result, so not every study confirmed it."],
+    5: ["Check the size of the groups in the brain-imaging studies.", "Scientists say the findings are based on small samples."],
+    6: ["Does the text compare offices and schools?", "The text says nothing about where typing is more popular."],
+    7: ["Read the last paragraph. What do most experts suggest?", "Few experts call for the keyboard to be abandoned; most suggest a balance."],
+    8: ["Does the text mention what either skill costs?", "The text says nothing about the cost of teaching either skill."]
+  };
+  var HELP_WORDS = {
+    1: ["Running water and traffic noise: what happens to the traffic noise?", "To mask a sound = to cover it so that it is less noticeable."],
+    2: ["Poverty and noise appear together in the text. What is hard to do with the effect of noise?", "To isolate = to separate one thing from others so you can study it alone."],
+    3: ["A later attempt did not reproduce the result. What do some psychologists then think about the effect?", "To exaggerate = to make something seem bigger or more important than it is."],
+    4: ["Think about handwriting: who must be able to read it?", "Legible = clear enough to be read."],
+    5: ["Typists follow the lecturer almost word for word. What do they do with the words?", "To transcribe = to write down exactly what you hear."],
+    6: ["Will the difference still exist when children grow up?", "To persist = to continue to exist for a long time."],
+    7: ["Who points out that typing is faster?", "An advocate is a person who publicly supports an idea."],
+    8: ["Look at the words before it. Is noise treated as an extra effect of something, or as a problem by itself?", "In its own right = considered separately, not as part of something else."]
+  };
+
   window.IELTS = [
     {
       "id": "i1",
@@ -477,6 +554,125 @@
                 "Do you think tourism does more good than harm to a place?",
                 "How might the way people travel change in the next 20 years?"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "date": "2026-12-07",
+      "title": "Reading: True / False / Not Given",
+      "emoji": "📖",
+      "cover": img("m02-reading"),
+      "aims": [
+        "🎯 Goal: decide True, False or Not Given — and find the proof in the text."
+      ],
+      "steps": [
+        {
+          "stage": "warm-up",
+          "title": "Warm-up",
+          "minutes": 12,
+          "blocks": [
+            { "type": "brief", "title": "Your homework", "items": ["Read your 3 mistakes to your teacher.", "Write each one correctly."] },
+            { "type": "storymap", "fields": [{ "id": "m1", "label": "Mistake 1 → correct version" }, { "id": "m2", "label": "Mistake 2 → correct version" }, { "id": "m3", "label": "Mistake 3 → correct version" }] },
+            { "type": "brief", "title": "Speaking Part 1 · Studies", "items": ["Answer in 2–3 sentences: opinion, reason, example."] },
+            {
+              "type": "talk",
+              "title": "Let’s talk about your studies.",
+              "items": [
+                "What subjects are you studying at the moment?",
+                "Why did you choose those subjects?",
+                "What do you find most difficult about your studies?",
+                "Do you prefer studying alone or with other people? (Why?)"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "presentation",
+          "title": "How it works",
+          "minutes": 5,
+          "image": img("m09-focus"),
+          "blocks": [
+            { "type": "vtable", "title": "📖 True / False / Not Given", "cols": [
+              { "h": "TRUE", "lines": ["The text says the same thing."] },
+              { "h": "FALSE", "lines": ["The text says the opposite."] },
+              { "h": "NOT GIVEN", "lines": ["The text says nothing about it."] }
+            ] },
+            { "type": "list", "title": "🔍 Four steps", "items": [
+              "Read the statement. Underline the key words.",
+              "Find the place in the text.",
+              "Compare the **meaning**, not the words.",
+              "Decide: the same, the opposite, or nothing."
+            ] }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Official task",
+          "minutes": 8,
+          "blocks": [
+            { "type": "brief", "title": "Official sample · ielts.org", "items": ["Open the task and read the text.", "Answer questions 1–3.", "Show your teacher where you found each answer."] },
+            { "type": "links", "title": "📖 Academic Reading", "items": [
+              { "href": "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1", "label": "True / False / Not Given", "note": "Official sample · ielts.org · 3 questions" }
+            ] }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Text 1",
+          "minutes": 14,
+          "image": img("m02-reading"),
+          "blocks": [
+            { "type": "minitask", "title": "True / False / Not Given", "task": "i2-tfng", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · True / False / Not Given" }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Sentence endings",
+          "minutes": 10,
+          "blocks": [
+            { "type": "minitask", "title": "Matching sentence endings", "task": "i2-endings", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6], "source": "IELTS Reading · Matching sentence endings" }
+          ]
+        },
+        {
+          "stage": "production",
+          "title": "Discussion",
+          "minutes": 11,
+          "blocks": [
+            { "type": "brief", "title": "Speaking Part 3 · Noise", "items": ["Answer each question: your opinion, a reason, an example."] },
+            {
+              "type": "talk",
+              "title": "Let’s talk about noise in cities.",
+              "items": [
+                "Is noise a serious problem in your city?",
+                "Why do some people find silence uncomfortable?",
+                "What could governments do to reduce noise in cities?",
+                "Do you think people are less patient with noise than they used to be? (Why?)",
+                "How might cities sound different in fifty years?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "homework",
+          "home": true,
+          "title": "Homework",
+          "minutes": 30,
+          "tries": 2,
+          "blocks": [
+            TRIES,
+            { "type": "minitask", "title": "True / False / Not Given", "task": "i2-tfng2", "paras": [0, 1, 2, 3], "help": HELP_TFNG2, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · True / False / Not Given" },
+            { "type": "minitask", "title": "Words from the texts", "task": "i2-words", "help": HELP_WORDS, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Vocabulary" },
+            { "type": "brief", "title": "Speaking Part 2 at home", "items": ["Make notes for 1 minute: 5–6 key words.", "Speak for 2 minutes. Record yourself.", "Listen once. Write down 3 mistakes you hear."] },
+            { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
+            {
+              "type": "speak",
+              "title": "Describe a place where you go when you want some peace and quiet.",
+              "seconds": 120,
+              "plan": ["You should say: where it is", "how often you go there", "what you do there", "and explain why it is so peaceful for you."],
+              "phrases": []
             }
           ]
         }

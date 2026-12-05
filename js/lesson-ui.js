@@ -371,7 +371,8 @@
     return h + '</div>';
   }
 
-  function linkHTML(x) { return '<a href="' + esc(x.href) + '" data-lsfrom="1">' + esc(x.label) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</a>'; }
+  // Ссылка наружу (официальное задание ielts.org) — в новой вкладке, чтобы урок не потерялся.
+  function linkHTML(x) { return '<a href="' + esc(x.href) + '"' + (/^https?:/.test(x.href) ? ' target="_blank" rel="noopener"' : ' data-lsfrom="1"') + '>' + esc(x.label) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</a>'; }
 
   // Варианты викторины показываем в своём порядке для каждого вопроса: в данных верный — первый,
   // и без перемешивания ответ угадывался бы по месту.
