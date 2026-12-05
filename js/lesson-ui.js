@@ -108,6 +108,7 @@
     ".ls-hooks div{padding:12px 14px;border-radius:12px;background:var(--card);border-left:3px solid var(--c)}",
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
+    ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
     ".ls-talk{margin:10px 0 0;padding-left:22px}.ls-talk li{margin:7px 0;font-size:16px;line-height:1.45}",
     ".ls-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}",
     ".ls-words button{border-radius:999px;padding:5px 12px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink)}",
@@ -392,7 +393,7 @@
     }
     // Картинки для разговора (учитель 30.11: «warm-up из Pinterest», её мемы): картинка и вопрос к ней, без полей для ответа.
     if (b.type === "pics") return '<div class="ls-pics">' + b.items.map(function (x) { return '<figure><img src="' + esc(x.src) + '" alt="" loading="lazy"><figcaption>💬 ' + rich(x.ask) + '</figcaption></figure>'; }).join("") + '</div>';
-    if (b.type === "talk") return '<ol class="ls-talk">' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
+    if (b.type === "talk") return (b.title ? '<p class="ls-talkh">' + esc(b.title) + '</p>' : '') + '<ol class="ls-talk"' + (b.start > 1 ? ' start="' + (b.start | 0) + '"' : '') + '>' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
     if (b.type === "words") return '<div class="ls-words">' + b.items.map(function (x) { return '<button type="button" data-lsword="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>';
     if (b.type === "hooks") return '<div class="ls-hooks">' + b.items.map(function (x) { return '<div><b>' + esc(x.h) + '</b>' + rich(x.t) + '</div>'; }).join("") + '</div>';
     if (b.type === "reveal") return '<details class="ls-box"><summary><b>' + esc(b.label) + '</b></summary><p class="ls-text">' + rich(b.text) + '</p></details>';
