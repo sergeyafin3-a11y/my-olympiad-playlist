@@ -78,7 +78,7 @@
   // Урок 7.12.2026: Reading — True / False / Not Given и Matching sentence endings. Тексты наши, в стиле IELTS Academic Reading
   // (официальный образец ielts.org подключён ссылкой). Ключи и места в тексте — в шпаргалке teacher/18-….
   var TEXT1 = ["For most of human history, the loudest sounds that people heard were thunder and the occasional avalanche. Today, the average city resident lives with a constant background of traffic, construction and amplified music, and researchers increasingly regard noise as a pollutant in its own right. Studies conducted in several European cities suggest that long-term exposure to road noise above 55 decibels is associated with raised blood pressure, although the precise mechanism remains unclear. Some scientists argue that the body interprets unwanted sound as a threat, triggering the release of stress hormones even during sleep, when the individual is unaware of the disturbance.", "The effects on children appear to be particularly worrying. A frequently cited survey of primary schools near a major airport found that pupils in the noisiest classrooms were, on average, several months behind in reading compared with peers at quieter schools. Critics have pointed out, however, that the schools in the noisiest areas also tended to serve poorer communities, which makes it difficult to isolate the effect of noise from other disadvantages.", "Attempts to reduce urban noise have produced mixed results. Quieter road surfaces and electric buses have lowered levels on some streets, but planners note that most complaints from residents concern neighbours rather than traffic. In one northern city, an experiment in which residents were encouraged to report loud sources through a smartphone app led to a significant fall in complaints, yet the council later withdrew funding for the project. A growing number of architects now favour a different approach: instead of removing noise altogether, they design courtyards and parks in which pleasant natural sounds, such as running water, mask the sound of traffic."];
-  var TEXT2 = ["Over the past two decades, the keyboard has largely replaced the pen in classrooms and offices, and many schools now teach typing earlier than cursive handwriting. Advocates of the change point out that typing is faster and that it allows students with poor motor control to produce legible work. Yet a growing body of research suggests that something may be lost.", "In one widely reported experiment, students who took notes by hand during a lecture performed better on conceptual questions a week later than those who typed, even though the typists had recorded considerably more of the lecture. The researchers proposed that, because handwriting is slow, students are forced to summarise ideas in their own words, which deepens understanding. Typists, by contrast, tend to transcribe the lecturer almost word for word, a process that requires little thought. However, a later attempt to repeat the study produced weaker results, and some psychologists now believe the original effect was exaggerated.", "Brain-imaging studies offer another line of evidence. When children draw letters by hand, regions associated with reading become more active than when they simply type the same letters, an observation that has led some educators to argue that handwriting supports early literacy. Nevertheless, scientists caution that these findings are based on small samples, and no one has yet shown that the difference persists into adulthood.", "Few experts, therefore, are calling for the keyboard to be abandoned. Most suggest a balance: handwriting for learning and thinking, typing for producing long documents quickly."];
+  var TEXT2 = ["Over the past two decades, the keyboard has largely replaced the pen in classrooms and offices, and many schools now teach typing earlier than cursive handwriting. Advocates of the change point out that typing is faster and that it allows students with poor motor control to produce legible work. Yet a growing body of research suggests that something may be lost.", "In one widely reported experiment, students who took notes by hand during a lecture performed better on conceptual questions a week later than those who typed, even though the typists had recorded considerably more of the lecture. The researchers proposed that, because handwriting is slow, students are forced to summarise ideas in their own words, which deepens understanding. Typists, by contrast, tend to transcribe the lecturer almost word for word, a process that requires little thought. However, a later attempt to repeat the study failed to reproduce the original result, and some psychologists now believe the effect was exaggerated.", "Brain-imaging studies offer another line of evidence. When children draw letters by hand, regions associated with reading become more active than when they simply type the same letters, an observation that has led some educators to argue that handwriting supports early literacy. Nevertheless, scientists caution that these findings are based on small samples, and no one has yet shown that the difference persists into adulthood.", "Few experts, therefore, are calling for the keyboard to be abandoned. Most suggest a balance: handwriting for learning and thinking, typing for producing long documents quickly."];
   window.PRACTICE["ielts-2"] = { all: [
     { id: "i2-tfng", type: "choice", title: "True / False / Not Given", textTitle: "The sound of the city",
       intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).", text: TEXT1,
@@ -86,7 +86,7 @@
       items: [
         { n: 1, q: "Researchers now treat noise as a form of pollution.", a: ["T"] },
         { n: 2, q: "The way in which road noise raises blood pressure is fully understood.", a: ["F"] },
-        { n: 3, q: "Stress hormones are released only while a person is awake.", a: ["F"] },
+        { n: 3, q: "Some scientists think that stress hormones are released only while a person is awake.", a: ["F"] },
         { n: 4, q: "Pupils in the noisiest classrooms near the airport were, on average, behind in reading.", a: ["T"] },
         { n: 5, q: "Electric buses are cheaper to run than diesel buses.", a: ["NG"] },
         { n: 6, q: "Most complaints from residents are about traffic.", a: ["F"] },
@@ -115,18 +115,18 @@
         { n: 5, q: "The brain-imaging studies used large groups of children.", a: ["F"] },
         { n: 6, q: "Typing is more popular in offices than in schools.", a: ["NG"] },
         { n: 7, q: "Most experts believe that keyboards should be removed from classrooms.", a: ["F"] },
-        { n: 8, q: "Teachers in most countries have already stopped teaching handwriting.", a: ["NG"] }
+        { n: 8, q: "Teaching typing costs schools more than teaching handwriting.", a: ["NG"] }
       ] },
     { id: "i2-words", type: "choice", title: "Words from the texts", intro: "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.",
       opts: [ { k: "A", t: "to write down exactly what you hear" }, { k: "B", t: "a person who publicly supports an idea" }, { k: "C", t: "clear enough to be read" }, { k: "D", t: "to separate one thing from others so you can study it alone" }, { k: "E", t: "to make something seem bigger or more important than it is" }, { k: "F", t: "to continue to exist for a long time" }, { k: "G", t: "to cover a sound so that it is less noticeable" }, { k: "H", t: "considered separately, not as part of something else" }, { k: "I", t: "to remove something completely" }, { k: "J", t: "to make a problem worse" } ],
       items: [
         { n: 1, q: "The word “mask” in: “…pleasant natural sounds, such as running water, mask the sound of traffic.”", a: ["G"] },
-        { n: 2, q: "The word “isolate” in: “…it is difficult to isolate the effect of noise from other disadvantages.”", a: ["D"] },
-        { n: 3, q: "The word “exaggerated” in: “…the original effect was exaggerated.”", a: ["E"] },
+        { n: 2, q: "The word “isolate” in: “…which makes it difficult to isolate the effect of noise from other disadvantages.”", a: ["D"] },
+        { n: 3, q: "The word “exaggerated” in: “…some psychologists now believe the effect was exaggerated.”", a: ["E"] },
         { n: 4, q: "The word “legible” in: “…to produce legible work.”", a: ["C"] },
-        { n: 5, q: "The word “transcribe” in: “Typists tend to transcribe the lecturer almost word for word.”", a: ["A"] },
+        { n: 5, q: "The word “transcribe” in: “Typists, by contrast, tend to transcribe the lecturer almost word for word.”", a: ["A"] },
         { n: 6, q: "The word “persist” in: “…the difference persists into adulthood.”", a: ["F"] },
-        { n: 7, q: "The word “advocate” in: “Advocates of the change point out that typing is faster.”", a: ["B"] },
+        { n: 7, q: "The word “advocate” in: “Advocates of the change point out that typing is faster…”", a: ["B"] },
         { n: 8, q: "The phrase “in its own right” in: “…noise as a pollutant in its own right.”", a: ["H"] }
       ] }
   ] };
@@ -135,21 +135,21 @@
     1: ["Find the sentence about schools. What do they teach earlier?", "The text says many schools now teach typing earlier than cursive handwriting."],
     2: ["Compare how much the typists and the pen users wrote down.", "The typists recorded considerably more, so the statement says the opposite."],
     3: ["Look for the researchers’ explanation of why slow writing helps.", "They proposed that slow handwriting makes students put ideas in their own words, which deepens understanding."],
-    4: ["Look at what happened when the study was repeated.", "A later attempt produced weaker results, so not every study confirmed it."],
+    4: ["Look at what happened when the study was repeated.", "A later attempt failed to reproduce the original result, so not every study confirmed it."],
     5: ["Check the size of the groups in the brain-imaging studies.", "Scientists say the findings are based on small samples."],
     6: ["Does the text compare offices and schools?", "The text says nothing about where typing is more popular."],
     7: ["Read the last paragraph. What do most experts suggest?", "Few experts call for the keyboard to be abandoned; most suggest a balance."],
-    8: ["Does the text say what teachers in different countries have done?", "The text does not say that teachers have stopped teaching handwriting."]
+    8: ["Does the text mention what either skill costs?", "The text says nothing about the cost of teaching either skill."]
   };
   var HELP_WORDS = {
     1: ["Running water and traffic noise: what happens to the traffic noise?", "To mask a sound = to cover it so that it is less noticeable."],
-    2: ["Why is it hard to study noise on its own, without poverty and other problems?", "To isolate = to separate one thing from others so you can study it alone."],
-    3: ["Some psychologists think the effect was smaller than people said.", "To exaggerate = to make something seem bigger or more important than it is."],
+    2: ["Poverty and noise appear together in the text. What is hard to do with the effect of noise?", "To isolate = to separate one thing from others so you can study it alone."],
+    3: ["A later attempt did not reproduce the result. What do some psychologists then think about the effect?", "To exaggerate = to make something seem bigger or more important than it is."],
     4: ["Think about handwriting: who must be able to read it?", "Legible = clear enough to be read."],
     5: ["Typists follow the lecturer almost word for word. What do they do with the words?", "To transcribe = to write down exactly what you hear."],
     6: ["Will the difference still exist when children grow up?", "To persist = to continue to exist for a long time."],
     7: ["Who points out that typing is faster?", "An advocate is a person who publicly supports an idea."],
-    8: ["Noise is a pollutant. It is not a side effect of something else.", "In its own right = considered separately, not as part of something else."]
+    8: ["Look at the words before it. Is noise treated as an extra effect of something, or as a problem by itself?", "In its own right = considered separately, not as part of something else."]
   };
 
   window.IELTS = [

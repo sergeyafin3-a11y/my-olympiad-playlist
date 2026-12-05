@@ -341,6 +341,17 @@ class ReadingLesson(unittest.TestCase):
         self.assertIn("The sound of the city", html)
         self.assertLess(html.index("The sound of the city"), html.index("Researchers now treat noise"))
 
+    def test_homework_shows_the_whole_second_text(self):
+        # Проверка PR 95: в домашке видны все четыре абзаца текста 2.
+        html = ielts("i2", len(self.l["steps"]) - 1, expose=self.pages)["exposed"]
+        for start in ("Over the past two decades", "In one widely reported experiment", "Brain-imaging studies", "Few experts, therefore"):
+            self.assertIn(start, html)
+
+    def test_task_statements_are_not_reported_opinions(self):
+        # Проверка PR 95: «F» нельзя строить на мнении «some scientists argue…» — утверждение само должно быть про это мнение.
+        t = self.tasks["i2-tfng"]["items"][2]["q"]
+        self.assertTrue(t.startswith("Some scientists"), t)
+
     def test_official_task_is_a_link_that_opens_a_new_tab(self):
         links = [b for b in self.blocks("Official task") if b["type"] == "links"]
         self.assertEqual(links[0]["items"][0]["href"], OFFICIAL_TFNG)
