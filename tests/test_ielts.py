@@ -17,7 +17,7 @@ IELTS_SRC = (ROOT / "data" / "ielts.js").read_text(encoding="utf-8") if (ROOT / 
 
 def ielts(lesson_id, step, **kw):
     # Сброс прежнего варианта урока i1 (i1rev) — только для старых сохранений; по умолчанию сохранение уже новое.
-    kw.setdefault("init", {"i1rev": 2})
+    kw.setdefault("init", {"i1rev": 3})
     return render_step(lesson_id, step, pre=IELTS_SRC, **kw)
 
 
@@ -118,7 +118,7 @@ class ChillTalk(unittest.TestCase):
         out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
         self.assertIn("Section 1 of 8", out["html"], "старая позиция прежнего урока сброшена")
         self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
-        out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 2}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 3}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
 
     def test_spin_restarts_the_timer(self):
@@ -242,11 +242,10 @@ class Homework(unittest.TestCase):
         # Учитель 5.12: «сначала объяснение, из чего строится IELTS, а уже потом тест».
         kinds = [bl["type"] for bl in self.hw["blocks"]]
         first_task = kinds.index("minitask")
-        explain = [bl for bl in self.hw["blocks"][:first_task] if bl["type"] in ("vtable", "list") and bl is not self.hw["blocks"][0]]
         self.assertTrue([bl for bl in self.hw["blocks"][:first_task] if bl["type"] == "vtable"], "таблица «из чего состоит IELTS» перед заданиями")
         text = json.dumps(self.hw["blocks"][:first_task], ensure_ascii=False)
         for fact in ("Listening", "Reading", "Writing", "Speaking", "30 minutes", "60 minutes", "11–14 minutes", "40 questions",
-                     "150 words", "250 words", "0 to 9", "average", "4 parts", "3 parts"):
+                     "150 words", "250 words", "0 to 9", "average", "4 parts", "3 parts", "2 tasks", "40 minutes"):
             self.assertIn(fact, text, "в объяснении есть факт для теста: " + fact)
 
     def test_homework_has_voice_recording_for_speaking(self):
@@ -301,10 +300,10 @@ OFFICIAL_TFNG = "https://ielts.inspera.com/player/?assessmentRunId=189698592&con
 
 
 REC_STUB = """
-  var navigator = {mediaDevices: {getUserMedia: function(){ return {then: function(f){ f({getTracks: function(){ return [{stop: function(){}}]; }}); return {catch: function(){}}; }}; }},
+  var navigator = {mediaDevices: {getUserMedia: function(){ window.__gum = (window.__gum || 0) + 1; return {then: function(f){ f({getTracks: function(){ return [{stop: function(){}}]; }}); return {catch: function(){}}; }}; }},
                    share: function(d){ window.__shared = (window.__shared || []).concat([d.files[0].name]); return {then: function(f){ f(); }}; },
                    canShare: function(){ return true; }};
-  window.MediaRecorder = function(){ var me = this; this.mimeType = "audio/webm"; this.start = function(){}; this.stop = function(){ me.ondataavailable({data: {size: 3}}); me.onstop(); }; };
+  window.MediaRecorder = function(){ var me = this; this.mimeType = "audio/webm"; this.start = function(){}; this.stop = function(){ window.__stopped = (window.__stopped || 0) + 1; me.ondataavailable({data: {size: 3}}); me.onstop(); }; };
   var Blob = function(p, o){ this.type = o.type; }; window.Blob = Blob; var File = function(p, n, o){ this.name = n; this.type = o.type; }; window.File = File;
   var URL = {createObjectURL: function(){ return "blob:fake"; }, revokeObjectURL: function(){}}; window.URL = URL;
 """
@@ -323,7 +322,7 @@ class VoiceRecording(unittest.TestCase):
         self.page = "window.App.routes.ielts(['ielts', 'i1'])"
 
     def run_(self, events=(), stub=True, expose=None):
-        return render_step("i1", self.hw, pre=(REC_STUB if stub else "") + IELTS_SRC, init={"i1rev": 2}, events=list(events),
+        return render_step("i1", self.hw, pre=(REC_STUB if stub else "") + IELTS_SRC, init={"i1rev": 3}, events=list(events),
                            expose=expose or self.page)["exposed"]
 
     def test_start_button_and_text_are_english(self):
@@ -360,6 +359,48 @@ class VoiceRecording(unittest.TestCase):
         html = self.run_([["click", "lsrec", k1], ["click", "lsrecstop", k1]])
         self.assertEqual(html.count("<audio"), 1)
         self.assertIn('data-lsrec="%s"' % k2, html)
+
+    def test_double_tap_starts_one_recording_only(self):
+        out = self.run_([["click", "lsrec", self.key], ["click", "lsrec", self.key]], expose="window.__gum")
+        self.assertEqual(out, 1)
+
+    def test_starting_another_recording_stops_the_first(self):
+        recs = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "record"]
+        k1, k2 = ["i1:%d:%d" % (self.hw, j) for j in recs[:2]]
+        html = self.run_([["click", "lsrec", k1], ["click", "lsrec", k2]])
+        self.assertEqual(html.count("<audio"), 1, "первая записана и остановлена")
+        self.assertIn('data-lsrecstop="%s"' % k2, html)
+
+    def test_leaving_the_section_stops_the_microphone(self):
+        out = self.run_([["click", "lsrec", self.key], ["click", "lsgo", "i1:6"]], expose="window.__stopped")
+        self.assertEqual(out, 1)
+
+    def test_denied_microphone_is_explained_and_can_retry(self):
+        deny = REC_STUB + 'navigator.mediaDevices.getUserMedia = function(){ return {then: function(){ return {catch: function(g){ g(); }}; }}; };'
+        html = render_step("i1", self.hw, pre=deny + IELTS_SRC, init={"i1rev": 3}, events=[["click", "lsrec", self.key]], expose=self.page)["exposed"]
+        self.assertIn("The microphone is not available", html)
+        self.assertIn('data-lsrec="%s"' % self.key, html)
+
+    def test_failed_share_points_to_save(self):
+        bad = REC_STUB + 'navigator.share = function(){ return {then: function(a, b){ b({name: "NotAllowedError"}); }}; };'
+        html = render_step("i1", self.hw, pre=bad + IELTS_SRC, init={"i1rev": 3},
+                           events=[["click", "lsrec", self.key], ["click", "lsrecstop", self.key], ["click", "lsrecshare", self.key]], expose=self.page)["exposed"]
+        self.assertIn("Press “Save the recording”", html)
+        ok = REC_STUB + 'navigator.share = function(){ return {then: function(a, b){ b({name: "AbortError"}); }}; };'
+        html = render_step("i1", self.hw, pre=ok + IELTS_SRC, init={"i1rev": 3},
+                           events=[["click", "lsrec", self.key], ["click", "lsrecstop", self.key], ["click", "lsrecshare", self.key]], expose=self.page)["exposed"]
+        self.assertNotIn("Press “Save the recording”", html, "отмена меню — не ошибка")
+
+    def test_saved_answers_move_with_the_blocks(self):
+        # Проверка PR 96: перед заданиями домашки добавлены два блока — ответы, сохранённые раньше, переезжают вслед за заданиями.
+        init = {"i1rev": 2, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:7:2": {"tries": 2}, "i1:7:2:4": {"v": "x"}, "i1:7:8s": {"x": 1}, "i1:1:1": {"cur": 1}},
+                "picked": {"i1:7:1:0": 4}, "timer": {"key": "i1:7:7", "end": 1}}
+        out = render_step("i1", self.hw, pre=IELTS_SRC, init=init, expose="JSON.parse(localStorage.getItem('olymp-lessons'))")["exposed"]
+        self.assertEqual(sorted(out["games"]), ["i1:1:1", "i1:7:3", "i1:7:4", "i1:7:4:4", "i1:7:7s"])
+        self.assertEqual(out["games"]["i1:7:3"]["first"], 3)
+        self.assertEqual(list(out["picked"]), ["i1:7:3:0"])
+        self.assertEqual(out["timer"]["key"], "i1:7:6")
+        self.assertEqual(out["i1rev"], 3)
 
 
 class ReadingLesson(unittest.TestCase):
