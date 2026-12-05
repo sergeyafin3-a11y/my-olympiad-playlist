@@ -22,8 +22,11 @@ def ielts(lesson_id, step, **kw):
 
 
 def data():
-    out = ielts("l7", 0, expose="{lessons: window.IELTS}")
+    out = ielts("l7", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-1'] && window.PRACTICE['ielts-1'].all}")
     return out["exposed"]
+
+
+SAMPLE = re.sub(r"\s+", " ", (ROOT.parent / "source-ielts" / "ielts-speaking-sample-tasks-2023.txt").read_text(encoding="utf-8"))
 
 
 class IeltsTab(unittest.TestCase):
@@ -66,16 +69,18 @@ class ChillTalk(unittest.TestCase):
         self.assertEqual(self.l["date"], "2026-11-30")
         # Учитель 30.11, позже: Picture talk убрать — картинки только заставками разделов.
         # Учитель 30.11, ещё позже: «последним разделом… реальную часть из спикинга IELTS… все 3 задания».
-        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up"] + list(self.ROUL) + ["IELTS Speaking"])
-        self.assertEqual(sum(s["minutes"] for s in self.l["steps"]), 60)
-        self.assertFalse(any(s.get("home") for s in self.l["steps"]), "домашки нет")
-        self.assertGreaterEqual(self.l["steps"][-1]["minutes"], 11, "настоящий Speaking — 11–14 минут")
-        text = json.dumps(self.l, ensure_ascii=False).lower()
+        self.assertEqual([s["title"] for s in self.l["steps"]], ["Warm-up"] + list(self.ROUL) + ["IELTS Speaking", "Homework"])
+        self.assertEqual(sum(s["minutes"] for s in self.l["steps"] if not s.get("home")), 60)
+        # Учитель 5.12: «добавить последней вкладкой your homework» — домашка последним разделом, после неё класс не идёт.
+        self.assertTrue(self.l["steps"][-1].get("home"))
+        self.assertEqual([s["title"] for s in self.l["steps"] if s.get("home")], ["Homework"])
+        self.assertGreaterEqual(self.l["steps"][-2]["minutes"], 11, "настоящий Speaking — 11–14 минут")
+        text = json.dumps(self.l["steps"][:-1], ensure_ascii=False).lower()
         for no in (r"\bband\b", r"\bgrammar\b", r"\bvocabulary\b(?!\.jpg)", r"\btips?\b", r"\bfeedback\b", r"\bexpressions?\b"):
             self.assertNotRegex(text.replace("p08-my-vocabulary", ""), no, "без советов, слов, грамматики и оценки")
 
     def test_only_talking_blocks(self):
-        for st in self.l["steps"]:
+        for st in self.l["steps"][:-1]:
             for b in st["blocks"]:
                 self.assertIn(b["type"], ("brief", "roulette", "timer", "list", "talk", "speak"), st["title"])
             html = ielts("i1", self.l["steps"].index(st), expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
@@ -111,7 +116,7 @@ class ChillTalk(unittest.TestCase):
     def test_old_layout_saved_today_does_not_open_mid_lesson(self):
         old = {"step": {"i1": 7}, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:2:1": {"cur": 99, "seen": "x"}}, "timer": {"key": "i1:3:1", "end": 1}}
         out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
-        self.assertIn("Section 1 of 7", out["html"], "старая позиция прежнего урока сброшена")
+        self.assertIn("Section 1 of 8", out["html"], "старая позиция прежнего урока сброшена")
         self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
         out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 2}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
@@ -130,26 +135,36 @@ class ChillTalk(unittest.TestCase):
         self.assertLess(types.index("roulette"), types.index("timer"), "сначала вопрос, потом минута подумать")
 
     def test_her_pictures_open_every_section(self):
-        for st in self.l["steps"]:
+        for st in self.l["steps"][:-1]:  # у домашки заставки нет
             self.assertRegex(st.get("image", ""), r"^media/memes/p0[1-8]-", "у каждого раздела — её картинка: " + st["title"])
             self.assertTrue((ROOT / st["image"]).exists())
             self.assertNotIn("pics", [b["type"] for b in st["blocks"]], "разговора по мемам нет")
-        imgs = [st["image"] for st in self.l["steps"]]
+        imgs = [st["image"] for st in self.l["steps"][:-1]]
         self.assertEqual(len(set(imgs)), len(imgs), "картинки не повторяются")
         self.assertEqual(imgs[0], "media/memes/p01-choose-cake.jpg")
         self.assertRegex(self.l["cover"], r"^media/memes/p0[1-8]-")
 
     def test_last_section_is_the_official_ielts_speaking_sample(self):
-        sample = re.sub(r"\s+", " ", (ROOT.parent / "source-ielts" / "ielts-speaking-sample-tasks-2023.txt").read_text(encoding="utf-8"))
-        st = self.l["steps"][-1]
+        sample = SAMPLE
+        st = self.l["steps"][-2]
         talks = [b for b in st["blocks"] if b["type"] == "talk"]
-        self.assertEqual(len(talks), 2, "Part 1 и Part 3")
+        self.assertEqual(len(talks), 4, "Part 1 (две темы) и Part 3 (две темы)")
+        # Учитель 5.12: «what kind of place is it? Что это значит?» — без вводной фразы экзаменатора вопрос непонятен.
+        self.assertEqual([b.get("title") for b in talks], [
+            "Let’s talk about your home town or village.", "Let’s move on to talk about accommodation.",
+            "Let’s consider first of all how people’s values have changed.", "Finally, let’s talk about the role of advertising."])
+        for b in talks:
+            self.assertIn(b["title"], sample, "вводная дословно из образца")
         card = [b for b in st["blocks"] if b["type"] == "speak"][0]
         rounding = [b for b in st["blocks"] if b["type"] == "list"][0]["items"]
-        qs = talks[0]["items"] + talks[1]["items"] + rounding + [card["title"].rstrip(".")] + [x.replace("You should say: ", "").rstrip(".") for x in card["plan"]]
+        qs = sum((b["items"] for b in talks), []) + rounding + [card["title"].rstrip(".")] + [x.replace("You should say: ", "").rstrip(".") for x in card["plan"]]
         for q in qs:
             self.assertIn(q, sample, "дословно из официального образца: " + q)
-        self.assertEqual((len(talks[0]["items"]), len(talks[1]["items"])), (8, 3), "все вопросы образца")
+        self.assertEqual([len(b["items"]) for b in talks], [4, 4, 2, 1], "все вопросы образца")
+        self.assertEqual([b.get("start", 1) for b in talks], [1, 5, 1, 3], "нумерация как в образце")
+        html = ielts("i1", len(self.l["steps"]) - 2, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        self.assertRegex(html, r"home town or village\.</p>\s*<ol class=\"ls-talk\"><li>What kind of place is it\?")
+        self.assertIn('<ol class="ls-talk" start="5">', html)
         self.assertIn("ielts.org", json.dumps(st, ensure_ascii=False))
         self.assertTrue([b for b in st["blocks"] if b["type"] == "timer"], "минута на подготовку к Part 2")
 
@@ -169,6 +184,96 @@ class ChillTalk(unittest.TestCase):
             self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
             self.assertNotRegex(html, "[А-Яа-яЁё]")
             self.assertNotIn("undefined", html)
+
+
+class Homework(unittest.TestCase):
+    """Учитель 5.12: урок прошёл целиком, домашку забыла — «последним слайдом, вкладкой your homework»;
+    задания как в IELTS, на экране только английский, ключи и объяснения — в шпаргалке."""
+
+    def setUp(self):
+        d = data()
+        self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
+        self.tasks = {t["id"]: t for t in d["tasks"]}
+        self.hw = self.l["steps"][-1]
+
+    def mini(self):
+        return [b for b in self.hw["blocks"] if b["type"] == "minitask"]
+
+    def test_homework_is_the_last_section_with_two_tries(self):
+        self.assertEqual(self.hw["title"], "Homework")
+        self.assertTrue(self.hw.get("home"))
+        self.assertEqual(self.hw.get("tries"), 2)
+        self.assertEqual([b["task"] for b in self.mini()], ["i1-format", "i1-tfng"])
+
+    def test_format_task_facts_have_one_valid_key_each(self):
+        t = self.tasks["i1-format"]
+        keys = [o["k"] for o in t["opts"]]
+        self.assertEqual(len(t["items"]), 12)
+        self.assertEqual(sorted(it["a"][0] for it in t["items"]), sorted(keys), "каждый вариант — ровно один раз")
+
+    def test_tfng_has_all_three_answers_and_the_passage(self):
+        t = self.tasks["i1-tfng"]
+        self.assertEqual({it["a"][0] for it in t["items"]}, {"T", "F", "NG"})
+        self.assertGreaterEqual(len(t["items"]), 6)
+        self.assertTrue(t["text"][0])
+
+    def test_hints_do_not_give_the_answer(self):
+        for b in self.mini():
+            t = self.tasks[b["task"]]
+            opts = {o["k"]: o["t"] for o in t["opts"]}
+            for it in t["items"]:
+                hint, why = b["help"][str(it["n"])]
+                self.assertTrue(why, it["n"])
+                self.assertNotIn(opts[it["a"][0]].lower(), hint.lower(), (b["task"], it["n"]))
+
+    def test_speaking_at_home_has_the_lead_ins_and_a_new_card(self):
+        talks = [b for b in self.hw["blocks"] if b["type"] == "talk"]
+        self.assertGreaterEqual(len(talks), 3, "Part 1 (две темы с вводными) и Part 3")
+        for b in talks[:2]:
+            self.assertIn(b["title"], SAMPLE, "вводная — дословно из образца ielts.org")
+        self.assertIn("What kind of place is it?", talks[0]["items"])
+        card = [b for b in self.hw["blocks"] if b["type"] == "speak"][0]
+        self.assertNotIn("something you own", card["title"], "карточка новая, не из урока")
+        self.assertTrue([b for b in self.hw["blocks"] if b["type"] == "timer"], "минута на подготовку")
+        self.assertTrue([b for b in self.hw["blocks"] if b["type"] == "brief"])
+
+    def test_homework_renders_in_english(self):
+        html = ielts("i1", len(self.l["steps"]) - 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        self.assertIn("Section 8 of 8", html)
+        self.assertNotRegex(html, "[А-Яа-яЁё]")
+        self.assertNotIn("undefined", html)
+        self.assertIn("Homework", html)
+
+    def test_tfng_passage_is_on_the_screen(self):
+        # Проверка PR 94: без paras движок не рисует текст, и задание не решить.
+        html = ielts("i1", len(self.l["steps"]) - 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
+        self.assertIn("IELTS: the basics", html)
+        self.assertIn("jointly owned", html)
+        self.assertLess(html.index("jointly owned"), html.index("IELTS belongs to more than one organisation"))
+
+    def test_tfng_hints_never_name_the_verdict(self):
+        b = [b for b in self.mini() if b["task"] == "i1-tfng"][0]
+        for n, (hint, why) in b["help"].items():
+            self.assertNotRegex(hint.lower(), r"\b(true|false|not given)\b", n)
+
+    def test_format_hints_do_not_name_the_answer_shape(self):
+        b = [b for b in self.mini() if b["task"] == "i1-format"][0]
+        for n in ("6", "7"):
+            self.assertNotRegex(b["help"][n][0].lower(), r"\b(three|two|3|2)\b", n)
+
+    def test_two_tries_on_the_format_task(self):
+        hw = len(self.l["steps"]) - 1
+        k = [j for j, b in enumerate(self.hw["blocks"]) if b["type"] == "minitask"][0]
+        key = "i1:%d:%d" % (hw, k)
+        page = "window.App.routes.ielts(['ielts', 'i1'])"
+        wrong = [["type", "lmsel", "%s:%d" % (key, n), "A"] for n in range(12)]
+        t = self.tasks["i1-format"]
+        bad = [n for n, it in enumerate(t["items"]) if it["a"][0] != "A"]
+        first = ielts("i1", hw, events=wrong + [["click", "lstry", key]], expose=page)["exposed"]
+        self.assertEqual(first.count('class="why hint"'), len(bad), "первая ошибка — подсказка")
+        self.assertNotIn("✗ Answer", first)
+        second = ielts("i1", hw, events=wrong + [["click", "lstry", key], ["click", "lstry", key]], expose=page)["exposed"]
+        self.assertIn("✗ Answer", second)
 
 
 if __name__ == "__main__":

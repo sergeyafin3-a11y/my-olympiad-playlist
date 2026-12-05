@@ -4,9 +4,77 @@
 // «чисто по приколу», как в прошлых уроках; «Picture talk» по мемам она убрала («не интересно»).
 // Последний раздел (её просьба 30.11) — настоящий IELTS Speaking, все 3 части: официальный образец ielts.org
 // (source-ielts/ielts-speaking-sample-tasks-2023.pdf) — свежее официального в открытом доступе нет, реальные вопросы экзамена не публикуют.
+// 5.12: вводные фразы экзаменатора перед вопросами (без них «What kind of place is it?» непонятен) и последним разделом — Homework
+// (формат экзамена, True/False/Not Given, Speaking Part 1–3 дома). Шпаргалка — teacher/17-….
 // Уроки рисует js/lesson-ui.js (тот же движок, что вкладка Lesson). Шпаргалка — teacher/16-….
 (function () {
   function img(name) { return "media/memes/" + name + ".jpg"; }
+  var TRIES = { type: "list", title: "📌 How it works", items: ["After each task, press ✓ Check answers.", "Red? Read the 💡 hint and try again.", "After the second try, you see the right answer and why."] };
+
+  // Домашка (учитель 5.12.2026): структура IELTS и True / False / Not Given по короткому тексту.
+  // Ключи и объяснения — в шпаргалке teacher/17-….
+  window.PRACTICE = window.PRACTICE || {};
+  window.PRACTICE["ielts-1"] = { all: [
+    { id: "i1-format", type: "choice", title: "The IELTS test", intro: "Complete each sentence about IELTS Academic. Choose A–L.",
+      opts: [
+        { k: "A", t: "30 minutes" }, { k: "B", t: "40 minutes" }, { k: "C", t: "60 minutes" }, { k: "D", t: "11–14 minutes" },
+        { k: "E", t: "four parts" }, { k: "F", t: "three parts" }, { k: "G", t: "two tasks" }, { k: "H", t: "150 words" },
+        { k: "I", t: "250 words" }, { k: "J", t: "nine (9)" }, { k: "K", t: "the average of the four skills" }, { k: "L", t: "40 questions" }
+      ],
+      items: [
+        { n: 1, q: "The Listening test lasts ______ (not counting the time to copy answers on paper).", a: ["A"] },
+        { n: 2, q: "The Listening test is divided into ______.", a: ["E"] },
+        { n: 3, q: "The Reading test lasts ______.", a: ["C"] },
+        { n: 4, q: "Listening and Reading each have ______ in total.", a: ["L"] },
+        { n: 5, q: "The Speaking test lasts ______.", a: ["D"] },
+        { n: 6, q: "The Speaking test has ______.", a: ["F"] },
+        { n: 7, q: "The Writing test has ______.", a: ["G"] },
+        { n: 8, q: "In Writing Task 1 you must write at least ______.", a: ["H"] },
+        { n: 9, q: "In Writing Task 2 you must write at least ______.", a: ["I"] },
+        { n: 10, q: "The highest possible band score is ______.", a: ["J"] },
+        { n: 11, q: "Your overall band score is ______.", a: ["K"] },
+        { n: 12, q: "You should spend about ______ on Writing Task 2.", a: ["B"] }
+      ] },
+    { id: "i1-tfng", type: "choice", title: "True / False / Not Given", textTitle: "IELTS: the basics",
+      intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).",
+      text: ["IELTS is jointly owned by the British Council, IDP IELTS and Cambridge University Press & Assessment. It is accepted by thousands of universities and employers around the world and can be taken on paper or on a computer. Candidates choose between two versions: Academic, which is required by most universities, and General Training, which is used for work and migration purposes. The Listening and Speaking tests are identical in both versions, while Reading and Writing differ. Results are reported as band scores from 0 to 9. They are valid for two years, although many institutions ask for a more recent certificate."],
+      opts: [{ k: "T", t: "agrees with the text" }, { k: "F", t: "contradicts the text" }, { k: "NG", t: "is not in the text" }],
+      items: [
+        { n: 1, q: "IELTS belongs to more than one organisation.", a: ["T"] },
+        { n: 2, q: "All universities require candidates to take the Academic version.", a: ["F"] },
+        { n: 3, q: "The Listening test is the same in both versions of IELTS.", a: ["T"] },
+        { n: 4, q: "The computer-based test is cheaper than the paper-based one.", a: ["NG"] },
+        { n: 5, q: "A band score can be used for an unlimited period.", a: ["F"] },
+        { n: 6, q: "The majority of candidates choose the General Training version.", a: ["NG"] },
+        { n: 7, q: "Reading and Writing are the same in both versions.", a: ["F"] }
+      ] }
+  ] };
+
+  var HELP_FORMAT = {
+    1: ["Think about the test where you listen to recordings.", "Listening: 30 minutes, plus extra time to copy answers on paper."],
+    2: ["Count how many recordings or sections you hear.", "Listening has 4 parts."],
+    3: ["Reading is longer than Listening. It has three long texts.", "Reading: 60 minutes, and no extra time at the end."],
+    4: ["The same number of questions in two different tests.", "Listening and Reading: 40 questions each."],
+    5: ["This test is a conversation with an examiner, so it is the shortest.", "Speaking: 11–14 minutes."],
+    6: ["Think about how the test is built: it starts with an interview and ends with a discussion.", "Speaking has 3 parts."],
+    7: ["What do you have to produce? A description of a chart or graph, and an essay.", "Writing has 2 tasks."],
+    8: ["Task 1 is the shorter one: you describe a graph, chart, table or diagram.", "Task 1: at least 150 words."],
+    9: ["Task 2 is the essay. It needs more words than Task 1.", "Task 2: at least 250 words."],
+    10: ["Bands go from 0 to the top.", "The highest band is 9."],
+    11: ["Four separate scores become one. How?", "The overall band is the average of the four skills."],
+    12: ["The whole Writing test is 60 minutes. Task 2 counts for more, so it gets more time.", "About 40 minutes for Task 2 and about 20 for Task 1."]
+  };
+
+  var HELP_TFNG = {
+    1: ["Look at the first sentence. How many names are there?", "True: three organisations own IELTS together."],
+    2: ["Find the words before “universities”: required by ... universities.", "False: the text says “most universities”, not all."],
+    3: ["Find the sentence about Listening and Speaking.", "True: both tests are identical in the two versions."],
+    4: ["Does the text say anything about price?", "Not Given: the text does not mention the price."],
+    5: ["Look at the last two sentences of the text.", "False: results are valid for two years."],
+    6: ["The text says which version is for work. Does it say how many people choose each?", "Not Given: the text gives no numbers of candidates."],
+    7: ["Compare with the sentence about Listening and Speaking.", "False: Reading and Writing differ between the versions."]
+  };
+
   window.IELTS = [
     {
       "id": "i1",
@@ -257,11 +325,19 @@
             },
             {
               "type": "talk",
+              "title": "Let’s talk about your home town or village.",
               "items": [
                 "What kind of place is it?",
                 "What’s the most interesting part of your town/village?",
                 "What kind of jobs do the people in your town/village do?",
-                "Would you say it’s a good place to live? (Why?)",
+                "Would you say it’s a good place to live? (Why?)"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s move on to talk about accommodation.",
+              "start": 5,
+              "items": [
                 "Tell me about the kind of accommodation you live in?",
                 "How long have you lived there?",
                 "What do you like about living there?",
@@ -309,10 +385,97 @@
             },
             {
               "type": "talk",
+              "title": "Let’s consider first of all how people’s values have changed.",
               "items": [
                 "What kind of things give status to people in your country?",
-                "Have things changed since your parents’ time?",
+                "Have things changed since your parents’ time?"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Finally, let’s talk about the role of advertising.",
+              "start": 3,
+              "items": [
                 "Do you think advertising influences what people buy?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "homework",
+          "home": true,
+          "title": "Homework",
+          "minutes": 30,
+          "tries": 2,
+          "blocks": [
+            TRIES,
+            { "type": "minitask", "title": "The IELTS test", "task": "i1-format", "help": HELP_FORMAT, "items": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "source": "IELTS · Test format" },
+            { "type": "minitask", "title": "True / False / Not Given", "task": "i1-tfng", "help": HELP_TFNG, "paras": [0], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · True / False / Not Given" },
+            {
+              "type": "brief",
+              "title": "Speaking Part 1 at home",
+              "items": [
+                "Record yourself on your phone. Answer in 2–3 sentences. Don’t read.",
+                "Listen once. Write down 3 mistakes you hear."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about your home town or village.",
+              "items": [
+                "What kind of place is it?",
+                "What’s the most interesting part of your town/village?",
+                "What kind of jobs do the people in your town/village do?",
+                "Would you say it’s a good place to live? (Why?)"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s move on to talk about accommodation.",
+              "start": 5,
+              "items": [
+                "Tell me about the kind of accommodation you live in?",
+                "How long have you lived there?",
+                "What do you like about living there?",
+                "What sort of accommodation would you most like to live in?"
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "Speaking Part 2 at home",
+              "items": [
+                "Make notes for 1 minute: 5–6 key words, not sentences.",
+                "Speak for 2 minutes. Then do it again, better."
+              ]
+            },
+            { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
+            {
+              "type": "speak",
+              "title": "Describe a place you visited that you would like to go back to.",
+              "seconds": 120,
+              "plan": [
+                "You should say: where it is",
+                "when you went there",
+                "what you did there",
+                "and explain why you would like to go back."
+              ],
+              "phrases": []
+            },
+            {
+              "type": "brief",
+              "title": "Speaking Part 3 at home",
+              "items": [
+                "Answer each question: your opinion, a reason, an example.",
+                "Talk for 30–40 seconds on each."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "We’ve been talking about places. Let’s discuss travel in general.",
+              "items": [
+                "Why do so many people like visiting other countries?",
+                "Do you think tourism does more good than harm to a place?",
+                "How might the way people travel change in the next 20 years?"
               ]
             }
           ]
