@@ -585,7 +585,7 @@
               "title": "Now let’s talk about teachers.",
               "start": 5,
               "items": [
-                "Who was your favourite teacher when you were younger?",
+                "Do you remember your first day at school? (What happened?)",
                 "What do you think makes a good teacher?",
                 "Do you find it easy to explain things to other people? (Why / Why not?)",
                 "Would you like to be a teacher one day? (Why / Why not?)"
@@ -671,7 +671,7 @@
               "type": "talk",
               "title": "Let’s talk about teaching and learning.",
               "items": [
-                "What useful skills do schools not teach?",
+                "Are there any practical skills that schools should spend more time on?",
                 "Do you think technology will replace teachers one day? (Why / Why not?)",
                 "Why do some adults stop learning new things?",
                 "Is it better to learn from your own mistakes or from other people’s advice?",
