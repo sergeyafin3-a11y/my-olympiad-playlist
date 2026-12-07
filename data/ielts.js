@@ -568,6 +568,8 @@
           "stage": "warm-up",
           "title": "Warm-up",
           "minutes": 20,
+          "image": img("p09-plans-for-december"),
+          "imageFit": true,
           "blocks": [
             { "type": "brief", "title": "Speaking Part 1", "items": ["No time to prepare. Answer each question in 2–3 sentences."] },
             {

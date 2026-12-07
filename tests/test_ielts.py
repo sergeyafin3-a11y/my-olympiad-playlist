@@ -449,6 +449,17 @@ class ReadingLesson(unittest.TestCase):
         part3 = [b for b in self.blocks("Discussion") if b["type"] == "talk"][0]
         self.assertIn("teaching and learning", part3["title"], "та же тема до конца урока")
 
+    def test_warm_up_starts_with_her_december_picture(self):
+        # Учитель 7.12 прислала картинку «Plans for December»: сначала разговор по ней (целиком, без обрезки на экране),
+        # потом остальная разминка. Название канала внизу отрезано.
+        step = self.l["steps"][0]
+        self.assertEqual(step.get("image"), "media/memes/p09-plans-for-december.jpg")
+        self.assertTrue(step.get("imageFit"), "картинка с вопросами помещается на экране целиком")
+        self.assertTrue((ROOT / step["image"]).exists())
+        html = self.page("Warm-up")
+        self.assertIn('class="ls-hero ls-fit" src="media/memes/p09-plans-for-december.jpg"', html)
+        self.assertLess(html.index("p09-plans-for-december"), html.index("Speaking Part 1"))
+
     def test_the_whole_test_comes_first(self):
         html = self.page("The IELTS test")
         order = [html.index(x) for x in ("1 · Listening", "2 · Reading", "3 · Writing", "4 · Speaking")]
