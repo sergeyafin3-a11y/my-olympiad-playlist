@@ -43,6 +43,14 @@
     if (st.timer && typeof st.timer.key === "string") st.timer.key = mi1(st.timer.key);
     st.i1rev = 3; save();
   }
+  // Урок IELTS i2 пересобран в день урока (7.12.2026): разделы и задания сдвинулись — прежние ответы и позиция не подходят.
+  if (st.i2rev !== 2) {
+    Object.keys(st).forEach(function (k) { var o = st[k]; if (!o || typeof o !== "object" || Array.isArray(o)) return;
+      if (k === "step") { delete o.i2; return; }
+      Object.keys(o).forEach(function (x) { if (x.indexOf("i2:") === 0) delete o[x]; }); });
+    if (st.timer && typeof st.timer.key === "string" && st.timer.key.indexOf("i2:") === 0) st.timer = null;
+    st.i2rev = 2; save();
+  }
   // Буквы, напечатанные в настоящем задании урока: "l2:1:1" → {"6": "D"}. Помнятся, пока ходим по шагам.
   if (!st.paper || typeof st.paper !== "object" || Array.isArray(st.paper)) st.paper = {};
   // Записи ученицы в уроке (карта сюжета, свои версии фраз, абзац): "l3:5:1" → {text: "…"}. Помнятся между шагами.
@@ -118,6 +126,7 @@
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
     ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
+    ".ls-split .ls-passage{margin-top:14px}@media (min-width:900px){.ls-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;width:min(1120px,100vw - 40px);margin-left:calc(50% - min(1120px,100vw - 40px)/2)}.ls-split .ls-passage{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}}",
     ".ls-rec{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.ls-rec h3{font-size:16px;margin-bottom:6px}.ls-rec audio{display:block;width:100%;margin:8px 0}.ls-rec .listen{margin-top:8px}.ls-rec a.ghost{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none}",
     ".ls-talk{margin:10px 0 0;padding-left:22px}.ls-talk li{margin:7px 0;font-size:16px;line-height:1.45}",
     ".ls-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}",
@@ -355,7 +364,15 @@
     if (s.image) h += '<div class="ls-photo"><img class="ls-hero' + (s.imageFull ? ' ls-full' : '') + '" src="' + esc(s.image) + '" alt="">' + (s.sticker ? '<span class="ls-sticker">' + esc(s.sticker) + '</span>' : '') + '</div>';
     // Задания раздела нумеруются по порядку — Task 1, Task 2…: учитель задаёт на дом «Section 5 → Task 3».
     var tn = 0;
-    s.blocks.forEach(function (b, k) { h += block(l, i, k, b, b.type === "brief" || b.type === "paper" || b.type === "minitask" ? ++tn : 0); });
+    // split (учитель 7.12: «один текст — и все вопросы к нему, удобно»): как на компьютерном IELTS — текст слева, вопросы справа.
+    // Текст берётся из первого задания с paras и под ним не повторяется; на узком экране — просто сверху.
+    var sp = s.split ? s.blocks.filter(function (b) { return b.type === "minitask" && b.paras; })[0] : null, spt = sp && taskById(sp.task);
+    if (spt) h += '<div class="ls-split"><div class="ls-paper ls-passage" tabindex="0">' + (spt.textTitle ? '<p class="ttl">' + esc(spt.textTitle) + '</p>' : '') + sp.paras.map(function (n) { return '<p>' + esc(spt.text[n]) + '</p>'; }).join("") + '</div><div class="ls-qs">';
+    s.blocks.forEach(function (b, k) {
+      var shown = b === sp && spt ? Object.keys(b).reduce(function (o, x) { if (x !== "paras") o[x] = b[x]; return o; }, {}) : b;
+      h += block(l, i, k, shown, b.type === "brief" || b.type === "paper" || b.type === "minitask" ? ++tn : 0);
+    });
+    if (spt) h += '</div></div>';
     // Финальный тест: после «Check answers» — баллы по частям и всего.
     if (s.test) {
       var tparts = [], tcur = null, tall = true;
