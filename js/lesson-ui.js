@@ -207,6 +207,8 @@
     ".ls-ptask small{font-weight:400;opacity:.7;font-size:13px;margin-left:6px}.ls-bscore{font-weight:700;margin:10px 0 0}",
     ".ls-part{margin-top:26px;padding-top:16px;border-top:2px solid rgba(127,127,127,.35)}.ls-part h2{margin:0 0 6px}.ls-part p{margin:4px 0}",
     ".ls-hero.ls-full{max-height:none}",
+    // Картинка-разминка с вопросами (7.12): крупно, но целиком на одном экране — без прокрутки.
+    ".ls-hero.ls-fit{max-height:calc(100vh - 100px);min-height:420px;background:none}",
     ".ls-bank h4{margin:16px 0 8px;font-size:15px}.ls-bank .it{margin:0 0 12px}.ls-bank .it p{margin:2px 0}",
     ".ls-paper p{margin:0 0 10px}.ls-paper .ins{font-weight:700}.ls-paper .ttl{font-weight:700;font-size:17px;text-align:center}",
     ".ls-paper .ls-popts{border-top:1px solid #D9D2C3;padding-top:10px;margin-top:4px}.ls-paper .ls-popts p{margin:0 0 7px}",
@@ -375,7 +377,7 @@
       return '<button class="' + (j === i ? 'on' : j < i ? 'past' : '') + '" data-lsgo="' + l.id + ':' + j + '" role="tab" aria-selected="' + (j === i) + '">' + (j + 1) + ' · ' + esc(x.title) + '</button>';
     }).join("") + '</div>';
     h += '<div class="ls-head"><h2>' + (STAGE[s.stage] || '') + ' ' + esc(s.title) + '</h2><span>Section ' + (i + 1) + ' of ' + l.steps.length + ' · ' + (s.home ? 'at home · ' : '') + s.minutes + ' min</span></div>';
-    if (s.image) h += '<div class="ls-photo"><img class="ls-hero' + (s.imageFull ? ' ls-full' : '') + '" src="' + esc(s.image) + '" alt="">' + (s.sticker ? '<span class="ls-sticker">' + esc(s.sticker) + '</span>' : '') + '</div>';
+    if (s.image) h += '<div class="ls-photo"><img class="ls-hero' + (s.imageFull ? ' ls-full' : '') + (s.imageFit ? ' ls-fit' : '') + '" src="' + esc(s.image) + '" alt="">' + (s.sticker ? '<span class="ls-sticker">' + esc(s.sticker) + '</span>' : '') + '</div>';
     // Задания раздела нумеруются по порядку — Task 1, Task 2…: учитель задаёт на дом «Section 5 → Task 3».
     var tn = 0;
     // split (учитель 7.12: «один текст — и все вопросы к нему, удобно»): как на компьютерном IELTS — текст слева, вопросы справа.
