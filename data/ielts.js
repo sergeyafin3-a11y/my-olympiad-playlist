@@ -77,7 +77,8 @@
 
   // Урок 7.12.2026: Reading, Passage 1 — один текст и два типа вопросов на одной странице (как в экзамене). Тексты наши,
   // в стиле IELTS Academic Reading; пересобрано по замечаниям учителя 7.12:
-  // разминка — Speaking Part 2 (карточка наша: официальную уже брали 30.11), затем весь экзамен с официальной демо ielts.org. Ключи и места в тексте — в шпаргалке teacher/18-….
+  // разминка — Speaking Part 1 и Part 2 на одну тему
+  // (учёба и учителя; вопросы и карточка наши: официальные уже брали 30.11), в конце урока Part 3 на ту же тему, затем весь экзамен с официальной демо ielts.org. Ключи и места в тексте — в шпаргалке teacher/18-….
   var TEXT1 = ["For most of human history, the loudest sounds that people heard were thunder and the occasional avalanche. Today, the average city resident lives with a constant background of traffic, construction and amplified music, and researchers increasingly regard noise as a pollutant in its own right. Studies conducted in several European cities suggest that long-term exposure to road noise above 55 decibels is associated with raised blood pressure, although the precise mechanism remains unclear. Some scientists argue that the body interprets unwanted sound as a threat, triggering the release of stress hormones even during sleep, when the individual is unaware of the disturbance.", "The effects on children appear to be particularly worrying. A frequently cited survey of primary schools near a major airport found that pupils in the noisiest classrooms were, on average, several months behind in reading compared with peers at quieter schools. Critics have pointed out, however, that the schools in the noisiest areas also tended to serve poorer communities, which makes it difficult to isolate the effect of noise from other disadvantages.", "Attempts to reduce urban noise have produced mixed results. Quieter road surfaces and electric buses have lowered levels on some streets, but planners note that most complaints from residents concern neighbours rather than traffic. In one northern city, an experiment in which residents were encouraged to report loud sources through a smartphone app led to a significant fall in complaints, yet the council later withdrew funding for the project. A growing number of architects now favour a different approach: instead of removing noise altogether, they design courtyards and parks in which pleasant natural sounds, such as running water, mask the sound of traffic."];
   var TEXT2 = ["Over the past two decades, the keyboard has largely replaced the pen in classrooms and offices, and many schools now teach typing earlier than cursive handwriting. Advocates of the change point out that typing is faster and that it allows students with poor motor control to produce legible work. Yet a growing body of research suggests that something may be lost.", "In one widely reported experiment, students who took notes by hand during a lecture performed better on conceptual questions a week later than those who typed, even though the typists had recorded considerably more of the lecture. The researchers proposed that, because handwriting is slow, students are forced to summarise ideas in their own words, which deepens understanding. Typists, by contrast, tend to transcribe the lecturer almost word for word, a process that requires little thought. However, a later attempt to repeat the study failed to reproduce the original result, and some psychologists now believe the effect was exaggerated.", "Brain-imaging studies offer another line of evidence. When children draw letters by hand, regions associated with reading become more active than when they simply type the same letters, an observation that has led some educators to argue that handwriting supports early literacy. Nevertheless, scientists caution that these findings are based on small samples, and no one has yet shown that the difference persists into adulthood.", "Few experts, therefore, are calling for the keyboard to be abandoned. Most suggest a balance: handwriting for learning and thinking, typing for producing long documents quickly."];
   window.PRACTICE["ielts-2"] = { all: [
@@ -566,8 +567,30 @@
         {
           "stage": "warm-up",
           "title": "Warm-up",
-          "minutes": 10,
+          "minutes": 20,
           "blocks": [
+            { "type": "brief", "title": "Speaking Part 1", "items": ["No time to prepare. Answer each question in 2–3 sentences."] },
+            {
+              "type": "talk",
+              "title": "Let’s talk about learning.",
+              "items": [
+                "Do you enjoy learning new things? (Why?)",
+                "What is the last new thing you learned?",
+                "Do you prefer learning from a person or from videos? (Why?)",
+                "Is there something you would like to learn but haven’t had time for?"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Now let’s talk about teachers.",
+              "start": 5,
+              "items": [
+                "Do you remember your first day at school? (What happened?)",
+                "What do you think makes a good teacher?",
+                "Do you find it easy to explain things to other people? (Why / Why not?)",
+                "Would you like to be a teacher one day? (Why / Why not?)"
+              ]
+            },
             { "type": "brief", "title": "Speaking Part 2", "items": ["Read the card. You have 1 minute to think and make notes.", "Then talk for 1–2 minutes. Your teacher will not stop you before that."] },
             { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
             {
@@ -583,7 +606,7 @@
         {
           "stage": "presentation",
           "title": "The IELTS test",
-          "minutes": 20,
+          "minutes": 10,
           "blocks": [
             { "type": "vtable", "title": "🗺 IELTS Academic: four sections", "cols": [
               { "h": "1 · Listening", "lines": ["30 minutes, 40 questions", "4 parts: an everyday conversation, an everyday talk, a study discussion, a lecture", "You hear each recording **once**.", "Forms and notes, multiple choice, matching, maps"] },
@@ -643,16 +666,16 @@
           "title": "Discussion",
           "minutes": 5,
           "blocks": [
-            { "type": "brief", "title": "Speaking Part 3 · Noise", "items": ["Answer each question: your opinion, a reason, an example."] },
+            { "type": "brief", "title": "Speaking Part 3 · Learning", "items": ["Answer each question: your opinion, a reason, an example."] },
             {
               "type": "talk",
-              "title": "Let’s talk about noise in cities.",
+              "title": "Let’s talk about teaching and learning.",
               "items": [
-                "Is noise a serious problem in your city?",
-                "Why do some people find silence uncomfortable?",
-                "What could governments do to reduce noise in cities?",
-                "Do you think people are less patient with noise than they used to be? (Why?)",
-                "How might cities sound different in fifty years?"
+                "Are there any practical skills that schools should spend more time on?",
+                "Do you think technology will replace teachers one day? (Why / Why not?)",
+                "Why do some adults stop learning new things?",
+                "Is it better to learn from your own mistakes or from other people’s advice?",
+                "How has the way people learn changed since your parents were young?"
               ]
             }
           ]
