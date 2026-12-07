@@ -583,24 +583,24 @@
         {
           "stage": "presentation",
           "title": "The IELTS test",
-          "minutes": 15,
+          "minutes": 20,
           "blocks": [
-            { "type": "vtable", "title": "🗺 IELTS Academic: four sections, in this order", "cols": [
+            { "type": "vtable", "title": "🗺 IELTS Academic: four sections", "cols": [
               { "h": "1 · Listening", "lines": ["30 minutes, 40 questions", "4 parts: an everyday conversation, an everyday talk, a study discussion, a lecture", "You hear each recording **once**.", "Forms and notes, multiple choice, matching, maps"] },
               { "h": "2 · Reading", "lines": ["60 minutes, 40 questions", "3 long texts, usually harder one after another", "True / False / Not Given, headings, matching, gaps, multiple choice", "No extra time at the end"] },
               { "h": "3 · Writing", "lines": ["60 minutes, 2 tasks", "Task 1: describe a graph, table, map or process. 150+ words, about 20 minutes", "Task 2: an essay. 250+ words, about 40 minutes", "Task 2 counts twice as much."] },
-              { "h": "4 · Speaking", "lines": ["11–14 minutes, with an examiner", "Part 1: questions about you", "Part 2: a card, 1 minute to think, up to 2 minutes to talk", "Part 3: a discussion on the same topic", "It can be on a different day."] }
+              { "h": "4 · Speaking", "lines": ["11–14 minutes, with an examiner", "Part 1: questions about you", "Part 2: a card, 1 minute to think, up to 2 minutes to talk", "Part 3: a discussion on the same topic", "It can be before or after the others, even on a different day."] }
             ] },
             { "type": "list", "title": "⚖️ How you are scored", "items": [
               "Each section gets a band from 0 to 9, in steps of 0.5.",
-              "Your overall band is the average of the four."
+              "Your overall band is the average of the four, rounded to the nearest 0.5."
             ] },
-            { "type": "brief", "title": "Look at the real test", "items": ["Open each demo and look around. You don’t need to answer.", "Find: the parts, the question types, the question numbers at the bottom."] },
-            { "type": "links", "title": "💻 Official computer demo · ielts.org", "items": [
-              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131012334&context=exam", "label": "1 · Listening: the whole test", "note": "4 parts, 40 questions · with sound" },
-              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131013388&context=exam", "label": "2 · Reading: the whole test", "note": "3 texts, 40 questions" },
-              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131013741&context=exam", "label": "3 · Writing: the whole test", "note": "2 tasks" },
-              { "href": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test", "label": "4 · Speaking: sample tasks", "note": "Questions for all 3 parts" }
+            { "type": "brief", "title": "The whole test, from start to finish", "items": ["Open 1 → 4 in order: from the first Listening question to the last Speaking question.", "You don’t need to answer. Find the parts and the question types."] },
+            { "type": "links", "title": "💻 The full official demo · ielts.org", "items": [
+              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131012334&context=exam", "label": "1 · Listening: the whole test", "note": "Computer demo · 4 parts, questions 1–40 · with sound" },
+              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131013388&context=exam", "label": "2 · Reading: the whole test", "note": "Computer demo · 3 texts, questions 1–40" },
+              { "href": "https://demo-ielts.inspera.com/player/?assessmentRunId=131013741&context=exam", "label": "3 · Writing: the whole test", "note": "Computer demo · Task 1 and Task 2" },
+              { "href": "https://ielts.org/cdn/ielts-downloadable-assets/ielts-sample-tests/ielts-speaking-sample-tasks-2023.pdf", "label": "4 · Speaking: Parts 1, 2 and 3", "note": "Official sample tasks (PDF): there is no computer demo" }
             ] }
           ]
         },
@@ -631,7 +631,7 @@
         {
           "stage": "practice",
           "title": "Passage 1",
-          "minutes": 22,
+          "minutes": 20,
           "split": true,
           "blocks": [
             { "type": "minitask", "label": "Questions 1–8 · True / False / Not Given", "title": "True / False / Not Given", "task": "i2-tfng", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Passage 1" },
@@ -641,7 +641,7 @@
         {
           "stage": "production",
           "title": "Discussion",
-          "minutes": 8,
+          "minutes": 5,
           "blocks": [
             { "type": "brief", "title": "Speaking Part 3 · Noise", "items": ["Answer each question: your opinion, a reason, an example."] },
             {

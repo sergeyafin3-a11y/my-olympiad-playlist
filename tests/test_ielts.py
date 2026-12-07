@@ -297,7 +297,6 @@ def data2():
 
 
 OFFICIAL_LISTENING = "https://ielts.inspera.com/player/?assessmentRunId=189696078&context=exam#/section/184163671/question/184163670/scorableItem/1"
-OFFICIAL_TFNG = "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1"
 
 
 REC_STUB = """
@@ -453,7 +452,11 @@ class ReadingLesson(unittest.TestCase):
         hrefs = [x["href"] for b in self.blocks("The IELTS test") if b["type"] == "links" for x in b["items"]]
         self.assertEqual(hrefs[:3], ["https://demo-ielts.inspera.com/player/?assessmentRunId=%d&context=exam" % n
                                      for n in (131012334, 131013388, 131013741)])
-        self.assertIn("ielts.org", hrefs[3])
+        # Учитель 7.12: «всё от первого задания Listening до финального Speaking» — Speaking сразу на все три части, не общая страница.
+        self.assertEqual(hrefs[3], "https://ielts.org/cdn/ielts-downloadable-assets/ielts-sample-tests/ielts-speaking-sample-tasks-2023.pdf")
+        self.assertIn("rounded to the nearest 0.5", html)
+        self.assertIn("before or after", html)
+        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [10, 20, 5, 20, 5])
         self.assertIn("NOT GIVEN", self.page("True / False / Not Given"))
 
     def test_one_passage_with_all_its_questions_on_one_page(self):
@@ -471,10 +474,11 @@ class ReadingLesson(unittest.TestCase):
 
     def test_saved_answers_move_with_their_sections(self):
         # Добавлен раздел перед Passage 1: сохранённое переезжает вслед за заданиями.
-        old = {"i1rev": 3, "i2rev": 2, "picks": {}, "step": {"i2": 4}, "game": {"i2:4:1": {"pick": {"0": "T"}}, "i2:2:0": {"pick": {"1": "F"}}}}
-        out = ielts("i2", 0, init=old, with_store=True)["store"]
-        game = json.loads(out["olymp-lessons"])["game"]
-        self.assertEqual(sorted(game), ["i2:3:0", "i2:5:1"])
+        old = {"i1rev": 3, "i2rev": 2, "picks": {}, "step": {"i2": 4}, "timer": {"key": "i2:4:5", "end": 1},
+               "games": {"i2:4:1": {"pick": {"0": "T"}}, "i2:2:0": {"pick": {"1": "F"}}}}
+        saved = json.loads(ielts("i2", 0, init=old, with_store=True)["store"]["olymp-lessons"])
+        self.assertEqual(sorted(saved["games"]), ["i2:3:0", "i2:5:1"])
+        self.assertEqual(saved["timer"]["key"], "i2:5:5")
 
     def test_passage_keeps_its_place_after_check(self):
         # Проверка PR 97: «Check» перерисовывает страницу — прокрутка в окне текста не должна прыгать в начало.
