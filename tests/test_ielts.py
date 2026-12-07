@@ -432,16 +432,22 @@ class ReadingLesson(unittest.TestCase):
         self.assertTrue(hw.get("home"))
         self.assertEqual(hw.get("tries"), 2)
 
-    def test_warm_up_is_speaking_part_2(self):
-        # Учитель 7.12: «такой разминки не надо… давай со второго задания спикинга».
-        kinds = [b["type"] for b in self.blocks("Warm-up")]
-        self.assertEqual(kinds, ["brief", "timer", "speak", "list"])
-        speak = self.blocks("Warm-up")[2]
-        self.assertTrue(speak["title"].startswith("Describe "))
+    def test_warm_up_is_part_1_then_part_2_on_one_topic(self):
+        # Учитель 7.12: «в warm-up в два раза больше… одна тема по спикингу, чтобы развивалась в течение урока;
+        # сначала вопросы экзаменатора без подготовки, потом карточка».
+        w = self.blocks("Warm-up")
+        self.assertEqual([b["type"] for b in w], ["brief", "talk", "talk", "brief", "timer", "speak", "list"])
+        self.assertEqual([w[0]["title"], w[3]["title"]], ["Speaking Part 1", "Speaking Part 2"])
+        self.assertEqual(len(w[1]["items"]) + len(w[2]["items"]), 8)
+        self.assertEqual(w[2]["start"], 5)
+        self.assertIn("learning", w[1]["title"])
+        self.assertIn("teacher", w[2]["title"])
+        self.assertNotRegex(json.dumps(w), r"(?i)subject")
+        speak = w[5]
+        self.assertIn("taught you", speak["title"])
         self.assertEqual(speak["seconds"], 120)
-        self.assertEqual(len(speak["plan"]), 4)
-        other = [b["title"] for l in data2()["lessons"] for st in l["steps"] for b in st["blocks"] if b["type"] == "speak"]
-        self.assertEqual(other.count(speak["title"]), 1, "карточка не повторяет прошлые")
+        part3 = [b for b in self.blocks("Discussion") if b["type"] == "talk"][0]
+        self.assertIn("teaching and learning", part3["title"], "та же тема до конца урока")
 
     def test_the_whole_test_comes_first(self):
         html = self.page("The IELTS test")
@@ -456,7 +462,7 @@ class ReadingLesson(unittest.TestCase):
         self.assertEqual(hrefs[3], "https://ielts.org/cdn/ielts-downloadable-assets/ielts-sample-tests/ielts-speaking-sample-tasks-2023.pdf")
         self.assertIn("rounded to the nearest 0.5", html)
         self.assertIn("before or after", html)
-        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [10, 20, 5, 20, 5])
+        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [20, 10, 5, 20, 5])
         self.assertIn("NOT GIVEN", self.page("True / False / Not Given"))
 
     def test_one_passage_with_all_its_questions_on_one_page(self):
