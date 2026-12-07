@@ -75,8 +75,8 @@
     7: ["Compare with the sentence about Listening and Speaking.", "False: Reading and Writing differ between the versions."]
   };
 
-  // Урок 7.12.2026: Reading — True / False / Not Given и Matching sentence endings. Тексты наши, в стиле IELTS Academic Reading
-  // (официальный образец ielts.org подключён ссылкой). Ключи и места в тексте — в шпаргалке teacher/18-….
+  // Урок 7.12.2026: Reading, Passage 1 — один текст и два типа вопросов на одной странице (как в экзамене). Тексты наши,
+  // в стиле IELTS Academic Reading; официальные образцы ielts.org — ссылками в домашке (пересобрано по замечаниям учителя 7.12). Ключи и места в тексте — в шпаргалке teacher/18-….
   var TEXT1 = ["For most of human history, the loudest sounds that people heard were thunder and the occasional avalanche. Today, the average city resident lives with a constant background of traffic, construction and amplified music, and researchers increasingly regard noise as a pollutant in its own right. Studies conducted in several European cities suggest that long-term exposure to road noise above 55 decibels is associated with raised blood pressure, although the precise mechanism remains unclear. Some scientists argue that the body interprets unwanted sound as a threat, triggering the release of stress hormones even during sleep, when the individual is unaware of the disturbance.", "The effects on children appear to be particularly worrying. A frequently cited survey of primary schools near a major airport found that pupils in the noisiest classrooms were, on average, several months behind in reading compared with peers at quieter schools. Critics have pointed out, however, that the schools in the noisiest areas also tended to serve poorer communities, which makes it difficult to isolate the effect of noise from other disadvantages.", "Attempts to reduce urban noise have produced mixed results. Quieter road surfaces and electric buses have lowered levels on some streets, but planners note that most complaints from residents concern neighbours rather than traffic. In one northern city, an experiment in which residents were encouraged to report loud sources through a smartphone app led to a significant fall in complaints, yet the council later withdrew funding for the project. A growing number of architects now favour a different approach: instead of removing noise altogether, they design courtyards and parks in which pleasant natural sounds, such as running water, mask the sound of traffic."];
   var TEXT2 = ["Over the past two decades, the keyboard has largely replaced the pen in classrooms and offices, and many schools now teach typing earlier than cursive handwriting. Advocates of the change point out that typing is faster and that it allows students with poor motor control to produce legible work. Yet a growing body of research suggests that something may be lost.", "In one widely reported experiment, students who took notes by hand during a lecture performed better on conceptual questions a week later than those who typed, even though the typists had recorded considerably more of the lecture. The researchers proposed that, because handwriting is slow, students are forced to summarise ideas in their own words, which deepens understanding. Typists, by contrast, tend to transcribe the lecturer almost word for word, a process that requires little thought. However, a later attempt to repeat the study failed to reproduce the original result, and some psychologists now believe the effect was exaggerated.", "Brain-imaging studies offer another line of evidence. When children draw letters by hand, regions associated with reading become more active than when they simply type the same letters, an observation that has led some educators to argue that handwriting supports early literacy. Nevertheless, scientists caution that these findings are based on small samples, and no one has yet shown that the difference persists into adulthood.", "Few experts, therefore, are calling for the keyboard to be abandoned. Most suggest a balance: handwriting for learning and thinking, typing for producing long documents quickly."];
   window.PRACTICE["ielts-2"] = { all: [
@@ -97,12 +97,12 @@
       intro: "Complete each sentence with the correct ending, A–H. There are two extra endings.", text: TEXT1,
       opts: [ { k: "A", t: "have lowered noise on some streets." }, { k: "B", t: "reduced complaints but lost its funding." }, { k: "C", t: "is treated by the body as a possible danger." }, { k: "D", t: "are about neighbours, not about traffic." }, { k: "E", t: "pleasant sounds cover the noise of traffic." }, { k: "F", t: "the noisiest schools also served poorer areas." }, { k: "G", t: "cost more than the council had planned." }, { k: "H", t: "caused pupils to stop going to classes." } ],
       items: [
-        { n: 1, q: "Some scientists believe that unwanted sound", a: ["C"] },
-        { n: 2, q: "The airport survey is difficult to interpret because", a: ["F"] },
-        { n: 3, q: "Quieter road surfaces and electric buses", a: ["A"] },
-        { n: 4, q: "Most complaints from residents", a: ["D"] },
-        { n: 5, q: "The smartphone project in the northern city", a: ["B"] },
-        { n: 6, q: "Some architects now design parks and courtyards in which", a: ["E"] }
+        { n: 9, q: "Some scientists believe that unwanted sound", a: ["C"] },
+        { n: 10, q: "The airport survey is difficult to interpret because", a: ["F"] },
+        { n: 11, q: "Quieter road surfaces and electric buses", a: ["A"] },
+        { n: 12, q: "Most complaints from residents", a: ["D"] },
+        { n: 13, q: "The smartphone project in the northern city", a: ["B"] },
+        { n: 14, q: "Some architects now design parks and courtyards in which", a: ["E"] }
       ] },
     { id: "i2-tfng2", type: "choice", title: "True / False / Not Given", textTitle: "Pen or keyboard?",
       intro: "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).", text: TEXT2,
@@ -565,30 +565,41 @@
         {
           "stage": "warm-up",
           "title": "Warm-up",
-          "minutes": 12,
+          "minutes": 10,
+          "image": img("m26-rock-dog"),
           "blocks": [
-            { "type": "brief", "title": "Your homework", "items": ["Read your 3 mistakes to your teacher.", "Write each one correctly."] },
-            { "type": "storymap", "fields": [{ "id": "m1", "label": "Mistake 1 → correct version" }, { "id": "m2", "label": "Mistake 2 → correct version" }, { "id": "m3", "label": "Mistake 3 → correct version" }] },
-            { "type": "brief", "title": "Speaking Part 1 · Studies", "items": ["Answer in 2–3 sentences: opinion, reason, example."] },
             {
               "type": "talk",
-              "title": "Let’s talk about your studies.",
+              "title": "Would you rather…? Choose one and say why.",
               "items": [
-                "What subjects are you studying at the moment?",
-                "Why did you choose those subjects?",
-                "What do you find most difficult about your studies?",
-                "Do you prefer studying alone or with other people? (Why?)"
+                "…live in a busy city centre or in a quiet village?",
+                "…do everything with music on or in complete silence?",
+                "…lose your phone for a week or your headphones for a month?",
+                "…speak every language or play every instrument?",
+                "…have a neighbour who plays the drums or a neighbour with three loud dogs?",
+                "…be able to read minds or be invisible for one day?"
               ]
             }
           ]
         },
         {
           "stage": "presentation",
-          "title": "How it works",
-          "minutes": 5,
+          "title": "The Reading test",
+          "minutes": 8,
           "image": img("m09-focus"),
           "blocks": [
-            { "type": "vtable", "title": "📖 True / False / Not Given", "cols": [
+            { "type": "vtable", "title": "🗺 IELTS: the order of the exam", "cols": [
+              { "h": "1 · Listening", "lines": ["30 minutes", "4 parts, 40 questions"] },
+              { "h": "2 · Reading", "lines": ["60 minutes", "3 passages, 40 questions"] },
+              { "h": "3 · Writing", "lines": ["60 minutes", "2 tasks"] },
+              { "h": "Speaking", "lines": ["11–14 minutes", "separately, with an examiner"] }
+            ] },
+            { "type": "list", "title": "📖 One passage, several question types", "items": [
+              "Each passage has about 13 questions.",
+              "They usually come in 2 or 3 groups of different types, all about **the same text**.",
+              "Today: Passage 1 → True / False / Not Given, then sentence endings."
+            ] },
+            { "type": "vtable", "title": "✅ True / False / Not Given", "cols": [
               { "h": "TRUE", "lines": ["The text says the same thing."] },
               { "h": "FALSE", "lines": ["The text says the opposite."] },
               { "h": "NOT GIVEN", "lines": ["The text says nothing about it."] }
@@ -603,36 +614,18 @@
         },
         {
           "stage": "practice",
-          "title": "Official task",
-          "minutes": 8,
+          "title": "Passage 1",
+          "minutes": 30,
+          "split": true,
           "blocks": [
-            { "type": "brief", "title": "Official sample · ielts.org", "items": ["Open the task and read the text.", "Answer questions 1–3.", "Show your teacher where you found each answer."] },
-            { "type": "links", "title": "📖 Academic Reading", "items": [
-              { "href": "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1", "label": "True / False / Not Given", "note": "Official sample · ielts.org · 3 questions" }
-            ] }
-          ]
-        },
-        {
-          "stage": "practice",
-          "title": "Text 1",
-          "minutes": 14,
-          "image": img("m02-reading"),
-          "blocks": [
-            { "type": "minitask", "title": "True / False / Not Given", "task": "i2-tfng", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · True / False / Not Given" }
-          ]
-        },
-        {
-          "stage": "practice",
-          "title": "Sentence endings",
-          "minutes": 10,
-          "blocks": [
-            { "type": "minitask", "title": "Matching sentence endings", "task": "i2-endings", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6], "source": "IELTS Reading · Matching sentence endings" }
+            { "type": "minitask", "label": "Questions 1–8 · True / False / Not Given", "title": "True / False / Not Given", "task": "i2-tfng", "paras": [0, 1, 2], "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Passage 1" },
+            { "type": "minitask", "label": "Questions 9–14 · Sentence endings", "title": "Matching sentence endings", "task": "i2-endings", "items": [9, 10, 11, 12, 13, 14], "source": "IELTS Reading · Passage 1" }
           ]
         },
         {
           "stage": "production",
           "title": "Discussion",
-          "minutes": 11,
+          "minutes": 12,
           "blocks": [
             { "type": "brief", "title": "Speaking Part 3 · Noise", "items": ["Answer each question: your opinion, a reason, an example."] },
             {
@@ -658,6 +651,10 @@
             TRIES,
             { "type": "minitask", "title": "True / False / Not Given", "task": "i2-tfng2", "paras": [0, 1, 2, 3], "help": HELP_TFNG2, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · True / False / Not Given" },
             { "type": "minitask", "title": "Words from the texts", "task": "i2-words", "help": HELP_WORDS, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Vocabulary" },
+            { "type": "links", "title": "🎧 Official practice · ielts.org", "items": [
+              { "href": "https://ielts.inspera.com/player/?assessmentRunId=189696078&context=exam#/section/184163671/question/184163670/scorableItem/1", "label": "Listening: note completion", "note": "Real computer test screen · listen once" },
+              { "href": "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1", "label": "Reading: True / False / Not Given", "note": "Real computer test screen · 3 questions" }
+            ] },
             { "type": "brief", "title": "Speaking Part 2 at home", "items": ["Make notes for 1 minute: 5–6 key words.", "Speak for 2 minutes. Record yourself below.", "Listen once and send the recording to your teacher. Write down 3 mistakes you hear."] },
             { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
             {

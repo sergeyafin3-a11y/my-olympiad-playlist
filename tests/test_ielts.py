@@ -17,7 +17,7 @@ IELTS_SRC = (ROOT / "data" / "ielts.js").read_text(encoding="utf-8") if (ROOT / 
 
 def ielts(lesson_id, step, **kw):
     # Сброс прежнего варианта урока i1 (i1rev) — только для старых сохранений; по умолчанию сохранение уже новое.
-    kw.setdefault("init", {"i1rev": 3})
+    kw.setdefault("init", {"i1rev": 3, "i2rev": 2})
     return render_step(lesson_id, step, pre=IELTS_SRC, **kw)
 
 
@@ -296,6 +296,7 @@ def data2():
     return out["exposed"]
 
 
+OFFICIAL_LISTENING = "https://ielts.inspera.com/player/?assessmentRunId=189696078&context=exam#/section/184163671/question/184163670/scorableItem/1"
 OFFICIAL_TFNG = "https://ielts.inspera.com/player/?assessmentRunId=189698592&context=exam#/section/145434101/question/145431062/scorableItem/1"
 
 
@@ -404,9 +405,10 @@ class VoiceRecording(unittest.TestCase):
 
 
 class ReadingLesson(unittest.TestCase):
-    """Урок 7.12: Speaking-разминка + Reading «True / False / Not Given» и «Matching sentence endings».
-    Учитель 5.12: задания как в IELTS, без воды, реальной сложности; официальное задание ielts.org — по ссылке."""
-    TITLES = ["Warm-up", "How it works", "Official task", "Text 1", "Sentence endings", "Discussion", "Homework"]
+    """Урок 7.12, пересобран в день урока. Учитель: «без скачков, по порядку»: разминка без домашки и без вопросов
+    про школьные предметы; сначала как устроен экзамен; один текст и все вопросы к нему на одной странице
+    (как в IELTS); официальный сайт — дома, а не посреди урока."""
+    TITLES = ["Warm-up", "The Reading test", "Passage 1", "Discussion", "Homework"]
 
     def setUp(self):
         d = data2()
@@ -417,6 +419,10 @@ class ReadingLesson(unittest.TestCase):
     def blocks(self, title):
         return [s for s in self.l["steps"] if s["title"] == title][0]["blocks"]
 
+    def page(self, title, **kw):
+        i = [s["title"] for s in self.l["steps"]].index(title)
+        return ielts("i2", i, expose=self.pages, **kw)["exposed"]
+
     def test_lesson_shape(self):
         self.assertEqual(self.l["date"], "2026-12-07")
         self.assertEqual([s["title"] for s in self.l["steps"]], self.TITLES)
@@ -426,6 +432,60 @@ class ReadingLesson(unittest.TestCase):
         hw = self.l["steps"][-1]
         self.assertTrue(hw.get("home"))
         self.assertEqual(hw.get("tries"), 2)
+
+    def test_warm_up_is_only_talking_with_a_picture(self):
+        kinds = {b["type"] for b in self.blocks("Warm-up")}
+        self.assertEqual(kinds, {"talk"}, "без домашки, без полей для ввода")
+        text = json.dumps(self.blocks("Warm-up"), ensure_ascii=False)
+        self.assertNotRegex(text, r"(?i)homework|mistake|subject|studies|studying")
+        self.assertTrue(self.blocks("Warm-up")[0]["title"].startswith("Would you rather"))
+        self.assertGreaterEqual(len(self.blocks("Warm-up")[0]["items"]), 5)
+        self.assertIn("<img", self.page("Warm-up"))
+
+    def test_the_test_section_says_the_order_of_the_exam(self):
+        html = self.page("The Reading test")
+        order = [html.index(x) for x in ("1 · Listening", "2 · Reading", "3 · Writing", "Speaking")]
+        self.assertEqual(order, sorted(order))
+        for fact in ("3 passages", "40 questions", "60 minutes", "NOT GIVEN"):
+            self.assertIn(fact, html)
+
+    def test_one_passage_with_all_its_questions_on_one_page(self):
+        m = [b for b in self.blocks("Passage 1") if b["type"] == "minitask"]
+        self.assertEqual([b["task"] for b in m], ["i2-tfng", "i2-endings"])
+        self.assertEqual(m[0]["paras"], [0, 1, 2])
+        self.assertNotIn("paras", m[1], "текст один раз")
+        self.assertEqual(m[0]["items"] + m[1]["items"], list(range(1, 15)), "сквозная нумерация, как в экзамене")
+        html = self.page("Passage 1")
+        self.assertEqual(html.count("For most of human history"), 1)
+        self.assertLess(html.index("For most of human history"), html.index("Researchers now treat noise"))
+        self.assertIn("Questions 1–8", html)
+        self.assertIn("Questions 9–14", html)
+        self.assertIn('class="ls-split"', html, "текст и вопросы рядом")
+
+    def test_passage_keeps_its_place_after_check(self):
+        # Проверка PR 97: «Check» перерисовывает страницу — прокрутка в окне текста не должна прыгать в начало.
+        page = """
+          var passage = {scrollTop: 123};
+          document.querySelector = function(s){ return s === ".ls-passage" ? passage : null; };
+          var renders = 0;  // первый вызов — при загрузке страницы; дальше окно текста каждый раз новое, с начала
+          window.App.render = function(){ passage = {scrollTop: renders++ ? 0 : 123}; };
+        """
+        out = render_step("i2", 2, pre=IELTS_SRC + page, init={"i1rev": 3, "i2rev": 2},
+                          events=[["click", "lscheck", "i2:2:0"]], expose="passage.scrollTop")
+        self.assertEqual(out["exposed"], 123)
+
+    def test_no_official_site_in_class_but_at_home(self):
+        for s in self.l["steps"][:-1]:
+            self.assertNotIn("links", [b["type"] for b in s["blocks"]], s["title"])
+        links = [b for b in self.blocks("Homework") if b["type"] == "links"]
+        hrefs = [x["href"] for b in links for x in b["items"]]
+        self.assertEqual(hrefs, [OFFICIAL_LISTENING, OFFICIAL_TFNG])
+        self.assertRegex(self.page("Homework"), r'<a href="https://ielts\.inspera\.com/[^"]*" target="_blank" rel="noopener"')
+
+    def test_old_answers_of_the_first_version_are_dropped(self):
+        old = {"i1rev": 3, "picks": {}, "step": {"i2": 6}, "game": {"i2:3:0": {"pick": {"0": "T"}, "checked": True}}}
+        out = ielts("i2", 0, init=old, expose=self.pages)["exposed"]
+        self.assertIn("Section 1 of 5", out)
 
     def test_listed_in_the_ielts_tab_after_the_first_lesson(self):
         html = ielts("i2", 0, expose="window.App.routes.ielts(['ielts'])")["exposed"]
@@ -449,17 +509,6 @@ class ReadingLesson(unittest.TestCase):
         w = self.tasks["i2-words"]
         self.assertEqual(sorted(it["a"][0] for it in w["items"]), sorted(o["k"] for o in w["opts"] if o["k"] not in ("I", "J")))
 
-    def test_sections_use_the_tasks_and_show_the_text(self):
-        names = {"Text 1": "i2-tfng", "Sentence endings": "i2-endings"}
-        for title, tid in names.items():
-            m = [b for b in self.blocks(title) if b["type"] == "minitask"]
-            self.assertEqual([b["task"] for b in m], [tid])
-            self.assertEqual(m[0]["paras"], list(range(len(self.tasks[tid]["text"]))), "текст виден на экране")
-        i = self.l["steps"].index([s for s in self.l["steps"] if s["title"] == "Text 1"][0])
-        html = ielts("i2", i, expose=self.pages)["exposed"]
-        self.assertIn("The sound of the city", html)
-        self.assertLess(html.index("The sound of the city"), html.index("Researchers now treat noise"))
-
     def test_homework_shows_the_whole_second_text(self):
         # Проверка PR 95: в домашке видны все четыре абзаца текста 2.
         html = ielts("i2", len(self.l["steps"]) - 1, expose=self.pages)["exposed"]
@@ -471,18 +520,7 @@ class ReadingLesson(unittest.TestCase):
         t = self.tasks["i2-tfng"]["items"][2]["q"]
         self.assertTrue(t.startswith("Some scientists"), t)
 
-    def test_official_task_is_a_link_that_opens_a_new_tab(self):
-        links = [b for b in self.blocks("Official task") if b["type"] == "links"]
-        self.assertEqual(links[0]["items"][0]["href"], OFFICIAL_TFNG)
-        i = [j for j, s in enumerate(self.l["steps"]) if s["title"] == "Official task"][0]
-        html = ielts("i2", i, expose=self.pages)["exposed"]
-        self.assertRegex(html, r'<a href="https://ielts\.inspera\.com/[^"]*" target="_blank" rel="noopener"')
-        self.assertIn("ielts.org", html)
-
-    def test_warm_up_has_part_1_with_a_lead_in_and_the_mistakes(self):
-        talks = [b for b in self.blocks("Warm-up") if b["type"] == "talk"]
-        self.assertTrue(talks[0]["title"].startswith("Let’s talk about"))
-        self.assertTrue([b for b in self.blocks("Warm-up") if b["type"] == "storymap"], "три ошибки из домашки")
+    def test_discussion_is_part_3(self):
         part3 = [b for b in self.blocks("Discussion") if b["type"] == "talk"][0]
         self.assertTrue(part3["title"].startswith("Let’s talk about"))
         self.assertGreaterEqual(len(part3["items"]), 4)
