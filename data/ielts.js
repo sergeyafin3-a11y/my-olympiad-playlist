@@ -596,7 +596,7 @@
             ] },
             { "type": "list", "title": "📖 One passage, several question types", "items": [
               "Each passage has about 13 questions.",
-              "They come in 2 or 3 groups of different types, all about **the same text**.",
+              "They usually come in 2 or 3 groups of different types, all about **the same text**.",
               "Today: Passage 1 → True / False / Not Given, then sentence endings."
             ] },
             { "type": "vtable", "title": "✅ True / False / Not Given", "cols": [

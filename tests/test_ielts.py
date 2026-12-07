@@ -462,6 +462,18 @@ class ReadingLesson(unittest.TestCase):
         self.assertIn("Questions 9–14", html)
         self.assertIn('class="ls-split"', html, "текст и вопросы рядом")
 
+    def test_passage_keeps_its_place_after_check(self):
+        # Проверка PR 97: «Check» перерисовывает страницу — прокрутка в окне текста не должна прыгать в начало.
+        page = """
+          var passage = {scrollTop: 123};
+          document.querySelector = function(s){ return s === ".ls-passage" ? passage : null; };
+          var renders = 0;  // первый вызов — при загрузке страницы; дальше окно текста каждый раз новое, с начала
+          window.App.render = function(){ passage = {scrollTop: renders++ ? 0 : 123}; };
+        """
+        out = render_step("i2", 2, pre=IELTS_SRC + page, init={"i1rev": 3, "i2rev": 2},
+                          events=[["click", "lscheck", "i2:2:0"]], expose="passage.scrollTop")
+        self.assertEqual(out["exposed"], 123)
+
     def test_no_official_site_in_class_but_at_home(self):
         for s in self.l["steps"][:-1]:
             self.assertNotIn("links", [b["type"] for b in s["blocks"]], s["title"])

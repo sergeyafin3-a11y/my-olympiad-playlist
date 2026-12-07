@@ -284,7 +284,11 @@
   function stay() {
     save();
     var y = window.scrollY, old = document.querySelector(".ls-hero"), h0 = old ? old.offsetHeight : 0;
+    // Окно с текстом (split) прокручивается само — после «Check» оно должно остаться на том же абзаце.
+    var ps = document.querySelector(".ls-passage"), pt = ps ? ps.scrollTop : 0;
     A.render();
+    ps = document.querySelector(".ls-passage");
+    if (ps && pt) ps.scrollTop = pt;
     var img = document.querySelector(".ls-hero");
     if (img && h0 && !img.complete) {
       img.style.height = h0 + "px";
