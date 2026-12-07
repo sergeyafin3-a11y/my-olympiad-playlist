@@ -44,12 +44,22 @@
     st.i1rev = 3; save();
   }
   // Урок IELTS i2 пересобран в день урока (7.12.2026): разделы и задания сдвинулись — прежние ответы и позиция не подходят.
-  if (st.i2rev !== 2) {
+  if (st.i2rev !== 2 && st.i2rev !== 3) {
     Object.keys(st).forEach(function (k) { var o = st[k]; if (!o || typeof o !== "object" || Array.isArray(o)) return;
       if (k === "step") { delete o.i2; return; }
       Object.keys(o).forEach(function (x) { if (x.indexOf("i2:") === 0) delete o[x]; }); });
     if (st.timer && typeof st.timer.key === "string" && st.timer.key.indexOf("i2:") === 0) st.timer = null;
     st.i2rev = 2; save();
+  }
+  // 7.12: перед разбором True / False / Not Given добавлен раздел про весь экзамен — всё с третьего раздела переезжает на один дальше.
+  if (st.i2rev === 2) {
+    var mi2 = function (k) { var m = /^i2:([234]):(.*)$/.exec(k); return m ? "i2:" + (+m[1] + 1) + ":" + m[2] : k; };
+    Object.keys(st).forEach(function (k) { var o = st[k]; if (!o || typeof o !== "object" || Array.isArray(o)) return;
+      if (k === "step") { delete o.i2; return; }
+      var moved = {}; Object.keys(o).forEach(function (x) { if (mi2(x) !== x) { moved[mi2(x)] = o[x]; delete o[x]; } });
+      Object.keys(moved).forEach(function (x) { o[x] = moved[x]; }); });
+    if (st.timer && typeof st.timer.key === "string") st.timer.key = mi2(st.timer.key);
+    st.i2rev = 3; save();
   }
   // Буквы, напечатанные в настоящем задании урока: "l2:1:1" → {"6": "D"}. Помнятся, пока ходим по шагам.
   if (!st.paper || typeof st.paper !== "object" || Array.isArray(st.paper)) st.paper = {};
