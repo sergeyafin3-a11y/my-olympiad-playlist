@@ -160,7 +160,7 @@
     "When a honeybee returns to the hive after finding a rich patch of flowers, she does not keep the discovery to herself. On the vertical surface of the comb, usually close to the entrance, she performs a series of movements that other bees follow closely. The Austrian scientist Karl von Frisch spent more than two decades working out what these movements mean, and in 1973 his research earned him a share of a Nobel Prize.",
     "If the food is very near the hive, the returning bee performs a simple round dance, turning in circles first one way and then the other. This tells her companions that something worth visiting is close by, and the scent of the flowers clinging to her body helps them to recognise it. For more distant sources she uses the waggle dance. She runs in a straight line while shaking her abdomen, loops back to the starting point and repeats the run. The angle of this line, measured from the vertical, matches the angle between the food and the sun. The duration of the run indicates distance: the longer the bee waggles, the farther her sisters will have to fly.",
     "All of this takes place in darkness, so the audience cannot simply watch. Instead, followers crowd around the dancer and detect her movements through touch, vibrations in the comb and tiny currents of air. The system also copes with the passing of time. Because the sun moves across the sky, a bee that dances for a long period gradually changes the angle of her run. When cloud hides the sun, bees can still locate it by reading patterns of polarised light in any patch of blue sky.",
-    "For many years, some researchers doubted that bees actually used the information in the dance, suggesting that new foragers simply followed the smell of flowers. The argument was largely settled in 2005, when scientists used radar to track bees that had watched a dancer. Most set off towards the area the dance had indicated. Once there, however, they spent some time searching and few found the feeder itself, which suggests that sight and smell are needed to pinpoint the exact spot.",
+    "For many years, some researchers doubted that bees actually used the information in the dance, suggesting that new foragers simply followed the smell of flowers. The argument was largely settled in 2005, when scientists used radar to track bees that had watched a dancer advertising a feeder with no scent. Most set off towards the area the dance had indicated. Once there, however, they spent some time searching and few found the feeder itself, which suggests that sight and smell are needed to pinpoint the exact spot.",
     "Bees dance about more than food. When a colony splits in two, thousands of workers leave with the old queen and hang together in a cluster while a few hundred scouts search for a new home. A scout that finds a suitable hollow advertises it with waggle dances, and the better the site, the longer and more energetically she performs. Other scouts go to inspect the places on offer and, if they are impressed, dance for them too. Support for poorer sites gradually dies away. Once enough bees have gathered at one of them, the choice is made and the whole swarm takes off. The biologist Thomas Seeley, who studied this process for many years, has described it as a form of democracy in which the best option usually wins.",
     "Not every signal on the comb sends bees out to collect more. A forager who returns with nectar and has to wait too long for another worker to take it from her may begin a tremble dance, walking slowly across the comb while her body shakes. This appears to recruit more bees to the job of receiving and storing food. There is also a warning of a different kind. A bee that has been attacked at a feeding site may push her head against a dancer who is advertising the same place and give a brief buzz. Dancers who receive this stop signal are more likely to give up, so that fewer of their sisters are sent into danger.",
     "The dance is not entirely instinctive. For a study published in 2023, researchers set up colonies in which young bees had no experienced dancers to follow. Their first dances were far more disorderly than usual. With practice they improved the accuracy of the angle, but they never learned to signal distance correctly. Like human speech, it seems, the language of the honeybee has to be partly learned from others."
@@ -209,7 +209,7 @@
       items: [
         { n: 14, q: "For scientists who study adaptation, a city works like a ______ that nobody planned.", accept: ["laboratory"] },
         { n: 15, q: "The deeper notes of a bird’s song may be hard to hear because of ______.", accept: ["traffic"] },
-        { n: 16, q: "Where it was loud, male great tits raised the ______ of their songs.", accept: ["pitch"] },
+        { n: 16, q: "In louder areas, the songs of male great tits had a higher ______.", accept: ["pitch"] },
         { n: 17, q: "Cliff swallows in Nebraska frequently nest underneath road ______.", accept: ["bridges"] },
         { n: 18, q: "Over about three decades, the swallows’ ______ became shorter.", accept: ["wings"] },
         { n: 19, q: "City centres are hotter partly because man-made structures and surfaces retain ______.", accept: ["heat"] }
@@ -221,7 +221,7 @@
         { n: 21, q: "The Nebraska swallows now raise more young each year than they did thirty years ago.", a: ["NG"] },
         { n: 22, q: "Acorn ants need very little space to house an entire colony.", a: ["T"] },
         { n: 23, q: "Young ants bred indoors from city and rural colonies no longer differed from each other.", a: ["F"] },
-        { n: 24, q: "The moths from brightly lit places were found to lay fewer eggs than the others.", a: ["NG"] },
+        { n: 24, q: "The moths from brightly lit places were smaller than those from dark sites.", a: ["NG"] },
         { n: 25, q: "A new habit can only spread if the animals’ genes change.", a: ["F"] },
         { n: 26, q: "Scientists can easily tell whether a change has been learned or inherited.", a: ["F"] }
       ] },
@@ -262,12 +262,12 @@
   var HELP_WORDS3 = {
     1: ["Why can the others still smell the flowers when she is back in the hive?", "clinging = holding on, staying stuck."],
     2: ["The bees are already in the right area. What is still left to do?", "pinpoint = find the exact position."],
-    3: ["Read on: what happened to bees that had no one to follow?", "instinctive = natural, not taught."],
+    3: ["In class you read that bees with no older dancers to copy danced badly at first. What does that tell you about the dance?", "instinctive = natural, not taught."],
     4: ["What does a new road cut through in a forest?", "habitat = natural home."],
     5: ["What happens to a quiet voice next to a loud engine?", "drown out = be louder than another sound."],
     6: ["Imagine the numbers on a graph. What would the line look like?", "sharply = by a large amount."],
     7: ["How could one crow get the idea from another?", "imitation = copying."],
-    8: ["These young ants never lived in the city. Where could the ability come from?", "inherited = passed from parents."]
+    8: ["In class you read about young city ants raised in a laboratory, away from the city. Where could their ability come from?", "inherited = passed from parents."]
   };
 
   window.IELTS = [
