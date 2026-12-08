@@ -160,16 +160,18 @@
     "When a honeybee returns to the hive after finding a rich patch of flowers, she does not keep the discovery to herself. On the vertical surface of the comb, usually close to the entrance, she performs a series of movements that other bees follow closely. The Austrian scientist Karl von Frisch spent more than two decades working out what these movements mean, and in 1973 his research earned him a share of a Nobel Prize.",
     "If the food is very near the hive, the returning bee performs a simple round dance, turning in circles first one way and then the other. This tells her companions that something worth visiting is close by, and the scent of the flowers clinging to her body helps them to recognise it. For more distant sources she uses the waggle dance. She runs in a straight line while shaking her abdomen, loops back to the starting point and repeats the run. The angle of this line, measured from the vertical, matches the angle between the food and the sun. The duration of the run indicates distance: the longer the bee waggles, the farther her sisters will have to fly.",
     "All of this takes place in darkness, so the audience cannot simply watch. Instead, followers crowd around the dancer and detect her movements through touch, vibrations in the comb and tiny currents of air. The system also copes with the passing of time. Because the sun moves across the sky, a bee that dances for a long period gradually changes the angle of her run. When cloud hides the sun, bees can still locate it by reading patterns of polarised light in any patch of blue sky.",
-    "For many years, some researchers doubted that bees actually used the information in the dance, suggesting that new foragers simply followed the smell of flowers. The argument was largely settled in 2005, when scientists used radar to track bees that had watched a dancer. Most flew towards the area the dance had indicated, even though there was no scent to guide them. Having arrived, however, they often spent some time searching, which suggests that sight and smell are needed to pinpoint the exact spot.",
+    "For many years, some researchers doubted that bees actually used the information in the dance, suggesting that new foragers simply followed the smell of flowers. The argument was largely settled in 2005, when scientists used radar to track bees that had watched a dancer. Most set off towards the area the dance had indicated. Once there, however, they spent some time searching and few found the feeder itself, which suggests that sight and smell are needed to pinpoint the exact spot.",
     "Bees dance about more than food. When a colony splits in two, thousands of workers leave with the old queen and hang together in a cluster while a few hundred scouts search for a new home. A scout that finds a suitable hollow advertises it with waggle dances, and the better the site, the longer and more energetically she performs. Other scouts go to inspect the places on offer and, if they are impressed, dance for them too. Support for poorer sites gradually dies away. Once enough bees have gathered at one of them, the choice is made and the whole swarm takes off. The biologist Thomas Seeley, who studied this process for many years, has described it as a form of democracy in which the best option usually wins.",
-    "The dance is not entirely instinctive. A study published in 2023 raised colonies in which young bees had no experienced dancers to follow. Their first dances were far more disorderly than usual. With practice they improved the accuracy of the angle, but they never learned to signal distance correctly. Like human speech, it seems, the language of the honeybee has to be partly learned from others."
+    "Not every signal on the comb sends bees out to collect more. A forager who returns with nectar and has to wait too long for another worker to take it from her may begin a tremble dance, walking slowly across the comb while her body shakes. This appears to recruit more bees to the job of receiving and storing food. There is also a warning of a different kind. A bee that has been attacked at a feeding site may push her head against a dancer who is advertising the same place and give a brief buzz. Dancers who receive this stop signal are more likely to give up, so that fewer of their sisters are sent into danger.",
+    "The dance is not entirely instinctive. For a study published in 2023, researchers set up colonies in which young bees had no experienced dancers to follow. Their first dances were far more disorderly than usual. With practice they improved the accuracy of the angle, but they never learned to signal distance correctly. Like human speech, it seems, the language of the honeybee has to be partly learned from others."
   ];
   var CITY = [
     "Cities are usually described as places that drive wildlife away. Roads divide habitats, artificial light turns night into day and concrete replaces soil. Yet a surprising number of animals have not only survived in towns but appear to be changing in response to them. For biologists, the city has become an unplanned laboratory in which adaptation can be watched as it happens.",
     "Sound is one of the clearest examples. Traffic produces a low rumble that can drown out the deeper notes of birdsong. In a study of great tits in the Dutch city of Leiden, males living in noisy neighbourhoods were found to sing at a higher pitch than those in quieter ones. A higher song is less likely to be masked, so it stands a better chance of reaching a potential mate or warning off a rival.",
     "Bodies may change too. In Nebraska, cliff swallows often build their nests under road bridges, where passing vehicles are a constant danger. Over some thirty years, researchers who collected dead birds noticed that the number killed by traffic fell sharply. They also found that the wings of the surviving population had become shorter. Shorter wings allow a bird to take off more steeply and turn more quickly, which may help it to avoid an approaching car.",
     "Temperature plays a part as well. Because buildings and pavements store heat, city centres are often several degrees warmer than the surrounding countryside. Tiny acorn ants, whose whole colony can live inside a single acorn, have been studied in Cleveland, in the United States. Ants taken from the city coped with high temperatures better than ants from rural woodland, and the difference remained in young raised in the laboratory, which indicates that it is inherited.",
-    "Light is another force at work. Many night-flying insects are drawn to street lamps, where they circle until they are exhausted or eaten. In a Swiss study published in 2016, ermine moths from places with strong light pollution were considerably less attracted to a lamp than moths of the same species from dark sites, even though all of them had been raised under identical conditions. This suggests that, over many generations, the insects which resisted the glow left more descendants. The change may have a price, however. A moth that flies less is also likely to visit fewer flowers and to travel a shorter distance in search of a mate.",
+    "Light is another force at work. Many night-flying insects are drawn to street lamps, where they circle until they are exhausted or eaten. For a Swiss study published in 2016, researchers collected young ermine moth caterpillars and raised them all under identical conditions. As adults, those from places with strong light pollution were considerably less attracted to a lamp than those from dark sites. This suggests that, over many generations, the insects which resisted the glow left more descendants. The change may have a price, however. A moth that flies less is also likely to visit fewer flowers and to travel a shorter distance in search of a mate.",
+    "Isolation can leave a mark as well. In New York, white-footed mice live in parks that are surrounded by busy streets and tall buildings. Because they seldom travel from one green space to another, the groups living in different parks have gradually become genetically distinct. Researchers comparing them with mice from the countryside have also found differences in genes connected with the way food is processed, which may reflect what is available to eat in town. A park, in other words, can act rather like an island.",
     "Not every change should be called evolution. An animal may simply learn a new habit, such as a crow that drops hard nuts on a road and waits for passing cars to crack them. Such behaviour can spread through a population by imitation without any change in its genes. Telling the two apart is difficult, and it often requires raising animals from both environments under identical conditions. Even so, many researchers believe that cities, which continue to expand, will shape the future of numerous species."
   ];
   var OCTOPUS = [
@@ -187,39 +189,39 @@
         { n: 1, q: "Dances are usually performed on the comb near the ______ of the hive.", accept: ["entrance"] },
         { n: 2, q: "Round dance: followers recognise the flowers by their ______.", accept: ["scent", "smell"] },
         { n: 3, q: "Waggle dance: the bee shakes her ______ as she runs in a straight line.", accept: ["abdomen"] },
-        { n: 4, q: "The angle of the run shows where the food is in relation to the ______.", accept: ["sun"] },
+        { n: 4, q: "The angle of the run shows the difference between the direction of the food and that of the ______.", accept: ["sun"] },
         { n: 5, q: "The length of time the run lasts shows the ______ to the food.", accept: ["distance"] },
-        { n: 6, q: "In the dark, followers feel touch, air currents and ______ in the comb.", accept: ["vibrations"] },
-        { n: 7, q: "On cloudy days, bees use ______ light to find the sun.", accept: ["polarised", "polarized"] }
+        { n: 6, q: "Followers sense the dancer through touch, currents of air and ______ in the comb.", accept: ["vibrations"] },
+        { n: 7, q: "Even when it is cloudy, bees can get their bearings from ______ light.", accept: ["polarised", "polarized"] }
       ] },
     { id: "i3-tfng1", type: "choice", title: "True / False / Not Given", textTitle: "The language of the honeybee", text: BEES,
       intro: TFNG_INTRO, opts: TFNG_OPTS,
       items: [
-        { n: 8, q: "Von Frisch was the only scientist honoured by the Nobel Prize that he received.", a: ["F"] },
+        { n: 8, q: "Von Frisch did not have to share his Nobel Prize with anyone.", a: ["F"] },
         { n: 9, q: "The bees around the dancer can see her movements clearly.", a: ["F"] },
-        { n: 10, q: "Some researchers once believed that new foragers relied on smell rather than on the dance.", a: ["T"] },
-        { n: 11, q: "The 2005 radar experiment was more expensive than earlier studies of bees.", a: ["NG"] },
+        { n: 10, q: "Some researchers once believed that new foragers were guided by flower odour, not by the dance.", a: ["T"] },
+        { n: 11, q: "The researchers who used radar had themselves doubted the importance of the dance.", a: ["NG"] },
         { n: 12, q: "Bees that reached the indicated area always found the exact spot immediately.", a: ["F"] },
-        { n: 13, q: "Young bees without experienced dancers to follow did not learn to signal distance correctly.", a: ["T"] }
+        { n: 13, q: "Practice alone was not enough for untaught bees to communicate how far away food was.", a: ["T"] }
       ] },
     { id: "i3-sent", type: "text", title: "Sentence completion", textTitle: "Wild in the city", text: CITY,
       intro: "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
       items: [
         { n: 14, q: "For scientists who study adaptation, a city works like a ______ that nobody planned.", accept: ["laboratory"] },
         { n: 15, q: "The deeper notes of a bird’s song may be hard to hear because of ______.", accept: ["traffic"] },
-        { n: 16, q: "In noisy parts of Leiden, male great tits sang at a higher ______.", accept: ["pitch"] },
+        { n: 16, q: "Where it was loud, male great tits raised the ______ of their songs.", accept: ["pitch"] },
         { n: 17, q: "Cliff swallows in Nebraska frequently nest underneath road ______.", accept: ["bridges"] },
         { n: 18, q: "Over about three decades, the swallows’ ______ became shorter.", accept: ["wings"] },
-        { n: 19, q: "City centres are warmer partly because buildings and pavements hold on to ______.", accept: ["heat"] }
+        { n: 19, q: "City centres are hotter partly because man-made structures and surfaces retain ______.", accept: ["heat"] }
       ] },
     { id: "i3-tfng2", type: "choice", title: "True / False / Not Given", textTitle: "Wild in the city", text: CITY,
       intro: TFNG_INTRO, opts: TFNG_OPTS,
       items: [
         { n: 20, q: "Fewer cliff swallows were being killed by vehicles by the end of the study.", a: ["T"] },
-        { n: 21, q: "Swallows with shorter wings raise more chicks than other swallows.", a: ["NG"] },
-        { n: 22, q: "A whole colony of acorn ants is small enough to live in one acorn.", a: ["T"] },
-        { n: 23, q: "The city ants’ ability to cope with heat disappeared in young raised in a laboratory.", a: ["F"] },
-        { n: 24, q: "Great tits in Leiden sing more often than great tits in other Dutch cities.", a: ["NG"] },
+        { n: 21, q: "The Nebraska swallows now raise more young each year than they did thirty years ago.", a: ["NG"] },
+        { n: 22, q: "Acorn ants need very little space to house an entire colony.", a: ["T"] },
+        { n: 23, q: "Young ants bred indoors from city and rural colonies no longer differed from each other.", a: ["F"] },
+        { n: 24, q: "The moths from brightly lit places were found to lay fewer eggs than the others.", a: ["NG"] },
         { n: 25, q: "A new habit can only spread if the animals’ genes change.", a: ["F"] },
         { n: 26, q: "Scientists can easily tell whether a change has been learned or inherited.", a: ["F"] }
       ] },
@@ -227,15 +229,15 @@
       intro: "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
       items: [
         { n: 1, q: "Two of an octopus’s three hearts send blood through its ______.", accept: ["gills"] },
-        { n: 2, q: "Its blood is blue because ______ is used to carry oxygen.", accept: ["copper"] },
+        { n: 2, q: "Its blood has an unusual colour because it relies on ______, not iron, to transport oxygen.", accept: ["copper"] },
         { n: 3, q: "Most of the animal’s neurons are found in its ______.", accept: ["arms"] },
         { n: 4, q: "Colour changes are produced by special cells in the ______.", accept: ["skin"] },
         { n: 5, q: "An octopus can change its texture to look like rocks or ______.", accept: ["weed"] },
-        { n: 6, q: "Captive octopuses have learned to unscrew the lids of ______.", accept: ["jars"] },
-        { n: 7, q: "Females usually go without food while protecting their ______.", accept: ["eggs"] }
+        { n: 6, q: "Some captive octopuses have worked out how to open ______ to get a meal.", accept: ["jars"] },
+        { n: 7, q: "While watching over their ______, females generally give up feeding.", accept: ["eggs"] }
       ] },
     { id: "i3-words", type: "choice", title: "Words from the texts", intro: "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.",
-      opts: [ { k: "A", t: "to find the exact position of something" }, { k: "B", t: "done naturally, without being taught" }, { k: "C", t: "to be so loud that another sound cannot be heard" }, { k: "D", t: "the natural home of an animal or plant" }, { k: "E", t: "suddenly and by a large amount" }, { k: "F", t: "the act of copying what others do" }, { k: "G", t: "passed from parents to their young" }, { k: "H", t: "to hold on tightly or stay stuck to something" }, { k: "I", t: "to disappear completely" }, { k: "J", t: "to make something stronger" } ],
+      opts: [ { k: "A", t: "to find the exact position of something" }, { k: "B", t: "done naturally, without being taught" }, { k: "C", t: "to be so loud that another sound cannot be heard" }, { k: "D", t: "the natural home of an animal or plant" }, { k: "E", t: "by a large amount" }, { k: "F", t: "the act of copying what others do" }, { k: "G", t: "passed from parents to their young" }, { k: "H", t: "to hold on tightly or stay stuck to something" }, { k: "I", t: "to disappear completely" }, { k: "J", t: "to make something stronger" } ],
       items: [
         { n: 1, q: "The word “clinging” in: “…the scent of the flowers clinging to her body…”", a: ["H"] },
         { n: 2, q: "The word “pinpoint” in: “…sight and smell are needed to pinpoint the exact spot.”", a: ["A"] },
@@ -249,7 +251,7 @@
   ] };
 
   var HELP_I3 = {
-    1: ["Look at the first paragraph. What do the two outer hearts push blood through?", "“two push blood through the gills”."],
+    1: ["Look at the first paragraph. What do two of the hearts push blood through?", "“two push blood through the gills”."],
     2: ["Find the word “blue”. What does the blood use instead of iron?", "“using copper rather than iron”."],
     3: ["Find the number of neurons. Where are two thirds of them?", "“located not in the head but in the arms”."],
     4: ["Look for the paragraph about disguise: where are the special cells?", "“Special cells in the skin”."],
@@ -258,14 +260,14 @@
     7: ["Read the last sentence. What does the female guard?", "“while she guards her eggs”."]
   };
   var HELP_WORDS3 = {
-    1: ["The smell stays on her body while she flies home.", "clinging = holding on, staying stuck."],
-    2: ["They are near the food but still need the exact place.", "pinpoint = find the exact position."],
-    3: ["The next sentences say bees need to learn it from others.", "instinctive = natural, not taught."],
-    4: ["Roads cut them into pieces. Animals live there.", "habitat = natural home."],
-    5: ["A low noise from cars, and birds that cannot be heard.", "drown out = be louder than another sound."],
-    6: ["How did the number go down: slowly, or a lot?", "sharply = suddenly and a lot."],
-    7: ["One bird sees another and does the same.", "imitation = copying."],
-    8: ["The young had it even though they grew up in a laboratory.", "inherited = passed from parents."]
+    1: ["Why can the others still smell the flowers when she is back in the hive?", "clinging = holding on, staying stuck."],
+    2: ["The bees are already in the right area. What is still left to do?", "pinpoint = find the exact position."],
+    3: ["Read on: what happened to bees that had no one to follow?", "instinctive = natural, not taught."],
+    4: ["What does a new road cut through in a forest?", "habitat = natural home."],
+    5: ["What happens to a quiet voice next to a loud engine?", "drown out = be louder than another sound."],
+    6: ["Imagine the numbers on a graph. What would the line look like?", "sharply = by a large amount."],
+    7: ["How could one crow get the idea from another?", "imitation = copying."],
+    8: ["These young ants never lived in the city. Where could the ability come from?", "inherited = passed from parents."]
   };
 
   window.IELTS = [
@@ -881,7 +883,7 @@
             { "type": "list", "title": "✏️ Notes, sentences, tables: fill the gap from the text", "items": [
               "**ONE WORD ONLY** means exactly one word.",
               "Copy the word from the text: same form, same spelling.",
-              "In these tasks the answers follow the order of the text."
+              "Sentence completion follows the order of the text. In notes, tables and summaries the answers may come in a different order."
             ] },
             { "type": "list", "title": "🔍 Four steps", "items": [
               "Read the instruction: how many words?",
@@ -898,7 +900,7 @@
           "minutes": 18,
           "split": true,
           "blocks": [
-            { "type": "minitask", "label": "Questions 1–7 · Note completion", "title": "Note completion", "task": "i3-notes", "paras": [0, 1, 2, 3, 4, 5], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · Passage 1" },
+            { "type": "minitask", "label": "Questions 1–7 · Note completion", "title": "Note completion", "task": "i3-notes", "paras": [0, 1, 2, 3, 4, 5, 6], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · Passage 1" },
             { "type": "minitask", "label": "Questions 8–13 · True / False / Not Given", "title": "True / False / Not Given", "task": "i3-tfng1", "items": [8, 9, 10, 11, 12, 13], "source": "IELTS Reading · Passage 1" }
           ]
         },
@@ -908,7 +910,7 @@
           "minutes": 17,
           "split": true,
           "blocks": [
-            { "type": "minitask", "label": "Questions 14–19 · Sentence completion", "title": "Sentence completion", "task": "i3-sent", "paras": [0, 1, 2, 3, 4, 5], "items": [14, 15, 16, 17, 18, 19], "source": "IELTS Reading · Passage 2" },
+            { "type": "minitask", "label": "Questions 14–19 · Sentence completion", "title": "Sentence completion", "task": "i3-sent", "paras": [0, 1, 2, 3, 4, 5, 6], "items": [14, 15, 16, 17, 18, 19], "source": "IELTS Reading · Passage 2" },
             { "type": "minitask", "label": "Questions 20–26 · True / False / Not Given", "title": "True / False / Not Given", "task": "i3-tfng2", "items": [20, 21, 22, 23, 24, 25, 26], "source": "IELTS Reading · Passage 2" }
           ]
         },

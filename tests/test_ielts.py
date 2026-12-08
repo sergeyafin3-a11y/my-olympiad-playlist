@@ -660,6 +660,24 @@ class CompletionLesson(unittest.TestCase):
             self.assertEqual(pos, sorted(pos), "ответы идут по порядку текста: " + t["id"])
         self.assertEqual(checked, 3)
 
+    def test_no_answer_is_printed_in_another_question(self):
+        # Проверка PR 101: ответы одного задания не должны читаться в соседних вопросах той же страницы.
+        for s in self.l["steps"]:
+            items = [it for b in s["blocks"] if b["type"] == "minitask" for it in self.tasks[b["task"]]["items"] if b["task"] != "i3-words"]
+            for it in items:
+                for word in it.get("accept", []):
+                    for other in items:
+                        self.assertNotRegex(other["q"].lower(), r"\b%s\b" % word, (s["title"], it["n"], word, other["n"]))
+
+    def test_passages_are_close_to_exam_length(self):
+        for tid in ("i3-notes", "i3-sent"):
+            self.assertGreaterEqual(sum(len(p.split()) for p in self.tasks[tid]["text"]), 600, tid)
+
+    def test_rule_about_order_is_only_for_sentences(self):
+        text = json.dumps(self.blocks("Completion tasks"), ensure_ascii=False)
+        self.assertIn("Sentence completion follows the order of the text", text)
+        self.assertIn("different order", text)
+
     def test_choice_keys(self):
         for t in self.tasks.values():
             if t["type"] != "choice":
