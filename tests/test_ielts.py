@@ -678,6 +678,20 @@ class CompletionLesson(unittest.TestCase):
         self.assertIn("Sentence completion follows the order of the text", text)
         self.assertIn("different order", text)
 
+    def test_it_snows_in_this_lesson_only(self):
+        # Учитель 9.12: «чтобы в этом уроке шёл снег… только в следующем уроке».
+        for i in range(len(self.l["steps"])):
+            html = ielts("i3", i, expose=self.pages)["exposed"]
+            self.assertEqual(html.count('class="ls-snow"'), 1, i)
+        self.assertIn('aria-hidden="true"', html)
+        self.assertGreaterEqual(html.count("<i style="), 30, "снежинки")
+        for other in ("i1", "i2"):
+            self.assertNotIn("ls-snow", ielts(other, 0, expose="window.App.routes.ielts(['ielts', '%s'])" % other)["exposed"])
+        self.assertNotIn("ls-snow", ielts("i3", 0, expose="window.App.routes.ielts(['ielts'])")["exposed"])
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertRegex(src, r"\.ls-snow\{[^}]*pointer-events:none", "снег не мешает нажимать")
+        self.assertRegex(src, r"prefers-reduced-motion[^\"]*\.ls-snow\{display:none")
+
     def test_choice_keys(self):
         for t in self.tasks.values():
             if t["type"] != "choice":
