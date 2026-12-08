@@ -23,6 +23,13 @@
       var g = Vo.grade(w, ok, Date.now()); W = Vo.update(W, id, { level: g.level, seen: g.seen }); save();
     },
     color: COLOR,
+    // Сохранить сразу, с переводом и примером (vocabulary pack в уроках IELTS, учитель 9.12).
+    add: function (entry) {
+      var before = W; W = Vo.add(W, entry, Date.now());
+      if (!save()) { W = before; return false; }
+      return true;
+    },
+    has: function (term) { var k = Vo.norm(term); return W.some(function (w) { return Vo.norm(w.term) === k; }); },
     // Предложить сохранить слово или фразу целиком (кнопки-слова в разминках).
     offer: function (term, ctx) { showPill({ term: term, ctx: ctx || "" }); }
   };
