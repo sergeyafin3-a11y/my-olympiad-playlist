@@ -592,5 +592,145 @@ class ReadingLesson(unittest.TestCase):
         self.assertIn("✗ Answer", second)
 
 
+class CompletionLesson(unittest.TestCase):
+    """Урок 14.12 (учитель 9.12: «следующий урок — снова отработка reading»; после 7.12: «час с одним типом — мало»).
+    Разминка Speaking Part 1 → Part 2 на одну тему, Part 3 в конце; два текста, 26 вопросов, текст и вопросы рядом."""
+    TITLES = ["Warm-up", "Completion tasks", "Passage 1", "Passage 2", "Discussion", "Homework"]
+
+    def setUp(self):
+        d = ielts("i3", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-3'].all}")["exposed"]
+        self.l = [x for x in d["lessons"] if x["id"] == "i3"][0]
+        self.tasks = {t["id"]: t for t in d["tasks"]}
+        self.pages = "window.App.routes.ielts(['ielts', 'i3'])"
+
+    def blocks(self, title):
+        return [s for s in self.l["steps"] if s["title"] == title][0]["blocks"]
+
+    def page(self, title):
+        return ielts("i3", [s["title"] for s in self.l["steps"]].index(title), expose=self.pages)["exposed"]
+
+    def test_shape(self):
+        self.assertEqual(self.l["date"], "2026-12-14")
+        self.assertEqual([s["title"] for s in self.l["steps"]], self.TITLES)
+        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [15, 5, 18, 17, 5])
+        self.assertTrue(self.l["aims"][0].startswith("🎯 Goal:"))
+        self.assertEqual(self.l["steps"][-1].get("tries"), 2)
+
+    def test_speaking_is_one_topic_through_the_lesson(self):
+        w = self.blocks("Warm-up")
+        self.assertEqual([b["type"] for b in w], ["brief", "talk", "talk", "brief", "timer", "speak", "list"])
+        self.assertIn("animals", w[1]["title"])
+        self.assertIn("animal", w[5]["title"])
+        self.assertIn("animals", [b for b in self.blocks("Discussion") if b["type"] == "talk"][0]["title"])
+
+    def test_two_passages_with_26_questions_side_by_side(self):
+        numbers = []
+        for title in ("Passage 1", "Passage 2"):
+            step = [s for s in self.l["steps"] if s["title"] == title][0]
+            self.assertTrue(step.get("split"))
+            m = [b for b in step["blocks"] if b["type"] == "minitask"]
+            self.assertEqual(len(m), 2)
+            text = self.tasks[m[0]["task"]]["text"]
+            self.assertGreaterEqual(sum(len(p.split()) for p in text), 480, "настоящий объём текста: " + title)
+            self.assertEqual(m[0]["paras"], list(range(len(text))))
+            self.assertNotIn("paras", m[1])
+            numbers += m[0]["items"] + m[1]["items"]
+            html = self.page(title)
+            self.assertIn('class="ls-split"', html)
+            self.assertEqual(html.count(text[0][:40]), 1)
+        self.assertEqual(numbers, list(range(1, 27)))
+
+    def test_completion_answers_are_one_word_from_the_text_in_order(self):
+        checked = 0
+        for t in self.tasks.values():
+            if t["type"] == "choice":
+                continue
+            checked += 1
+            self.assertIn("ONE WORD ONLY", t["intro"])
+            text = " ".join(t["text"]).lower()
+            pos = []
+            for it in t["items"]:
+                self.assertEqual(it["q"].count("______"), 1, it["q"])
+                word = it["accept"][0].lower()
+                self.assertRegex(word, r"^[a-z]+$", "одно слово")
+                m = re.search(r"\b%s\b" % word, text)
+                self.assertTrue(m, "слова нет в тексте: " + word)
+                self.assertNotRegex(it["q"].lower(), r"\b%s\b" % word, "ответ виден в самом вопросе")
+                pos.append(m.start())
+            self.assertEqual(pos, sorted(pos), "ответы идут по порядку текста: " + t["id"])
+        self.assertEqual(checked, 3)
+
+    def test_no_answer_is_printed_in_another_question(self):
+        # Проверка PR 101: ответы одного задания не должны читаться в соседних вопросах той же страницы.
+        for s in self.l["steps"]:
+            items = [it for b in s["blocks"] if b["type"] == "minitask" for it in self.tasks[b["task"]]["items"] if b["task"] != "i3-words"]
+            for it in items:
+                for word in it.get("accept", []):
+                    for other in items:
+                        self.assertNotRegex(other["q"].lower(), r"\b%s\b" % word, (s["title"], it["n"], word, other["n"]))
+
+    def test_passages_are_close_to_exam_length(self):
+        for tid in ("i3-notes", "i3-sent"):
+            self.assertGreaterEqual(sum(len(p.split()) for p in self.tasks[tid]["text"]), 600, tid)
+
+    def test_rule_about_order_is_only_for_sentences(self):
+        text = json.dumps(self.blocks("Completion tasks"), ensure_ascii=False)
+        self.assertIn("Sentence completion follows the order of the text", text)
+        self.assertIn("different order", text)
+
+    def test_it_snows_in_this_lesson_only(self):
+        # Учитель 9.12: «чтобы в этом уроке шёл снег… только в следующем уроке».
+        for i in range(len(self.l["steps"])):
+            html = ielts("i3", i, expose=self.pages)["exposed"]
+            self.assertEqual(html.count('class="ls-snow"'), 1, i)
+        self.assertIn('aria-hidden="true"', html)
+        self.assertGreaterEqual(html.count("<i style="), 30, "снежинки")
+        for other in ("i1", "i2"):
+            self.assertNotIn("ls-snow", ielts(other, 0, expose="window.App.routes.ielts(['ielts', '%s'])" % other)["exposed"])
+        self.assertNotIn("ls-snow", ielts("i3", 0, expose="window.App.routes.ielts(['ielts'])")["exposed"])
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertRegex(src, r"\.ls-snow\{[^}]*pointer-events:none", "снег не мешает нажимать")
+        self.assertRegex(src, r"prefers-reduced-motion[^\"]*\.ls-snow\{display:none")
+
+    def test_choice_keys(self):
+        for t in self.tasks.values():
+            if t["type"] != "choice":
+                continue
+            keys = {o["k"] for o in t["opts"]}
+            for it in t["items"]:
+                self.assertIn(it["a"][0], keys, t["id"])
+            if keys == {"T", "F", "NG"}:
+                self.assertEqual({it["a"][0] for it in t["items"]}, keys, t["id"])
+            else:
+                used = [it["a"][0] for it in t["items"]]
+                self.assertEqual(len(set(used)), len(used))
+
+    def test_typed_answer_is_checked(self):
+        i = self.TITLES.index("Passage 1")
+        ev = [["type", "tfin", "i3:%d:0:0" % i, "Entrance"], ["click", "lscheck", "i3:%d:0" % i]]
+        html = ielts("i3", i, events=ev, expose=self.pages)["exposed"]
+        self.assertIn("✓ Right!", html)
+
+    def test_homework(self):
+        hw = self.l["steps"][-1]
+        self.assertTrue(hw.get("home"))
+        minis = [b for b in hw["blocks"] if b["type"] == "minitask"]
+        self.assertEqual(len(minis), 2)
+        for b in minis:
+            for it in self.tasks[b["task"]]["items"]:
+                hint, why = b["help"][str(it["n"])]
+                self.assertTrue(why)
+                if "accept" in it:
+                    self.assertNotRegex(hint.lower(), r"\b%s\b" % it["accept"][0].lower(), it["n"])
+        self.assertIn("record", [b["type"] for b in hw["blocks"]])
+
+    def test_every_section_renders_in_english(self):
+        for i in range(len(self.l["steps"])):
+            html = ielts("i3", i, expose=self.pages)["exposed"]
+            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
+            self.assertNotRegex(html, "[А-Яа-яЁё]")
+            self.assertNotIn("undefined", html)
+
+
 if __name__ == "__main__":
     unittest.main()

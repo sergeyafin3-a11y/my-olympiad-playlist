@@ -136,6 +136,7 @@
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
     ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
+    ".ls-snow{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:9}.ls-snow i{position:absolute;top:-30px;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 4px rgba(140,190,255,.8);animation:ls-fall linear infinite}@keyframes ls-fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ls-snow{display:none}}",
     ".ls-split .ls-passage{margin-top:14px}@media (min-width:900px){.ls-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;width:min(1120px,100vw - 40px);margin-left:calc(50% - min(1120px,100vw - 40px)/2)}.ls-split .ls-passage{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}}",
     ".ls-rec{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.ls-rec h3{font-size:16px;margin-bottom:6px}.ls-rec audio{display:block;width:100%;margin:8px 0}.ls-rec .listen{margin-top:8px}.ls-rec a.ghost{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none}",
     ".ls-talk{margin:10px 0 0;padding-left:22px}.ls-talk li{margin:7px 0;font-size:16px;line-height:1.45}",
@@ -289,6 +290,17 @@
   // **жирный** в тексте урока — без HTML в данных.
   // Обложка урока в списке — та же картинка, маленьким квадратом (обрезка через CSS).
   function thumb(u) { return u; }
+  // Снег поверх урока (учитель 9.12: «чтобы в этом уроке шёл снег»; урок с флагом snow). Нажатиям не мешает.
+  // Урок перерисовывается целиком после нажатий — задержка считается от часов, чтобы снежинки не прыгали в начало.
+  function snow() {
+    var now = Date.now() / 1000, h = '<div class="ls-snow" aria-hidden="true">';
+    for (var n = 0; n < 36; n++) {
+      var dur = 9 + (n * 7) % 11, size = 10 + (n * 5) % 13;
+      h += '<i style="left:' + (n * 61) % 100 + '%;font-size:' + size + 'px;opacity:' + (0.35 + (n % 5) / 10) +
+        ';animation-duration:' + dur + 's;animation-delay:-' + ((now + n * 1.7) % dur).toFixed(2) + 's">❄</i>';
+    }
+    return h + '</div>';
+  }
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
   // Перерисовка урока после нажатия — на том же месте. Учитель 26.10: «нажимаю на слово — вся страница едет
   // вниз». Разметка заменяется целиком, и новая картинка раздела, пока не догрузилась (Safari), — без высоты:
@@ -372,6 +384,7 @@
       return h + '</div>';
     }
     var i = Math.min(st.step[l.id] || 0, l.steps.length - 1), s = l.steps[i];
+    if (l.snow) h += snow();
     if (i === 0 && l.aims) h += '<div class="ls-box"><h3>Today\'s aims</h3><ul class="ls-ol">' + l.aims.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
     h += '<div class="ls-steps" role="tablist" aria-label="Lesson steps">' + l.steps.map(function (x, j) {
       return '<button class="' + (j === i ? 'on' : j < i ? 'past' : '') + '" data-lsgo="' + l.id + ':' + j + '" role="tab" aria-selected="' + (j === i) + '">' + (j + 1) + ' · ' + esc(x.title) + '</button>';

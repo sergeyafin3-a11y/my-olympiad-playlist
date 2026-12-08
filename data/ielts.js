@@ -154,6 +154,122 @@
     8: ["Look at the words before it. Is noise treated as an extra effect of something, or as a problem by itself?", "In its own right = considered separately, not as part of something else."]
   };
 
+  // Урок 14.12.2026: Reading — completion (ONE WORD ONLY) и True / False / Not Given, два текста по 13 вопросов, тема дня — животные.
+  // Тексты наши, в стиле IELTS Academic Reading (не официальные). Ключи и места в тексте — в шпаргалке teacher/20-….
+  var BEES = [
+    "When a honeybee returns to the hive after finding a rich patch of flowers, she does not keep the discovery to herself. On the vertical surface of the comb, usually close to the entrance, she performs a series of movements that other bees follow closely. The Austrian scientist Karl von Frisch spent more than two decades working out what these movements mean, and in 1973 his research earned him a share of a Nobel Prize.",
+    "If the food is very near the hive, the returning bee performs a simple round dance, turning in circles first one way and then the other. This tells her companions that something worth visiting is close by, and the scent of the flowers clinging to her body helps them to recognise it. For more distant sources she uses the waggle dance. She runs in a straight line while shaking her abdomen, loops back to the starting point and repeats the run. The angle of this line, measured from the vertical, matches the angle between the food and the sun. The duration of the run indicates distance: the longer the bee waggles, the farther her sisters will have to fly.",
+    "All of this takes place in darkness, so the audience cannot simply watch. Instead, followers crowd around the dancer and detect her movements through touch, vibrations in the comb and tiny currents of air. The system also copes with the passing of time. Because the sun moves across the sky, a bee that dances for a long period gradually changes the angle of her run. When cloud hides the sun, bees can still locate it by reading patterns of polarised light in any patch of blue sky.",
+    "For many years, some researchers doubted that bees actually used the information in the dance, suggesting that new foragers simply followed the smell of flowers. The argument was largely settled in 2005, when scientists used radar to track bees that had watched a dancer advertising a feeder with no scent. Most set off towards the area the dance had indicated. Once there, however, they spent some time searching and few found the feeder itself, which suggests that sight and smell are needed to pinpoint the exact spot.",
+    "Bees dance about more than food. When a colony splits in two, thousands of workers leave with the old queen and hang together in a cluster while a few hundred scouts search for a new home. A scout that finds a suitable hollow advertises it with waggle dances, and the better the site, the longer and more energetically she performs. Other scouts go to inspect the places on offer and, if they are impressed, dance for them too. Support for poorer sites gradually dies away. Once enough bees have gathered at one of them, the choice is made and the whole swarm takes off. The biologist Thomas Seeley, who studied this process for many years, has described it as a form of democracy in which the best option usually wins.",
+    "Not every signal on the comb sends bees out to collect more. A forager who returns with nectar and has to wait too long for another worker to take it from her may begin a tremble dance, walking slowly across the comb while her body shakes. This appears to recruit more bees to the job of receiving and storing food. There is also a warning of a different kind. A bee that has been attacked at a feeding site may push her head against a dancer who is advertising the same place and give a brief buzz. Dancers who receive this stop signal are more likely to give up, so that fewer of their sisters are sent into danger.",
+    "The dance is not entirely instinctive. For a study published in 2023, researchers set up colonies in which young bees had no experienced dancers to follow. Their first dances were far more disorderly than usual. With practice they improved the accuracy of the angle, but they never learned to signal distance correctly. Like human speech, it seems, the language of the honeybee has to be partly learned from others."
+  ];
+  var CITY = [
+    "Cities are usually described as places that drive wildlife away. Roads divide habitats, artificial light turns night into day and concrete replaces soil. Yet a surprising number of animals have not only survived in towns but appear to be changing in response to them. For biologists, the city has become an unplanned laboratory in which adaptation can be watched as it happens.",
+    "Sound is one of the clearest examples. Traffic produces a low rumble that can drown out the deeper notes of birdsong. In a study of great tits in the Dutch city of Leiden, males living in noisy neighbourhoods were found to sing at a higher pitch than those in quieter ones. A higher song is less likely to be masked, so it stands a better chance of reaching a potential mate or warning off a rival.",
+    "Bodies may change too. In Nebraska, cliff swallows often build their nests under road bridges, where passing vehicles are a constant danger. Over some thirty years, researchers who collected dead birds noticed that the number killed by traffic fell sharply. They also found that the wings of the surviving population had become shorter. Shorter wings allow a bird to take off more steeply and turn more quickly, which may help it to avoid an approaching car.",
+    "Temperature plays a part as well. Because buildings and pavements store heat, city centres are often several degrees warmer than the surrounding countryside. Tiny acorn ants, whose whole colony can live inside a single acorn, have been studied in Cleveland, in the United States. Ants taken from the city coped with high temperatures better than ants from rural woodland, and the difference remained in young raised in the laboratory, which indicates that it is inherited.",
+    "Light is another force at work. Many night-flying insects are drawn to street lamps, where they circle until they are exhausted or eaten. For a Swiss study published in 2016, researchers collected young ermine moth caterpillars and raised them all under identical conditions. As adults, those from places with strong light pollution were considerably less attracted to a lamp than those from dark sites. This suggests that, over many generations, the insects which resisted the glow left more descendants. The change may have a price, however. A moth that flies less is also likely to visit fewer flowers and to travel a shorter distance in search of a mate.",
+    "Isolation can leave a mark as well. In New York, white-footed mice live in parks that are surrounded by busy streets and tall buildings. Because they seldom travel from one green space to another, the groups living in different parks have gradually become genetically distinct. Researchers comparing them with mice from the countryside have also found differences in genes connected with the way food is processed, which may reflect what is available to eat in town. A park, in other words, can act rather like an island. Scientists are now looking for the same pattern in other places, since a large city offers many separate patches of habitat that can easily be compared with one another over a number of years.",
+    "Not every change should be called evolution. An animal may simply learn a new habit, such as a crow that drops hard nuts on a road and waits for passing cars to crack them. Such behaviour can spread through a population by imitation without any change in its genes. Telling the two apart is difficult, and it often requires raising animals from both environments under identical conditions. Even so, many researchers believe that cities, which continue to expand, will shape the future of numerous species."
+  ];
+  var OCTOPUS = [
+    "The octopus is often described as the most intelligent animal without a backbone. It has three hearts: two push blood through the gills, while the third sends it around the body. The blood itself is blue, because it carries oxygen using copper rather than iron.",
+    "Its nervous system is just as unusual. A common octopus has about five hundred million neurons, and roughly two thirds of them are located not in the head but in the arms. As a result, an arm can explore a crack and react to what it touches with little instruction from the brain.",
+    "Octopuses are also masters of disguise. Special cells in the skin allow them to change colour in less than a second, and they can alter their texture to resemble rocks or weed. Strangely, most scientists believe that they cannot see colour at all, and how they match their surroundings so well remains a puzzle.",
+    "In captivity they have learned to unscrew the lids of jars to reach food, and keepers tell stories of animals escaping from their tanks. Their lives, however, are short. Most species live for only one or two years, and a female usually stops eating while she guards her eggs, dying soon after they hatch."
+  ];
+  var TFNG_OPTS = [{ k: "T", t: "agrees with the text" }, { k: "F", t: "contradicts the text" }, { k: "NG", t: "is not in the text" }];
+  var TFNG_INTRO = "Do the statements agree with the text? Choose T (True), F (False) or NG (Not Given).";
+  window.PRACTICE["ielts-3"] = { all: [
+    { id: "i3-notes", type: "text", title: "Note completion", textTitle: "The language of the honeybee", text: BEES,
+      intro: "Complete the notes. Choose ONE WORD ONLY from the passage for each answer.",
+      items: [
+        { n: 1, q: "Dances are usually performed on the comb near the ______ of the hive.", accept: ["entrance"] },
+        { n: 2, q: "Round dance: followers recognise the flowers by their ______.", accept: ["scent", "smell"] },
+        { n: 3, q: "Waggle dance: the bee shakes her ______ as she runs in a straight line.", accept: ["abdomen"] },
+        { n: 4, q: "The angle of the run shows the difference between the direction of the food and that of the ______.", accept: ["sun"] },
+        { n: 5, q: "The length of time the run lasts shows the ______ to the food.", accept: ["distance"] },
+        { n: 6, q: "Followers sense the dancer through touch, currents of air and ______ in the comb.", accept: ["vibrations"] },
+        { n: 7, q: "Even when it is cloudy, bees can get their bearings from ______ light.", accept: ["polarised", "polarized"] }
+      ] },
+    { id: "i3-tfng1", type: "choice", title: "True / False / Not Given", textTitle: "The language of the honeybee", text: BEES,
+      intro: TFNG_INTRO, opts: TFNG_OPTS,
+      items: [
+        { n: 8, q: "Von Frisch did not have to share his Nobel Prize with anyone.", a: ["F"] },
+        { n: 9, q: "The bees around the dancer can see her movements clearly.", a: ["F"] },
+        { n: 10, q: "Some researchers once believed that new foragers were guided by flower odour, not by the dance.", a: ["T"] },
+        { n: 11, q: "The researchers who used radar had themselves doubted the importance of the dance.", a: ["NG"] },
+        { n: 12, q: "Bees that reached the indicated area always found the exact spot immediately.", a: ["F"] },
+        { n: 13, q: "Practice alone was not enough for untaught bees to communicate how far away food was.", a: ["T"] }
+      ] },
+    { id: "i3-sent", type: "text", title: "Sentence completion", textTitle: "Wild in the city", text: CITY,
+      intro: "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+      items: [
+        { n: 14, q: "For scientists who study adaptation, a city works like a ______ that nobody planned.", accept: ["laboratory"] },
+        { n: 15, q: "The deeper notes of a bird’s song may be hard to hear because of ______.", accept: ["traffic"] },
+        { n: 16, q: "In louder areas, the songs of male great tits had a higher ______.", accept: ["pitch"] },
+        { n: 17, q: "Cliff swallows in Nebraska frequently nest underneath road ______.", accept: ["bridges"] },
+        { n: 18, q: "Over about three decades, the swallows’ ______ became shorter.", accept: ["wings"] },
+        { n: 19, q: "City centres are hotter partly because man-made structures and surfaces retain ______.", accept: ["heat"] }
+      ] },
+    { id: "i3-tfng2", type: "choice", title: "True / False / Not Given", textTitle: "Wild in the city", text: CITY,
+      intro: TFNG_INTRO, opts: TFNG_OPTS,
+      items: [
+        { n: 20, q: "Fewer cliff swallows were being killed by vehicles by the end of the study.", a: ["T"] },
+        { n: 21, q: "The Nebraska swallows now raise more young each year than they did thirty years ago.", a: ["NG"] },
+        { n: 22, q: "Acorn ants need very little space to house an entire colony.", a: ["T"] },
+        { n: 23, q: "Young ants bred indoors from city and rural colonies no longer differed from each other.", a: ["F"] },
+        { n: 24, q: "The moths from brightly lit places were smaller than those from dark sites.", a: ["NG"] },
+        { n: 25, q: "A new habit can only spread if the animals’ genes change.", a: ["F"] },
+        { n: 26, q: "Scientists can easily tell whether a change has been learned or inherited.", a: ["F"] }
+      ] },
+    { id: "i3-home", type: "text", title: "Sentence completion", textTitle: "The octopus", text: OCTOPUS,
+      intro: "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.",
+      items: [
+        { n: 1, q: "Two of an octopus’s three hearts send blood through its ______.", accept: ["gills"] },
+        { n: 2, q: "Its blood has an unusual colour because it relies on ______, not iron, to transport oxygen.", accept: ["copper"] },
+        { n: 3, q: "Most of the animal’s neurons are found in its ______.", accept: ["arms"] },
+        { n: 4, q: "Colour changes are produced by special cells in the ______.", accept: ["skin"] },
+        { n: 5, q: "An octopus can change its texture to look like rocks or ______.", accept: ["weed"] },
+        { n: 6, q: "Some captive octopuses have worked out how to open ______ to get a meal.", accept: ["jars"] },
+        { n: 7, q: "While watching over their ______, females generally give up feeding.", accept: ["eggs"] }
+      ] },
+    { id: "i3-words", type: "choice", title: "Words from the texts", intro: "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.",
+      opts: [ { k: "A", t: "to find the exact position of something" }, { k: "B", t: "done naturally, without being taught" }, { k: "C", t: "to be so loud that another sound cannot be heard" }, { k: "D", t: "the natural home of an animal or plant" }, { k: "E", t: "by a large amount" }, { k: "F", t: "the act of copying what others do" }, { k: "G", t: "passed from parents to their young" }, { k: "H", t: "to hold on tightly or stay stuck to something" }, { k: "I", t: "to disappear completely" }, { k: "J", t: "to make something stronger" } ],
+      items: [
+        { n: 1, q: "The word “clinging” in: “…the scent of the flowers clinging to her body…”", a: ["H"] },
+        { n: 2, q: "The word “pinpoint” in: “…sight and smell are needed to pinpoint the exact spot.”", a: ["A"] },
+        { n: 3, q: "The word “instinctive” in: “The dance is not entirely instinctive.”", a: ["B"] },
+        { n: 4, q: "The word “habitats” in: “Roads divide habitats…”", a: ["D"] },
+        { n: 5, q: "The phrase “drown out” in: “…a low rumble that can drown out the deeper notes of birdsong.”", a: ["C"] },
+        { n: 6, q: "The word “sharply” in: “…the number killed by traffic fell sharply.”", a: ["E"] },
+        { n: 7, q: "The word “imitation” in: “Such behaviour can spread through a population by imitation…”", a: ["F"] },
+        { n: 8, q: "The word “inherited” in: “…which indicates that it is inherited.”", a: ["G"] }
+      ] }
+  ] };
+
+  var HELP_I3 = {
+    1: ["Look at the first paragraph. What do two of the hearts push blood through?", "“two push blood through the gills”."],
+    2: ["Find the word “blue”. What does the blood use instead of iron?", "“using copper rather than iron”."],
+    3: ["Find the number of neurons. Where are two thirds of them?", "“located not in the head but in the arms”."],
+    4: ["Look for the paragraph about disguise: where are the special cells?", "“Special cells in the skin”."],
+    5: ["What two things can they look like? One is given.", "“resemble rocks or weed”."],
+    6: ["Read the sentence about captivity. Lids of what?", "“unscrew the lids of jars”."],
+    7: ["Read the last sentence. What does the female guard?", "“while she guards her eggs”."]
+  };
+  var HELP_WORDS3 = {
+    1: ["Why can the others still smell the flowers when she is back in the hive?", "clinging = holding on, staying stuck."],
+    2: ["The bees are already in the right area. What is still left to do?", "pinpoint = find the exact position."],
+    3: ["In class you read that bees with no older dancers to copy danced badly at first. What does that tell you about the dance?", "instinctive = natural, not taught."],
+    4: ["What does a new road cut through in a forest?", "habitat = natural home."],
+    5: ["What happens to a quiet voice next to a loud engine?", "drown out = be louder than another sound."],
+    6: ["Imagine the numbers on a graph. What would the line look like?", "sharply = by a large amount."],
+    7: ["How could one crow get the idea from another?", "imitation = copying."],
+    8: ["In class you read about young city ants raised in a laboratory, away from the city. Where could their ability come from?", "inherited = passed from parents."]
+  };
+
   window.IELTS = [
     {
       "id": "i1",
@@ -702,6 +818,139 @@
               "title": "Describe a place where you go when you want some peace and quiet.",
               "seconds": 120,
               "plan": ["You should say: where it is", "how often you go there", "what you do there", "and explain why it is so peaceful for you."],
+              "phrases": []
+            },
+            { "type": "record", "title": "Part 2 · Record your answer" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "date": "2026-12-14",
+      "title": "Reading: completion tasks",
+      "emoji": "🐝",
+      "snow": true,
+      "cover": img("m03-studying"),
+      "aims": [
+        "🎯 Goal: find the exact word in the text — and keep True / False / Not Given accurate."
+      ],
+      "steps": [
+        {
+          "stage": "warm-up",
+          "title": "Warm-up",
+          "minutes": 15,
+          "blocks": [
+            { "type": "brief", "title": "Speaking Part 1", "items": ["No time to prepare. Answer each question in 2–3 sentences."] },
+            {
+              "type": "talk",
+              "title": "Let’s talk about animals.",
+              "items": [
+                "Are you more of a cat person or a dog person? (Why?)",
+                "Did you have a pet when you were a child?",
+                "What animals can you see where you live?",
+                "Do you enjoy watching programmes about nature? (Why / Why not?)"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Now let’s talk about being outdoors.",
+              "start": 5,
+              "items": [
+                "How often do you spend time in parks or in the countryside?",
+                "What do you like doing there?",
+                "Is there a natural place you would love to see? (Why?)",
+                "Do you think children spend enough time outdoors? (Why / Why not?)"
+              ]
+            },
+            { "type": "brief", "title": "Speaking Part 2", "items": ["Read the card. You have 1 minute to think and make notes.", "Then talk for 1–2 minutes."] },
+            { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
+            {
+              "type": "speak",
+              "title": "Describe an animal that you find interesting.",
+              "seconds": 120,
+              "plan": ["You should say: what the animal is", "where it lives", "how you found out about it", "and explain why you find it interesting."],
+              "phrases": []
+            },
+            { "type": "list", "title": "Rounding off", "items": ["Would you like to see it in real life?", "Do your friends like this animal too?"] }
+          ]
+        },
+        {
+          "stage": "presentation",
+          "title": "Completion tasks",
+          "minutes": 5,
+          "image": img("m08-brain"),
+          "blocks": [
+            { "type": "list", "title": "✏️ Notes, sentences, tables: fill the gap from the text", "items": [
+              "**ONE WORD ONLY** means exactly one word.",
+              "Copy the word from the text: same form, same spelling.",
+              "Sentence completion follows the order of the text. In notes, tables and summaries the answers may come in a different order."
+            ] },
+            { "type": "list", "title": "🔍 Four steps", "items": [
+              "Read the instruction: how many words?",
+              "Underline the key words around the gap.",
+              "Guess what is missing: a thing, a place, a number, a describing word?",
+              "Find the place, choose the word, read your sentence again."
+            ] },
+            { "type": "list", "title": "✅ Remember True / False / Not Given", "items": ["The same → TRUE. The opposite → FALSE. Nothing about it → NOT GIVEN."] }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Passage 1",
+          "minutes": 18,
+          "split": true,
+          "blocks": [
+            { "type": "minitask", "label": "Questions 1–7 · Note completion", "title": "Note completion", "task": "i3-notes", "paras": [0, 1, 2, 3, 4, 5, 6], "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · Passage 1" },
+            { "type": "minitask", "label": "Questions 8–13 · True / False / Not Given", "title": "True / False / Not Given", "task": "i3-tfng1", "items": [8, 9, 10, 11, 12, 13], "source": "IELTS Reading · Passage 1" }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Passage 2",
+          "minutes": 17,
+          "split": true,
+          "blocks": [
+            { "type": "minitask", "label": "Questions 14–19 · Sentence completion", "title": "Sentence completion", "task": "i3-sent", "paras": [0, 1, 2, 3, 4, 5, 6], "items": [14, 15, 16, 17, 18, 19], "source": "IELTS Reading · Passage 2" },
+            { "type": "minitask", "label": "Questions 20–26 · True / False / Not Given", "title": "True / False / Not Given", "task": "i3-tfng2", "items": [20, 21, 22, 23, 24, 25, 26], "source": "IELTS Reading · Passage 2" }
+          ]
+        },
+        {
+          "stage": "production",
+          "title": "Discussion",
+          "minutes": 5,
+          "blocks": [
+            { "type": "brief", "title": "Speaking Part 3 · Animals", "items": ["Answer each question: your opinion, a reason, an example."] },
+            {
+              "type": "talk",
+              "title": "Let’s talk about animals and people.",
+              "items": [
+                "Why do so many people keep pets?",
+                "Do you think animals should be kept in zoos? (Why / Why not?)",
+                "What problems can wild animals cause in cities?",
+                "Who should be responsible for protecting endangered species?",
+                "How might the relationship between people and animals change in the future?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "homework",
+          "home": true,
+          "title": "Homework",
+          "minutes": 30,
+          "tries": 2,
+          "blocks": [
+            TRIES,
+            { "type": "minitask", "title": "Sentence completion", "task": "i3-home", "paras": [0, 1, 2, 3], "help": HELP_I3, "items": [1, 2, 3, 4, 5, 6, 7], "source": "IELTS Reading · Sentence completion" },
+            { "type": "minitask", "title": "Words from the texts", "task": "i3-words", "help": HELP_WORDS3, "items": [1, 2, 3, 4, 5, 6, 7, 8], "source": "IELTS Reading · Vocabulary" },
+            { "type": "brief", "title": "Speaking Part 2 at home", "items": ["Make notes for 1 minute: 5–6 key words.", "Speak for 2 minutes. Record yourself below.", "Listen once and send the recording to your teacher."] },
+            { "type": "timer", "minutes": 1, "label": "Think: 1 minute" },
+            {
+              "type": "speak",
+              "title": "Describe a time when you saw a wild animal.",
+              "seconds": 120,
+              "plan": ["You should say: when and where it was", "what animal it was", "what it was doing", "and explain how you felt when you saw it."],
               "phrases": []
             },
             { "type": "record", "title": "Part 2 · Record your answer" }
