@@ -47,9 +47,13 @@
 
   function remove(list, id) { return list.filter(function (w) { return w.id !== id; }); }
 
+  // Выражения из vocabulary pack: «role model», «move house», «learn from scratch» — не ошибка из-за to, артикля и something.
+  function loose(s) {
+    return norm(s).replace(/[.!?]+$/, "").replace(/^to /, "").replace(/^(a|an|the) /, "").replace(/ (something|someone)\b/g, "");
+  }
   function checkTyped(entry, typed) {
-    var t = norm(typed);
-    return !!t && t === norm(entry.term);
+    var t = loose(typed);
+    return !!t && t === loose(entry.term);
   }
 
   // Уровень знания 0–5: верный ответ поднимает на ступень, ошибка возвращает в начало,

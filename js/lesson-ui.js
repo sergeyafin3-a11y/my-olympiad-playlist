@@ -84,7 +84,7 @@
   function countWords(t) { return (String(t).match(/[A-Za-z0-9][A-Za-z0-9'\u2019-]*/g) || []).length; }
   function wcLine(t, min, max, label) { var n = countWords(t); return n + " word" + (n === 1 ? "" : "s") + " · " + (label || "aim") + ": " + min + "–" + max; }
   // Минуты урока — без домашнего раздела (home): он делается дома и в 50 минут не входит.
-  function classMinutes(l) { return l.steps.reduce(function (a, s) { return a + (s.home ? 0 : s.minutes); }, 0); }
+  function classMinutes(l) { return l.steps.reduce(function (a, s) { return a + (s.home || s.extra ? 0 : s.minutes); }, 0); }
   // Ответы одного листа — только буквы A–K: испорченное хранилище не должно ни ломать лист, ни глотать ввод.
   function sheetOf(key) {
     var m = st.paper[key];
@@ -103,7 +103,7 @@
   var games = st.games;   // состояние игр (выбор, найденные слова, разложенные карточки, перефразирования)
   function game(k) { return games[k] || (games[k] = {}); }
   function blockOf(key) { var p = key.split(":"), l = byId(p[0]); return l && l.steps[+p[1]].blocks[+p[2]]; }
-  var STAGE = { "warm-up": "☕", "presentation": "💡", "practice": "✏️", "production": "🏆", "feedback": "🔍", "wrap-up": "🏁", "homework": "🏠" };
+  var STAGE = { "warm-up": "☕", "presentation": "💡", "practice": "✏️", "production": "🏆", "feedback": "🔍", "wrap-up": "🏁", "homework": "🏠", "vocab": "💗" };
 
   var css = document.createElement("style");
   css.textContent = [
@@ -136,6 +136,7 @@
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
     ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
+    ".ls-voc .v{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ls-voc .v p{margin:0;grid-column:1;line-height:1.45}.ls-voc .v .vx{font-size:13px;color:var(--mute);font-style:italic}.ls-voc .v button,.ls-voc .v .in{grid-column:2;grid-row:1/span 2;font-size:13px;white-space:nowrap}.ls-voc .v .in{color:#FF7AB6;font-weight:600}.ls-voc>.bigplay{margin-top:12px}",
     ".ls-snow{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:9}.ls-snow i{position:absolute;top:-30px;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 4px rgba(140,190,255,.8);animation:ls-fall linear infinite}@keyframes ls-fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ls-snow{display:none}}",
     ".ls-split .ls-passage{margin-top:14px}@media (min-width:900px){.ls-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;width:min(1120px,100vw - 40px);margin-left:calc(50% - min(1120px,100vw - 40px)/2)}.ls-split .ls-passage{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}}",
     ".ls-rec{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.ls-rec h3{font-size:16px;margin-bottom:6px}.ls-rec audio{display:block;width:100%;margin:8px 0}.ls-rec .listen{margin-top:8px}.ls-rec a.ghost{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none}",
@@ -389,7 +390,7 @@
     h += '<div class="ls-steps" role="tablist" aria-label="Lesson steps">' + l.steps.map(function (x, j) {
       return '<button class="' + (j === i ? 'on' : j < i ? 'past' : '') + '" data-lsgo="' + l.id + ':' + j + '" role="tab" aria-selected="' + (j === i) + '">' + (j + 1) + ' · ' + esc(x.title) + '</button>';
     }).join("") + '</div>';
-    h += '<div class="ls-head"><h2>' + (STAGE[s.stage] || '') + ' ' + esc(s.title) + '</h2><span>Section ' + (i + 1) + ' of ' + l.steps.length + ' · ' + (s.home ? 'at home · ' : '') + s.minutes + ' min</span></div>';
+    h += '<div class="ls-head"><h2>' + (STAGE[s.stage] || '') + ' ' + esc(s.title) + '</h2><span>Section ' + (i + 1) + ' of ' + l.steps.length + (s.extra ? '' : ' · ' + (s.home ? 'at home · ' : '') + s.minutes + ' min') + '</span></div>';
     if (s.image) h += '<div class="ls-photo"><img class="ls-hero' + (s.imageFull ? ' ls-full' : '') + (s.imageFit ? ' ls-fit' : '') + '" src="' + esc(s.image) + '" alt="">' + (s.sticker ? '<span class="ls-sticker">' + esc(s.sticker) + '</span>' : '') + '</div>';
     // Задания раздела нумеруются по порядку — Task 1, Task 2…: учитель задаёт на дом «Section 5 → Task 3».
     var tn = 0;
@@ -419,7 +420,7 @@
     var canCheck = !s.tries && s.blocks.some(function (b) { return ["gapfill", "transform", "upgrade", "matchsheet", "minitask"].indexOf(b.type) >= 0 || (b.type === "paper" && b.task); });
     // В уроке-разборе заполнять нечего, кнопки стирания там не нужны. В остальных уроках они есть в каждом разделе.
     var hasWork = l.steps.some(function (st) { return st.blocks.some(function (b) { return ["brief", "wpaper", "links", "bank"].indexOf(b.type) < 0; }); });
-    if (hasWork) h += '<div class="ls-clear">' + (canCheck ? '<button class="bigplay" data-lscheckall="' + l.id + ':' + i + '">✓ Check answers</button>' : '') +
+    if (hasWork && !s.extra) h += '<div class="ls-clear">' + (canCheck ? '<button class="bigplay" data-lscheckall="' + l.id + ':' + i + '">✓ Check answers</button>' : '') +
       '<button class="ghost" data-lsclear="' + l.id + ':' + i + ':">↺ Clear answers in this section</button>' +
       '<button class="ghost" data-lsclear="' + l.id + ':">↺ Clear the whole lesson</button></div>';
     h += '<div class="ls-nav">' + (i > 0 ? '<button class="ghost" data-lsgo="' + l.id + ':' + (i - 1) + '">← Back</button>' : '<span></span>') +
@@ -505,6 +506,14 @@
     // Картинки для разговора (учитель 30.11: «warm-up из Pinterest», её мемы): картинка и вопрос к ней, без полей для ответа.
     if (b.type === "pics") return '<div class="ls-pics">' + b.items.map(function (x) { return '<figure><img src="' + esc(x.src) + '" alt="" loading="lazy"><figcaption>💬 ' + rich(x.ask) + '</figcaption></figure>'; }).join("") + '</div>';
     if (b.type === "talk") return (b.title ? '<p class="ls-talkh">' + esc(b.title) + '</p>' : '') + '<ol class="ls-talk"' + (b.start > 1 ? ' start="' + (b.start | 0) + '"' : '') + '>' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
+    // Vocabulary pack: выражение, объяснение и пример по-английски; перевод уходит только в словарик.
+    if (b.type === "vocab") {
+      var has = function (x) { return !!(A.words && A.words.has && A.words.has(x.e)); };
+      return '<div class="ls-box ls-voc"><h3>' + esc(b.title) + '</h3>' + b.items.map(function (x, n) {
+        return '<div class="v"><p><b>' + esc(x.e) + '</b> — ' + esc(x.m) + '</p><p class="vx">' + esc(x.ex) + '</p>' +
+          (has(x) ? '<span class="in">✓ In My words</span>' : '<button class="ghost" data-lsvadd="' + key + ':' + n + '">＋ Add</button>') + '</div>';
+      }).join("") + (b.items.every(has) ? '' : '<button class="bigplay" data-lsvall="' + key + '">＋ Add all ' + b.items.length + '</button>') + '</div>';
+    }
     if (b.type === "words") return '<div class="ls-words">' + b.items.map(function (x) { return '<button type="button" data-lsword="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>';
     if (b.type === "hooks") return '<div class="ls-hooks">' + b.items.map(function (x) { return '<div><b>' + esc(x.h) + '</b>' + rich(x.t) + '</div>'; }).join("") + '</div>';
     if (b.type === "reveal") return '<details class="ls-box"><summary><b>' + esc(b.label) + '</b></summary><p class="ls-text">' + rich(b.text) + '</p></details>';
@@ -922,6 +931,16 @@
       stay(); return;
     }
     if (d.lsreset) { games[d.lsreset] = {}; stay(); return; }
+    if (d.lsvadd || d.lsvall) {
+      var vp = (d.lsvadd || d.lsvall).split(":"), vl = byId(vp[0]), vb = vl && vl.steps[+vp[1]].blocks[+vp[2]];
+      if (!vb || !A.words || !A.words.add) return;
+      // «Add all» — с конца: новое кладётся наверх, и в My words выражения идут в порядке урока.
+      var failed = (d.lsvadd ? [vb.items[+vp[3]]] : vb.items.slice().reverse()).filter(function (x) {
+        return !A.words.has(x.e) && !A.words.add({ term: x.e, tr: x.tr, ctx: x.ex, src: vl.id });
+      });
+      if (failed.length) { b.textContent = "Couldn't save"; return; }
+      stay(); return;
+    }
     if (d.lsword) { if (A.words && A.words.offer) A.words.offer(d.lsword, "Lesson"); return; }
     if (d.lsrec) { recStart(d.lsrec); return; }
     if (d.lsrecstop) { var rr = REC[d.lsrecstop]; if (rr && rr.mr) rr.mr.stop(); return; }

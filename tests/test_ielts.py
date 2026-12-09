@@ -7,6 +7,7 @@
 import json
 import pathlib
 import re
+import subprocess
 import unittest
 
 from test_lessons import ROOT, render_step
@@ -64,6 +65,7 @@ class ChillTalk(unittest.TestCase):
     def setUp(self):
         d = data()
         self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
+        self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
 
     def test_whole_lesson_is_a_warm_up(self):
         self.assertEqual(self.l["date"], "2026-11-30")
@@ -116,7 +118,7 @@ class ChillTalk(unittest.TestCase):
     def test_old_layout_saved_today_does_not_open_mid_lesson(self):
         old = {"step": {"i1": 7}, "games": {"i1:7:1": {"tries": 1, "first": 3}, "i1:2:1": {"cur": 99, "seen": "x"}}, "timer": {"key": "i1:3:1", "end": 1}}
         out = ielts("i1", 0, init=old, expose="{html: window.App.routes.ielts(['ielts', 'i1']), st: JSON.parse(localStorage.getItem('olymp-lessons'))}")["exposed"]
-        self.assertIn("Section 1 of 8", out["html"], "старая позиция прежнего урока сброшена")
+        self.assertIn("Section 1 of 9", out["html"], "старая позиция прежнего урока сброшена")
         self.assertFalse([k for k in out["st"]["games"] if k.startswith("i1:")])
         out = ielts("i1", 1, init={"games": {"i1:1:1": {"cur": 99, "seen": "x"}}, "i1rev": 3}, events=[["click", "lsspin", "i1:1:1"]], expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
         self.assertNotIn("Press Spin", out, "испорченное состояние не ломает Spin")
@@ -181,7 +183,7 @@ class ChillTalk(unittest.TestCase):
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
             html = ielts("i1", i, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
-            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
+            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"]) + 1), html)
             self.assertNotRegex(html, "[А-Яа-яЁё]")
             self.assertNotIn("undefined", html)
 
@@ -193,6 +195,7 @@ class Homework(unittest.TestCase):
     def setUp(self):
         d = data()
         self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
+        self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
         self.tasks = {t["id"]: t for t in d["tasks"]}
         self.hw = self.l["steps"][-1]
 
@@ -254,7 +257,7 @@ class Homework(unittest.TestCase):
 
     def test_homework_renders_in_english(self):
         html = ielts("i1", len(self.l["steps"]) - 1, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
-        self.assertIn("Section 8 of 8", html)
+        self.assertIn("Section 8 of 9", html)
         self.assertNotRegex(html, "[А-Яа-яЁё]")
         self.assertNotIn("undefined", html)
         self.assertIn("Homework", html)
@@ -316,6 +319,7 @@ class VoiceRecording(unittest.TestCase):
     def setUp(self):
         d = data()
         self.l = [x for x in d["lessons"] if x["id"] == "i1"][0]
+        self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
         self.hw = len(self.l["steps"]) - 1
         self.k = [j for j, b in enumerate(self.l["steps"][-1]["blocks"]) if b["type"] == "record"][0]
         self.key = "i1:%d:%d" % (self.hw, self.k)
@@ -412,6 +416,7 @@ class ReadingLesson(unittest.TestCase):
     def setUp(self):
         d = data2()
         self.l = [x for x in d["lessons"] if x["id"] == "i2"][0]
+        self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
         self.tasks = {t["id"]: t for t in d["tasks"]}
         self.pages = "window.App.routes.ielts(['ielts', 'i2'])"
 
@@ -520,7 +525,7 @@ class ReadingLesson(unittest.TestCase):
     def test_old_answers_of_the_first_version_are_dropped(self):
         old = {"i1rev": 3, "picks": {}, "step": {"i2": 6}, "game": {"i2:3:0": {"pick": {"0": "T"}, "checked": True}}}
         out = ielts("i2", 0, init=old, expose=self.pages)["exposed"]
-        self.assertIn("Section 1 of 6", out)
+        self.assertIn("Section 1 of 7", out)
 
     def test_listed_in_the_ielts_tab_after_the_first_lesson(self):
         html = ielts("i2", 0, expose="window.App.routes.ielts(['ielts'])")["exposed"]
@@ -563,7 +568,7 @@ class ReadingLesson(unittest.TestCase):
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
             html = ielts("i2", i, expose=self.pages)["exposed"]
-            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
+            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"]) + 1), html)
             self.assertNotRegex(html, "[А-Яа-яЁё]", "на экране только английский")
             self.assertNotIn("undefined", html)
 
@@ -600,6 +605,7 @@ class CompletionLesson(unittest.TestCase):
     def setUp(self):
         d = ielts("i3", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-3'].all}")["exposed"]
         self.l = [x for x in d["lessons"] if x["id"] == "i3"][0]
+        self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
         self.tasks = {t["id"]: t for t in d["tasks"]}
         self.pages = "window.App.routes.ielts(['ielts', 'i3'])"
 
@@ -727,9 +733,109 @@ class CompletionLesson(unittest.TestCase):
     def test_every_section_renders_in_english(self):
         for i in range(len(self.l["steps"])):
             html = ielts("i3", i, expose=self.pages)["exposed"]
-            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"])), html)
+            self.assertIn("Section %d of %d" % (i + 1, len(self.l["steps"]) + 1), html)
             self.assertNotRegex(html, "[А-Яа-яЁё]")
             self.assertNotIn("undefined", html)
+
+
+class VocabularyPack(unittest.TestCase):
+    """Учитель 9.12: «в конце каждого урока — vocabulary pack: выражения и идиомы по теме, а не I like cats;
+    и чтобы каждую фразу можно было добавить в словарик». Вкладка последняя, после домашки: номера домашки не сдвигаются."""
+    STUB = """
+      var saved = [];
+      window.App.words = {add: function(e){ saved.push(e); return true; },
+                          has: function(t){ return saved.some(function(x){ return x.term === t; }); }};
+    """
+
+    def lessons(self):
+        return data2()["lessons"]
+
+    def run_pack(self, lesson, events=(), expose=None):
+        l = [x for x in self.lessons() if x["id"] == lesson][0]
+        i = len(l["steps"]) - 1
+        out = render_step(lesson, i, pre=IELTS_SRC + self.STUB, init={"i1rev": 3, "i2rev": 3}, events=list(events),
+                          expose=expose or "window.App.routes.ielts(['ielts', '%s'])" % lesson)
+        return i, out["exposed"]
+
+    def test_every_ielts_lesson_ends_with_a_pack(self):
+        for l in self.lessons():
+            last = l["steps"][-1]
+            self.assertEqual(last["title"], "Vocabulary pack", l["id"])
+            self.assertTrue(last.get("extra"), "не входит в 60 минут урока")
+            self.assertTrue(l["steps"][-2].get("home"), "домашка на прежнем месте")
+            items = [x for b in last["blocks"] if b["type"] == "vocab" for x in b["items"]]
+            self.assertGreaterEqual(len(items), 18, l["id"])
+            self.assertEqual(len({x["e"].lower() for x in items}), len(items), "без повторов")
+            for x in items:
+                self.assertGreaterEqual(len(x["e"].split()), 2, "выражение, а не отдельное слово: " + x["e"])
+                self.assertTrue(x["m"] and x["ex"], x["e"])
+                self.assertNotRegex(x["e"] + x["m"] + x["ex"], "[А-Яа-яЁё]", x["e"])
+                self.assertRegex(x["tr"], "[а-яё]", "перевод для словарика: " + x["e"])
+            self.assertIn("Idioms", " ".join(b["title"] for b in last["blocks"]), l["id"])
+
+    def test_screen_is_english_with_add_buttons(self):
+        for l in self.lessons():
+            i, html = self.run_pack(l["id"])
+            self.assertNotRegex(html, "[А-Яа-яЁё]")
+            self.assertNotIn("undefined", html)
+            n = sum(len(b["items"]) for b in l["steps"][-1]["blocks"] if b["type"] == "vocab")
+            self.assertEqual(html.count("data-lsvadd="), n)
+            self.assertNotIn("Clear answers", html)
+            self.assertNotIn("0 min", html.split('class="ls-head"')[1][:200])
+
+    def test_one_tap_saves_the_phrase_with_translation_and_example(self):
+        l = [x for x in self.lessons() if x["id"] == "i3"][0]
+        item = l["steps"][-1]["blocks"][0]["items"][1]
+        i = len(l["steps"]) - 1
+        _, saved = self.run_pack("i3", events=[["click", "lsvadd", "i3:%d:0:1" % i]], expose="saved")
+        self.assertEqual(saved, [{"term": item["e"], "tr": item["tr"], "ctx": item["ex"], "src": "i3"}])
+        _, html = self.run_pack("i3", events=[["click", "lsvadd", "i3:%d:0:1" % i]])
+        self.assertEqual(html.count("✓ In My words"), 1)
+
+    def test_add_all_saves_a_whole_group(self):
+        l = [x for x in self.lessons() if x["id"] == "i3"][0]
+        i, group = len(l["steps"]) - 1, l["steps"][-1]["blocks"][0]
+        _, saved = self.run_pack("i3", events=[["click", "lsvall", "i3:%d:0" % i]], expose="saved")
+        self.assertEqual([x["term"] for x in saved], [x["e"] for x in reversed(group["items"])], "в My words — в порядке урока: новое кладётся сверху")
+
+    def test_dictionary_add_has_and_a_failed_save(self):
+        # Настоящий js/vocab-ui.js с заглушкой страницы: без дублей, старая запись без перевода его получает, сбой не врёт.
+        js = """
+          var window = this, store = {}, fail = false;
+          var el = function(){ return {appendChild: function(){}, textContent: "", style: {}, setAttribute: function(){}}; };
+          var document = {createElement: el, head: {appendChild: function(){}}, body: {appendChild: function(){}},
+                          addEventListener: function(){}, getElementById: function(){ return el(); }};
+          var localStorage = {getItem: function(k){ return store[k] || null; },
+                              setItem: function(k, v){ if (fail) throw new Error("full"); store[k] = v; }};
+          window.addEventListener = function(){};
+          store["olymp-words"] = JSON.stringify([{id: "a", term: "in the wild", tr: "", ctx: ""}]);
+          window.App = {esc: String, routes: {}, keepScroll: function(f){ f(); }, render: function(){}};
+        """ + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + (ROOT / "js" / "vocab-ui.js").read_text(encoding="utf-8") + """
+          var w = window.App.words, out = [];
+          out.push(w.has("in the wild"));
+          out.push(w.add({term: "in the wild", tr: "x", ctx: "ex"}), w.has("In the Wild"), w.all().length);
+          w.add({term: "a role model", tr: "y"}); w.add({term: "a role model", tr: "y"}); out.push(w.all().length);
+          fail = true; out.push(w.add({term: "a night owl", tr: "z"}), w.has("a night owl"));
+          JSON.stringify(out);
+        """
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        self.assertEqual(json.loads(r.stdout), [False, True, True, 1, 2, False, False])
+
+    def test_typed_quiz_forgives_to_articles_and_something(self):
+        # Проверка PR 102: «role model» вместо «a role model» — не ошибка.
+        pairs = [("a role model", "role model"), ("to move house", "Move house."), ("to learn something from scratch", "learn from scratch"),
+                 ("the elephant in the room", "elephant in the room"), ("to bring out the best in someone", "bring out the best in"),
+                 ("a role model", "role"), ("to move house", ""), ("in the wild", "wild")]
+        js = "var window = this;" + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + \
+             "JSON.stringify(%s.map(function(p){ return window.Vocab.checkTyped({term: p[0]}, p[1]); }));" % json.dumps(pairs)
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        self.assertEqual(json.loads(r.stdout), [True, True, True, True, True, False, False, False])
+
+    def test_failed_save_is_said_on_the_button(self):
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertIn("Couldn't save", src)
 
 
 if __name__ == "__main__":
