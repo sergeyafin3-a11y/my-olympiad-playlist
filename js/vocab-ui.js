@@ -29,7 +29,8 @@
       if (!save()) { W = before; return false; }
       return true;
     },
-    has: function (term) { var k = Vo.norm(term); return W.some(function (w) { return Vo.norm(w.term) === k; }); },
+    // Запись без перевода (выделила фразу сама) ещё не «добавлена»: из vocabulary pack она получит перевод и пример.
+    has: function (term) { var k = Vo.norm(term); return W.some(function (w) { return Vo.norm(w.term) === k && !!w.tr; }); },
     // Предложить сохранить слово или фразу целиком (кнопки-слова в разминках).
     offer: function (term, ctx) { showPill({ term: term, ctx: ctx || "" }); }
   };

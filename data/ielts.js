@@ -685,10 +685,10 @@
             { "type": "vocab", "title": "🏠 Home and things", "items": [
               {"e": "to feel at home", "m": "to feel comfortable and relaxed", "ex": "I feel most at home in my own room.", "tr": "чувствовать себя как дома"},
               {"e": "a cosy little flat", "m": "a small, warm and comfortable flat", "ex": "We live in a cosy little flat on the fifth floor.", "tr": "уютная маленькая квартира"},
-              {"e": "to move house", "m": "to start living in a different home", "ex": "We moved house when I was seven.", "tr": "переехать"},
+              {"e": "to move house", "m": "to start living in a different home", "ex": "We moved house when I was seven.", "tr": "переехать (в другое жильё)"},
               {"e": "to have sentimental value", "m": "to be important because of memories", "ex": "The watch isn't expensive, but it has sentimental value.", "tr": "быть дорогим как память"},
               {"e": "I couldn't do without it", "m": "it is necessary for me", "ex": "My laptop? I couldn't do without it.", "tr": "я без этого не обойдусь"},
-              {"e": "to take something for granted", "m": "not to notice how lucky you are", "ex": "We take clean water for granted.", "tr": "принимать как должное"}
+              {"e": "to take something for granted", "m": "not to appreciate something because you are so used to it", "ex": "We take clean water for granted.", "tr": "принимать как должное"}
             ] },
             { "type": "vocab", "title": "📣 Values and advertising", "items": [
               {"e": "a consumer society", "m": "a society focused on buying things", "ex": "We live in a consumer society.", "tr": "общество потребления"},
@@ -698,7 +698,7 @@
               {"e": "to splash out on something", "m": "to spend a lot of money on something nice", "ex": "I sometimes splash out on good headphones.", "tr": "раскошелиться на что-то"}
             ] },
             { "type": "vocab", "title": "💬 Idioms", "items": [
-              {"e": "home is where the heart is", "m": "your home is where the people you love are", "ex": "We moved a lot, but home is where the heart is.", "tr": "дом там, где сердце"},
+              {"e": "a home from home", "m": "a place where you feel as comfortable as at home", "ex": "My grandma's flat is a home from home for me.", "tr": "второй дом"},
               {"e": "to cost an arm and a leg", "m": "to be very expensive", "ex": "A flat in the centre costs an arm and a leg.", "tr": "стоить бешеных денег"},
               {"e": "once in a blue moon", "m": "very rarely", "ex": "I go shopping once in a blue moon.", "tr": "очень редко, раз в сто лет"}
             ] }
@@ -868,7 +868,7 @@
             { "type": "vocab", "title": "📚 Learning", "items": [
               {"e": "to pick up a skill", "m": "to learn something without formal lessons", "ex": "I picked up basic cooking from my mum.", "tr": "освоить навык между делом"},
               {"e": "to learn something from scratch", "m": "to start from zero", "ex": "I had to learn the guitar from scratch.", "tr": "учить с нуля"},
-              {"e": "a steep learning curve", "m": "a lot to learn in a short time", "ex": "Driving was a steep learning curve for me.", "tr": "когда приходится очень быстро многому учиться"},
+              {"e": "a steep learning curve", "m": "a lot to learn in a short time", "ex": "Learning to drive was a steep learning curve for me.", "tr": "когда приходится очень быстро многому учиться"},
               {"e": "to get the hang of something", "m": "to begin to understand how to do it", "ex": "It took me a week to get the hang of it.", "tr": "наловчиться, приноровиться"},
               {"e": "to broaden your horizons", "m": "to learn about new things and ideas", "ex": "Travelling really broadens your horizons.", "tr": "расширять кругозор"},
               {"e": "by trial and error", "m": "by trying and learning from mistakes", "ex": "I learned to edit videos by trial and error.", "tr": "методом проб и ошибок"}
@@ -881,13 +881,13 @@
               {"e": "to go the extra mile", "m": "to make more effort than necessary", "ex": "He always goes the extra mile to help us.", "tr": "делать больше, чем требуется"}
             ] },
             { "type": "vocab", "title": "🎄 December plans", "items": [
-              {"e": "to be looking forward to", "m": "to feel excited about something in the future", "ex": "I'm really looking forward to the holidays.", "tr": "с нетерпением ждать"},
+              {"e": "to count down the days until something", "m": "to wait excitedly for something", "ex": "I'm already counting down the days until the holidays.", "tr": "считать дни до чего-то"},
               {"e": "to wind down", "m": "to relax after a busy period", "ex": "In December I like to wind down at home.", "tr": "расслабиться, сбавить темп"},
               {"e": "a festive atmosphere", "m": "a happy holiday feeling", "ex": "The whole city has a festive atmosphere.", "tr": "праздничная атмосфера"},
               {"e": "to see the New Year in", "m": "to celebrate the start of the year", "ex": "We usually see the New Year in with family.", "tr": "встречать Новый год"}
             ] },
             { "type": "vocab", "title": "💬 Idioms", "items": [
-              {"e": "then it suddenly clicked", "m": "then I suddenly understood", "ex": "I was lost for weeks, then it suddenly clicked.", "tr": "и тут до меня дошло"},
+              {"e": "it suddenly clicked", "m": "I suddenly understood", "ex": "I was lost for weeks, and then it suddenly clicked.", "tr": "и вдруг до меня дошло"},
               {"e": "to learn the ropes", "m": "to learn how a job or activity works", "ex": "It takes a while to learn the ropes.", "tr": "освоить азы дела"},
               {"e": "practice makes perfect", "m": "you improve by doing something often", "ex": "I was terrible at first, but practice makes perfect.", "tr": "повторение — мать учения"},
               {"e": "to hit the books", "m": "to study hard", "ex": "I need to hit the books before the exam.", "tr": "засесть за учебники"}
@@ -1042,22 +1042,22 @@
               {"e": "to adapt to its surroundings", "m": "to change to suit the place", "ex": "The octopus can quickly adapt to its surroundings.", "tr": "приспосабливаться к окружающей среде"}
             ] },
             { "type": "vocab", "title": "🌿 Being outdoors", "items": [
-              {"e": "to get some fresh air", "m": "to spend time outside", "ex": "I go to the park to get some fresh air.", "tr": "подышать свежим воздухом"},
-              {"e": "to recharge my batteries", "m": "to get my energy back", "ex": "A walk in the woods helps me recharge my batteries.", "tr": "восстановить силы"},
+              {"e": "to blow away the cobwebs", "m": "to go outside to feel fresh and awake again", "ex": "A walk by the river helps me blow away the cobwebs.", "tr": "проветрить голову"},
+              {"e": "to recharge your batteries", "m": "to get your energy back", "ex": "A walk in the woods helps me recharge my batteries.", "tr": "восстановить силы"},
               {"e": "breathtaking scenery", "m": "extremely beautiful views", "ex": "The mountains offer breathtaking scenery.", "tr": "захватывающие дух пейзажи"},
               {"e": "off the beaten track", "m": "far from where most people go", "ex": "We like places that are off the beaten track.", "tr": "вдали от проторённых дорог"}
             ] },
             { "type": "vocab", "title": "🌍 Big ideas for Part 3", "items": [
-              {"e": "an endangered species", "m": "a kind of animal that may disappear", "ex": "Pandas used to be called an endangered species.", "tr": "вымирающий вид"},
-              {"e": "on the brink of extinction", "m": "very close to disappearing completely", "ex": "Some rhinos are on the brink of extinction.", "tr": "на грани исчезновения"},
-              {"e": "the loss of natural habitat", "m": "the places where animals live are disappearing", "ex": "The main threat is the loss of natural habitat.", "tr": "утрата естественной среды обитания"},
+              {"e": "an endangered species", "m": "a kind of animal that may disappear", "ex": "Giant pandas used to be classed as an endangered species.", "tr": "вид под угрозой исчезновения"},
+              {"e": "on the brink of extinction", "m": "very close to disappearing completely", "ex": "Some species of rhino are on the brink of extinction.", "tr": "на грани исчезновения"},
+              {"e": "the loss of natural habitat", "m": "the destruction of the places where animals live", "ex": "The main threat is the loss of natural habitat.", "tr": "утрата естественной среды обитания"},
               {"e": "to raise awareness of", "m": "to help people know about a problem", "ex": "Documentaries raise awareness of these problems.", "tr": "привлекать внимание к проблеме"},
               {"e": "to strike a balance between", "m": "to find a fair middle way", "ex": "Cities need to strike a balance between people and wildlife.", "tr": "найти баланс между"}
             ] },
             { "type": "vocab", "title": "💬 Idioms", "items": [
-              {"e": "the elephant in the room", "m": "an obvious problem nobody wants to mention", "ex": "Climate change was the elephant in the room.", "tr": "очевидная проблема, о которой молчат"},
+              {"e": "the elephant in the room", "m": "an obvious problem nobody wants to mention", "ex": "Nobody mentioned money at dinner, although it was the elephant in the room.", "tr": "очевидная проблема, о которой молчат"},
               {"e": "to let the cat out of the bag", "m": "to tell a secret by accident", "ex": "My brother let the cat out of the bag about the present.", "tr": "проболтаться"},
-              {"e": "as busy as a bee", "m": "very busy and active", "ex": "I've been as busy as a bee all week.", "tr": "трудиться как пчёлка"},
+              {"e": "to be a guinea pig", "m": "to be the first person something is tested on", "ex": "I'm usually the guinea pig for my sister's new recipes.", "tr": "быть подопытным кроликом"},
               {"e": "to kill two birds with one stone", "m": "to do two things with one action", "ex": "Walking the dog kills two birds with one stone: exercise and fresh air.", "tr": "убить двух зайцев одним выстрелом"}
             ] }
           ]

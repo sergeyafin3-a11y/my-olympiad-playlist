@@ -7,6 +7,7 @@
 import json
 import pathlib
 import re
+import subprocess
 import unittest
 
 from test_lessons import ROOT, render_step
@@ -795,12 +796,46 @@ class VocabularyPack(unittest.TestCase):
         l = [x for x in self.lessons() if x["id"] == "i3"][0]
         i, group = len(l["steps"]) - 1, l["steps"][-1]["blocks"][0]
         _, saved = self.run_pack("i3", events=[["click", "lsvall", "i3:%d:0" % i]], expose="saved")
-        self.assertEqual([x["term"] for x in saved], [x["e"] for x in group["items"]])
+        self.assertEqual([x["term"] for x in saved], [x["e"] for x in reversed(group["items"])], "в My words — в порядке урока: новое кладётся сверху")
 
-    def test_dictionary_can_add_directly(self):
-        src = (ROOT / "js" / "vocab-ui.js").read_text(encoding="utf-8")
-        self.assertRegex(src, r"add: function \(entry\)")
-        self.assertRegex(src, r"has: function \(term\)")
+    def test_dictionary_add_has_and_a_failed_save(self):
+        # Настоящий js/vocab-ui.js с заглушкой страницы: без дублей, старая запись без перевода его получает, сбой не врёт.
+        js = """
+          var window = this, store = {}, fail = false;
+          var el = function(){ return {appendChild: function(){}, textContent: "", style: {}, setAttribute: function(){}}; };
+          var document = {createElement: el, head: {appendChild: function(){}}, body: {appendChild: function(){}},
+                          addEventListener: function(){}, getElementById: function(){ return el(); }};
+          var localStorage = {getItem: function(k){ return store[k] || null; },
+                              setItem: function(k, v){ if (fail) throw new Error("full"); store[k] = v; }};
+          window.addEventListener = function(){};
+          store["olymp-words"] = JSON.stringify([{id: "a", term: "in the wild", tr: "", ctx: ""}]);
+          window.App = {esc: String, routes: {}, keepScroll: function(f){ f(); }, render: function(){}};
+        """ + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + (ROOT / "js" / "vocab-ui.js").read_text(encoding="utf-8") + """
+          var w = window.App.words, out = [];
+          out.push(w.has("in the wild"));
+          out.push(w.add({term: "in the wild", tr: "x", ctx: "ex"}), w.has("In the Wild"), w.all().length);
+          w.add({term: "a role model", tr: "y"}); w.add({term: "a role model", tr: "y"}); out.push(w.all().length);
+          fail = true; out.push(w.add({term: "a night owl", tr: "z"}), w.has("a night owl"));
+          JSON.stringify(out);
+        """
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        self.assertEqual(json.loads(r.stdout), [False, True, True, 1, 2, False, False])
+
+    def test_typed_quiz_forgives_to_articles_and_something(self):
+        # Проверка PR 102: «role model» вместо «a role model» — не ошибка.
+        pairs = [("a role model", "role model"), ("to move house", "Move house."), ("to learn something from scratch", "learn from scratch"),
+                 ("the elephant in the room", "elephant in the room"), ("to bring out the best in someone", "bring out the best in"),
+                 ("a role model", "role"), ("to move house", ""), ("in the wild", "wild")]
+        js = "var window = this;" + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + \
+             "JSON.stringify(%s.map(function(p){ return window.Vocab.checkTyped({term: p[0]}, p[1]); }));" % json.dumps(pairs)
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+        self.assertEqual(json.loads(r.stdout), [True, True, True, True, True, False, False, False])
+
+    def test_failed_save_is_said_on_the_button(self):
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertIn("Couldn't save", src)
 
 
 if __name__ == "__main__":
