@@ -675,14 +675,14 @@
           "title": "Vocabulary pack",
           "minutes": 0,
           "blocks": [
-            { "type": "vocab", "title": "🏙 Your home town", "items": [
+            { "type": "vocab", "title": "🏙 Your home town", "pack": "IELTS: Topic phrases", "items": [
               {"e": "a bustling city centre", "m": "a very busy, lively centre", "ex": "I love the bustling city centre at weekends.", "tr": "оживлённый центр города"},
               {"e": "a close-knit community", "m": "people who know and help each other", "ex": "I grew up in a close-knit community.", "tr": "сплочённое сообщество, где все друг друга знают"},
               {"e": "within walking distance", "m": "near enough to walk", "ex": "Everything I need is within walking distance.", "tr": "в шаговой доступности"},
               {"e": "to have a lot going for it", "m": "to have many good points", "ex": "My town is small, but it has a lot going for it.", "tr": "иметь много достоинств"},
               {"e": "the cost of living", "m": "how expensive everyday life is", "ex": "The cost of living has gone up a lot.", "tr": "стоимость жизни"}
             ] },
-            { "type": "vocab", "title": "🏠 Home and things", "items": [
+            { "type": "vocab", "title": "🏠 Home and things", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to feel at home", "m": "to feel comfortable and relaxed", "ex": "I feel most at home in my own room.", "tr": "чувствовать себя как дома"},
               {"e": "a cosy little flat", "m": "a small, warm and comfortable flat", "ex": "We live in a cosy little flat on the fifth floor.", "tr": "уютная маленькая квартира"},
               {"e": "to move house", "m": "to start living in a different home", "ex": "We moved house when I was seven.", "tr": "переехать (в другое жильё)"},
@@ -690,14 +690,14 @@
               {"e": "I couldn't do without it", "m": "it is necessary for me", "ex": "My laptop? I couldn't do without it.", "tr": "я без этого не обойдусь"},
               {"e": "to take something for granted", "m": "not to appreciate something because you are so used to it", "ex": "We take clean water for granted.", "tr": "принимать как должное"}
             ] },
-            { "type": "vocab", "title": "📣 Values and advertising", "items": [
+            { "type": "vocab", "title": "📣 Values and advertising", "pack": "IELTS: Topic phrases", "items": [
               {"e": "a consumer society", "m": "a society focused on buying things", "ex": "We live in a consumer society.", "tr": "общество потребления"},
               {"e": "to keep up with the latest trends", "m": "to follow what is fashionable", "ex": "Teenagers often try to keep up with the latest trends.", "tr": "следить за модными тенденциями"},
               {"e": "to be bombarded with adverts", "m": "to see far too many advertisements", "ex": "Online we are bombarded with adverts.", "tr": "быть заваленным рекламой"},
               {"e": "to give in to peer pressure", "m": "to do something because friends expect it", "ex": "Some people give in to peer pressure and buy expensive brands.", "tr": "поддаваться давлению сверстников"},
               {"e": "to splash out on something", "m": "to spend a lot of money on something nice", "ex": "I sometimes splash out on good headphones.", "tr": "раскошелиться на что-то"}
             ] },
-            { "type": "vocab", "title": "💬 Idioms", "items": [
+            { "type": "vocab", "title": "💬 Idioms", "pack": "IELTS: Idioms", "items": [
               {"e": "a home from home", "m": "a place where you feel as comfortable as at home", "ex": "My grandma's flat is a home from home for me.", "tr": "второй дом"},
               {"e": "to cost an arm and a leg", "m": "to be very expensive", "ex": "A flat in the centre costs an arm and a leg.", "tr": "стоить бешеных денег"},
               {"e": "once in a blue moon", "m": "very rarely", "ex": "I go shopping once in a blue moon.", "tr": "очень редко, раз в сто лет"}
@@ -865,7 +865,7 @@
           "title": "Vocabulary pack",
           "minutes": 0,
           "blocks": [
-            { "type": "vocab", "title": "📚 Learning", "items": [
+            { "type": "vocab", "title": "📚 Learning", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to pick up a skill", "m": "to learn something without formal lessons", "ex": "I picked up basic cooking from my mum.", "tr": "освоить навык между делом"},
               {"e": "to learn something from scratch", "m": "to start from zero", "ex": "I had to learn the guitar from scratch.", "tr": "учить с нуля"},
               {"e": "a steep learning curve", "m": "a lot to learn in a short time", "ex": "Learning to drive was a steep learning curve for me.", "tr": "когда приходится очень быстро многому учиться"},
@@ -873,20 +873,20 @@
               {"e": "to broaden your horizons", "m": "to learn about new things and ideas", "ex": "Travelling really broadens your horizons.", "tr": "расширять кругозор"},
               {"e": "by trial and error", "m": "by trying and learning from mistakes", "ex": "I learned to edit videos by trial and error.", "tr": "методом проб и ошибок"}
             ] },
-            { "type": "vocab", "title": "🧑‍🏫 People who teach us", "items": [
+            { "type": "vocab", "title": "🧑‍🏫 People who teach us", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to have a knack for explaining", "m": "to be naturally good at explaining", "ex": "My aunt has a knack for explaining things simply.", "tr": "уметь здорово объяснять"},
               {"e": "to lead by example", "m": "to show people what to do by doing it", "ex": "Good teachers lead by example.", "tr": "показывать пример своими делами"},
               {"e": "to bring out the best in someone", "m": "to help someone show their strengths", "ex": "She really brings out the best in her students.", "tr": "раскрывать в человеке лучшее"},
               {"e": "a role model", "m": "a person you want to be like", "ex": "My older sister is my role model.", "tr": "пример для подражания"},
               {"e": "to go the extra mile", "m": "to make more effort than necessary", "ex": "He always goes the extra mile to help us.", "tr": "делать больше, чем требуется"}
             ] },
-            { "type": "vocab", "title": "🎄 December plans", "items": [
+            { "type": "vocab", "title": "🎄 December plans", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to count down the days until something", "m": "to wait excitedly for something", "ex": "I'm already counting down the days until the holidays.", "tr": "считать дни до чего-то"},
               {"e": "to wind down", "m": "to relax after a busy period", "ex": "In December I like to wind down at home.", "tr": "расслабиться, сбавить темп"},
               {"e": "a festive atmosphere", "m": "a happy holiday feeling", "ex": "The whole city has a festive atmosphere.", "tr": "праздничная атмосфера"},
               {"e": "to see the New Year in", "m": "to celebrate the start of the year", "ex": "We usually see the New Year in with family.", "tr": "встречать Новый год"}
             ] },
-            { "type": "vocab", "title": "💬 Idioms", "items": [
+            { "type": "vocab", "title": "💬 Idioms", "pack": "IELTS: Idioms", "items": [
               {"e": "it suddenly clicked", "m": "I suddenly understood", "ex": "I was lost for weeks, and then it suddenly clicked.", "tr": "и вдруг до меня дошло"},
               {"e": "to learn the ropes", "m": "to learn how a job or activity works", "ex": "It takes a while to learn the ropes.", "tr": "освоить азы дела"},
               {"e": "practice makes perfect", "m": "you improve by doing something often", "ex": "I was terrible at first, but practice makes perfect.", "tr": "повторение — мать учения"},
@@ -1033,7 +1033,63 @@
           "title": "Vocabulary pack",
           "minutes": 0,
           "blocks": [
-            { "type": "vocab", "title": "🐾 Pets and animals", "items": [
+            { "type": "vocab", "title": "🗣 Instead of “I think”, and when you need a moment", "pack": "IELTS: Opinion phrases", "items": [
+              {"e": "as far as I'm concerned", "m": "this is my own view", "was": "I think zoos are good.", "ex": "As far as I'm concerned, zoos do more good than harm.", "tr": "что касается меня; на мой взгляд"},
+              {"e": "from my point of view", "m": "this is how I see it", "was": "In my opinion, pets teach children responsibility.", "ex": "From my point of view, pets teach children to be responsible.", "tr": "с моей точки зрения"},
+              {"e": "I'm convinced that", "m": "I am very sure that", "was": "I think cities need more parks.", "ex": "I'm convinced that cities need more green space.", "tr": "я убеждён(а), что"},
+              {"e": "I tend to think that", "m": "I usually feel that", "was": "I think wild animals are better in nature.", "ex": "I tend to think that wild animals are better off in nature.", "tr": "я склонен(на) думать, что"},
+              {"e": "it seems to me that", "m": "this is how it looks to me", "was": "I think most people don't take this problem seriously.", "ex": "It seems to me that most people underestimate this problem.", "tr": "мне кажется, что"},
+              {"e": "I would argue that", "m": "I want to give a strong opinion with a reason", "was": "I think education is more important than money.", "ex": "I would argue that education matters more than money.", "tr": "я бы утверждал(а), что"},
+              {"e": "I'm inclined to agree", "m": "I mostly agree", "was": "I think so too.", "ex": "Some say zoos protect species, and I'm inclined to agree.", "tr": "я склонен(на) согласиться"},
+              {"e": "I'm not entirely convinced", "m": "I am not sure this is right", "was": "I don't think zoos are the answer.", "ex": "I'm not entirely convinced that zoos are the answer.", "tr": "я не совсем уверен(а)"},
+              {"e": "to a certain extent", "m": "partly, but not completely", "was": "I partly agree.", "ex": "I agree with this idea to a certain extent.", "tr": "до определённой степени"},
+              {"e": "that's a tricky one", "m": "this is hard to answer, so I need a moment", "was": "Um… I don't know…", "ex": "That's a tricky one, but I'd say it depends on the age.", "tr": "это непростой вопрос (выиграть время)"}
+            ] },
+            { "type": "vocab", "title": "🔗 Linking words: instead of “and”, “but”, “so”", "pack": "IELTS: Linking words", "items": [
+              {"e": "on the other hand", "m": "to show a different side", "was": "Cities are exciting, but they are noisy.", "ex": "Cities are exciting; on the other hand, they are very noisy.", "tr": "с другой стороны"},
+              {"e": "having said that", "m": "however, after what I have just said", "was": "But I wouldn't want to live there.", "ex": "The town is lovely. Having said that, I wouldn't want to live there.", "tr": "тем не менее; при этом"},
+              {"e": "in addition to this", "m": "to add one more point", "was": "And also keeping a pet costs money.", "ex": "In addition to this, keeping a pet costs a lot of money.", "tr": "вдобавок к этому"},
+              {"e": "what is more", "m": "to add a stronger point", "was": "And also it is good for your health.", "ex": "Walking is fun. What is more, it is good for your health.", "tr": "более того"},
+              {"e": "as a result", "m": "to show the result", "was": "So fewer people can have a pet.", "ex": "Prices went up. As a result, fewer people can afford a pet.", "tr": "в результате"},
+              {"e": "owing to", "m": "because of (formal)", "was": "Because there is less habitat, many species are in danger.", "ex": "Owing to habitat loss, many species are in danger.", "tr": "из-за; вследствие"},
+              {"e": "for instance", "m": "to give an example", "was": "Like, many cities have green roofs.", "ex": "Many cities are greener now. For instance, they have green roofs.", "tr": "например"},
+              {"e": "in contrast", "m": "to compare two different things", "was": "Dogs need walks but cats are independent.", "ex": "Dogs need long walks. In contrast, cats are more independent.", "tr": "напротив; в отличие от этого"},
+              {"e": "despite this", "m": "even though that is true", "was": "But still many people choose cities.", "ex": "Cities are expensive. Despite this, many people choose to live in them.", "tr": "несмотря на это"},
+              {"e": "in the long run", "m": "after a long time; in the future", "was": "Later it will help everyone.", "ex": "In the long run, protecting wildlife benefits everyone.", "tr": "в конечном счёте; в перспективе"},
+              {"e": "not only … but also", "m": "to add two good points together", "was": "It is fun and it is good for you.", "ex": "Not only is hiking fun, but it is also good for your health.", "tr": "не только … но и"},
+              {"e": "to sum up", "m": "to finish your answer", "was": "So, that's all.", "ex": "To sum up, both sides have some good arguments.", "tr": "подводя итог"}
+            ] },
+            { "type": "vocab", "title": "⭐ Instead of “important”", "pack": "IELTS: Useful synonyms", "items": [
+              {"e": "to play a crucial role in", "m": "to be extremely important for something", "was": "Parks are very important for city life.", "ex": "Parks play a crucial role in city life.", "tr": "играть решающую роль в"},
+              {"e": "of vital importance", "m": "absolutely necessary", "was": "Clean water is very important.", "ex": "Clean water is of vital importance to every community.", "tr": "жизненно важный"},
+              {"e": "a key factor", "m": "one of the most important things", "was": "Price is very important when you choose a pet.", "ex": "Price is a key factor when people choose a pet.", "tr": "ключевой фактор"},
+              {"e": "it is essential to", "m": "it is absolutely necessary to", "was": "It's important to protect natural habitats.", "ex": "It is essential to protect natural habitats.", "tr": "крайне необходимо"}
+            ] },
+            { "type": "vocab", "title": "⚠️ Instead of “a big problem”", "pack": "IELTS: Useful synonyms", "items": [
+              {"e": "a major concern", "m": "a serious worry", "was": "Plastic is a big problem.", "ex": "Plastic pollution is a major concern for many countries.", "tr": "серьёзная проблема; повод для тревоги"},
+              {"e": "a growing threat to", "m": "a danger that is getting bigger", "was": "Noise is a big problem for birds.", "ex": "Noise is a growing threat to city birds.", "tr": "растущая угроза для"},
+              {"e": "to pose a serious risk", "m": "to be dangerous", "was": "Climate change is a big problem for wildlife.", "ex": "Climate change poses a serious risk to wildlife.", "tr": "представлять серьёзную опасность"},
+              {"e": "a significant issue", "m": "a problem that matters a lot", "was": "Traffic is a big problem in my city.", "ex": "Traffic is a significant issue in my city.", "tr": "существенная проблема"}
+            ] },
+            { "type": "vocab", "title": "👍 Instead of “good”", "pack": "IELTS: Useful synonyms", "items": [
+              {"e": "to have a positive effect on", "m": "to make something better", "was": "Being outside is good for your mood.", "ex": "Spending time outdoors has a positive effect on your mood.", "tr": "положительно влиять на"},
+              {"e": "to be beneficial for", "m": "to be useful and helpful for", "was": "Walking is good for you.", "ex": "Walking every day is beneficial for your health.", "tr": "быть полезным для"},
+              {"e": "a rewarding experience", "m": "an experience that makes you feel happy or proud", "was": "Looking after a puppy is a good experience.", "ex": "Looking after a puppy can be a very rewarding experience.", "tr": "полезный и приносящий удовлетворение опыт"},
+              {"e": "an obvious advantage", "m": "a clear good point", "was": "A good thing about a small town is that it's quiet.", "ex": "An obvious advantage of a small town is the peace and quiet.", "tr": "очевидное преимущество"}
+            ] },
+            { "type": "vocab", "title": "👎 Instead of “bad”", "pack": "IELTS: Useful synonyms", "items": [
+              {"e": "to have a negative impact on", "m": "to make something worse", "was": "Cars are bad for the air.", "ex": "Cars have a negative impact on air quality.", "tr": "негативно влиять на"},
+              {"e": "to be harmful to", "m": "to damage or hurt", "was": "Plastic is bad for fish.", "ex": "Plastic is harmful to marine life.", "tr": "вредить; быть вредным для"},
+              {"e": "a major drawback", "m": "a big disadvantage", "was": "A bad thing about big cities is that they are expensive.", "ex": "A major drawback of big cities is the cost of living.", "tr": "серьёзный недостаток"}
+            ] },
+            { "type": "vocab", "title": "📈 Instead of “a lot of” and “went up / down”", "pack": "IELTS: Useful synonyms", "items": [
+              {"e": "a considerable number of", "m": "quite a large number of", "was": "A lot of people keep exotic pets.", "ex": "A considerable number of people keep exotic pets.", "tr": "значительное число"},
+              {"e": "the vast majority of", "m": "almost everyone or almost everything", "was": "Many people prefer a quiet home.", "ex": "The vast majority of people prefer a quiet home.", "tr": "подавляющее большинство"},
+              {"e": "a wide range of", "m": "many different kinds of", "was": "The zoo has a lot of different activities.", "ex": "The zoo offers a wide range of activities for children.", "tr": "широкий спектр"},
+              {"e": "a sharp increase in", "m": "a very quick rise", "was": "Prices went up fast.", "ex": "There has been a sharp increase in the price of pet food.", "tr": "резкий рост"},
+              {"e": "to decline steadily", "m": "to get smaller little by little", "was": "The number of bees went down.", "ex": "The number of wild bees has declined steadily over the years.", "tr": "постепенно сокращаться"}
+            ] },
+            { "type": "vocab", "title": "🐾 Pets and animals", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to be a dog person", "m": "to like dogs more than other pets", "ex": "I'm definitely a dog person because dogs are so affectionate.", "tr": "быть «собачником»"},
               {"e": "a loyal companion", "m": "a friend who is always with you", "ex": "For my grandad, his dog is a loyal companion.", "tr": "верный спутник"},
               {"e": "to be part of the family", "m": "to be treated like a relative", "ex": "Our cat is very much part of the family.", "tr": "быть членом семьи"},
@@ -1041,20 +1097,20 @@
               {"e": "in the wild", "m": "living freely in nature", "ex": "I'd love to see dolphins in the wild.", "tr": "в дикой природе"},
               {"e": "to adapt to its surroundings", "m": "to change to suit the place", "ex": "The octopus can quickly adapt to its surroundings.", "tr": "приспосабливаться к окружающей среде"}
             ] },
-            { "type": "vocab", "title": "🌿 Being outdoors", "items": [
+            { "type": "vocab", "title": "🌿 Being outdoors", "pack": "IELTS: Topic phrases", "items": [
               {"e": "to blow away the cobwebs", "m": "to go outside to feel fresh and awake again", "ex": "A walk by the river helps me blow away the cobwebs.", "tr": "проветрить голову"},
               {"e": "to recharge your batteries", "m": "to get your energy back", "ex": "A walk in the woods helps me recharge my batteries.", "tr": "восстановить силы"},
               {"e": "breathtaking scenery", "m": "extremely beautiful views", "ex": "The mountains offer breathtaking scenery.", "tr": "захватывающие дух пейзажи"},
               {"e": "off the beaten track", "m": "far from where most people go", "ex": "We like places that are off the beaten track.", "tr": "вдали от проторённых дорог"}
             ] },
-            { "type": "vocab", "title": "🌍 Big ideas for Part 3", "items": [
+            { "type": "vocab", "title": "🌍 Big ideas for Part 3", "pack": "IELTS: Topic phrases", "items": [
               {"e": "an endangered species", "m": "a kind of animal that may disappear", "ex": "Giant pandas used to be classed as an endangered species.", "tr": "вид под угрозой исчезновения"},
               {"e": "on the brink of extinction", "m": "very close to disappearing completely", "ex": "Some species of rhino are on the brink of extinction.", "tr": "на грани исчезновения"},
               {"e": "the loss of natural habitat", "m": "the destruction of the places where animals live", "ex": "The main threat is the loss of natural habitat.", "tr": "утрата естественной среды обитания"},
               {"e": "to raise awareness of", "m": "to help people know about a problem", "ex": "Documentaries raise awareness of these problems.", "tr": "привлекать внимание к проблеме"},
               {"e": "to strike a balance between", "m": "to find a fair middle way", "ex": "Cities need to strike a balance between people and wildlife.", "tr": "найти баланс между"}
             ] },
-            { "type": "vocab", "title": "💬 Idioms", "items": [
+            { "type": "vocab", "title": "💬 Idioms", "pack": "IELTS: Idioms", "items": [
               {"e": "the elephant in the room", "m": "an obvious problem nobody wants to mention", "ex": "Nobody mentioned money at dinner, although it was the elephant in the room.", "tr": "очевидная проблема, о которой молчат"},
               {"e": "to let the cat out of the bag", "m": "to tell a secret by accident", "ex": "My brother let the cat out of the bag about the present.", "tr": "проболтаться"},
               {"e": "to be a guinea pig", "m": "to be the first person something is tested on", "ex": "I'm usually the guinea pig for my sister's new recipes.", "tr": "быть подопытным кроликом"},

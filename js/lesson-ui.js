@@ -136,7 +136,7 @@
     ".ls-hooks b{display:block;margin-bottom:2px}",
     ".ls-gap{font-size:16px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#101010;margin-top:8px}",
     ".ls-talkh{margin:14px 0 0;font-weight:700;line-height:1.4}",
-    ".ls-voc .v{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ls-voc .v p{margin:0;grid-column:1;line-height:1.45}.ls-voc .v .vx{font-size:13px;color:var(--mute);font-style:italic}.ls-voc .v button,.ls-voc .v .in{grid-column:2;grid-row:1/span 2;font-size:13px;white-space:nowrap}.ls-voc .v .in{color:#FF7AB6;font-weight:600}.ls-voc>.bigplay{margin-top:12px}",
+    ".ls-voc .v{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ls-voc .v p{margin:0;grid-column:1;line-height:1.45}.ls-voc .v .vx{font-size:13px;color:var(--mute);font-style:italic}.ls-voc .v button,.ls-voc .v .in{grid-column:2;grid-row:1/span 2;font-size:13px;white-space:nowrap}.ls-voc .v .in{color:#FF7AB6;font-weight:600}.ls-voc>.bigplay{margin-top:12px}.ls-voc .vp{display:block;margin:-6px 0 6px;font-size:12px;color:#FF7AB6}.ls-voc .v .vw{font-size:13px;color:#C98;opacity:.85}.ls-voc .v .vw s{text-decoration-thickness:2px}",
     ".ls-snow{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:9}.ls-snow i{position:absolute;top:-30px;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 4px rgba(140,190,255,.8);animation:ls-fall linear infinite}@keyframes ls-fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(24px,55vh,0) rotate(180deg)}100%{transform:translate3d(-12px,110vh,0) rotate(360deg)}}@media (prefers-reduced-motion:reduce){.ls-snow{display:none}}",
     ".ls-split .ls-passage{margin-top:14px}@media (min-width:900px){.ls-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;width:min(1120px,100vw - 40px);margin-left:calc(50% - min(1120px,100vw - 40px)/2)}.ls-split .ls-passage{position:sticky;top:12px;max-height:calc(100vh - 130px);overflow:auto}}",
     ".ls-rec{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.ls-rec h3{font-size:16px;margin-bottom:6px}.ls-rec audio{display:block;width:100%;margin:8px 0}.ls-rec .listen{margin-top:8px}.ls-rec a.ghost{display:inline-block;margin:6px 8px 0 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none}",
@@ -509,8 +509,8 @@
     // Vocabulary pack: выражение, объяснение и пример по-английски; перевод уходит только в словарик.
     if (b.type === "vocab") {
       var has = function (x) { return !!(A.words && A.words.has && A.words.has(x.e)); };
-      return '<div class="ls-box ls-voc"><h3>' + esc(b.title) + '</h3>' + b.items.map(function (x, n) {
-        return '<div class="v"><p><b>' + esc(x.e) + '</b> — ' + esc(x.m) + '</p><p class="vx">' + esc(x.ex) + '</p>' +
+      return '<div class="ls-box ls-voc"><h3>' + esc(b.title) + '</h3>' + (b.pack ? '<small class="vp">My words pack: ' + esc(b.pack) + '</small>' : '') + b.items.map(function (x, n) {
+        return '<div class="v"><p><b>' + esc(x.e) + '</b> — ' + esc(x.m) + '</p>' + (x.was ? '<p class="vw"><s>' + esc(x.was) + '</s></p>' : '') + '<p class="vx">' + esc(x.ex) + '</p>' +
           (has(x) ? '<span class="in">✓ In My words</span>' : '<button class="ghost" data-lsvadd="' + key + ':' + n + '">＋ Add</button>') + '</div>';
       }).join("") + (b.items.every(has) ? '' : '<button class="bigplay" data-lsvall="' + key + '">＋ Add all ' + b.items.length + '</button>') + '</div>';
     }
@@ -936,7 +936,7 @@
       if (!vb || !A.words || !A.words.add) return;
       // «Add all» — с конца: новое кладётся наверх, и в My words выражения идут в порядке урока.
       var failed = (d.lsvadd ? [vb.items[+vp[3]]] : vb.items.slice().reverse()).filter(function (x) {
-        return !A.words.has(x.e) && !A.words.add({ term: x.e, tr: x.tr, ctx: x.ex, src: vl.id });
+        return !A.words.has(x.e) && !A.words.add({ term: x.e, tr: x.tr, ctx: x.ex, src: vl.id, pack: vb.pack || "" });
       });
       if (failed.length) { b.textContent = "Couldn't save"; return; }
       stay(); return;
