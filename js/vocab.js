@@ -39,6 +39,8 @@
   }
   function inPack(list, name) {
     if (name == null || name === "*") return list;
+    // «IELTS:*» — все паки группы IELTS; «-» — слова без пака, добавленные самой ученицей.
+    if (name.slice(-2) === ":*") return list.filter(function (w) { return (w.pack || "").indexOf(name.slice(0, -1) + " ") === 0; });
     return list.filter(function (w) { return (w.pack || "-") === name; });
   }
 

@@ -16,16 +16,19 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(W)); return true; } catch (e) { return false; } }
   var COLOR = "#FF7AB6";
   // Какой пак открыт: "*" — все слова, "-" — слова без пака, иначе название пака («IELTS: Linking words»).
-  var PK = "*";
+  var PK = "*", MENU = ""; // MENU — группа, у которой раскрыт выпадающий список («IELTS»)
   function cur() {
-    var ok = PK === "*" || Vo.packs(W).some(function (p) { return (p.name || "-") === PK; });
-    return Vo.inPack(W, ok ? PK : "*");
+    var f = Vo.inPack(W, PK);
+    return PK === "*" || f.length ? f : W;
   }
+  // «IELTS: Linking words» → группа «IELTS», короткое имя «Linking words».
+  function gname(n) { var i = n.indexOf(": "); return i > 0 ? n.slice(0, i) : ""; }
+  function short(n) { return n.slice(n.indexOf(": ") + 2); }
   // Игры (js/games-ui.js) живут в своём файле и работают со словарём только через это.
   A.words = {
     all: function () { return cur(); },
     packs: function () { return Vo.packs(W); },
-    pack: function (name) { PK = name == null || name === "" ? "*" : name; },
+    pack: function (name) { PK = name == null || name === "" ? "*" : name; MENU = ""; },
     grade: function (id, ok) {
       var w = W.filter(function (x) { return x.id === id; })[0]; if (!w) return;
       var g = Vo.grade(w, ok, Date.now()); W = Vo.update(W, id, { level: g.level, seen: g.seen }); save();
@@ -52,9 +55,10 @@
     ".sheet .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}",
     ".sheet a{color:" + COLOR + ";font-size:14px}",
     ".wsearch{max-width:none;margin-top:14px}",
+    ".packmenu{display:flex;flex-direction:column;gap:2px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}.packmenu button{text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-size:14px;color:var(--ink)}.packmenu button.on{background:" + COLOR + ";color:#2A0A18;font-weight:700}",
     ".packs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.packs button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute)}.packs button.on{background:" + COLOR + ";border-color:" + COLOR + ";color:#2A0A18;font-weight:700}",
     ".wrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}",
-    ".wrow .term{font-weight:700}.wrow .tr{color:var(--mute)}.wrow .cx{grid-column:1/-1;font-size:13px;color:var(--dim);font-style:italic}",
+    ".wrow .term{font-weight:700}.wrow .tr{display:inline;padding:0;margin:0;color:var(--mute)}.wrow .cx{grid-column:1/-1;font-size:13px;color:var(--dim);font-style:italic}",
     ".wrow .cx mark{background:none;color:" + COLOR + "}",
     ".wrow .acts{display:flex;gap:4px;align-items:start}.wrow .acts button{background:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mute)}",
     ".lvl{display:inline-flex;gap:2px;margin-left:8px;vertical-align:2px}.lvl i{width:6px;height:6px;border-radius:50%;background:#3A3A3A}.lvl i.on{background:" + COLOR + "}",
@@ -89,12 +93,16 @@
     if (!W.length) {
       return h + '<div class="empty">No words yet — open any task in <b>Exam</b>, <b>Lexis</b> or <b>Grammar</b> and tap a word.</div></div>';
     }
-    var pk = Vo.packs(W), shown = cur();
-    if (pk.some(function (p) { return p.name; })) {
-      h += '<div class="packs"><button data-wpack="*"' + (shown === W ? ' class="on"' : '') + '>All · ' + W.length + '</button>' + pk.map(function (p) {
-        var v = p.name || "-";
-        return '<button data-wpack="' + esc(v) + '"' + (PK === v ? ' class="on"' : '') + '>' + esc(p.name || "Other words") + ' · ' + p.count + '</button>';
-      }).join("") + '</div>';
+    var pk = Vo.packs(W), shown = cur(), groups = [], own = pk.filter(function (p) { return !p.name; })[0], menu = "";
+    pk.forEach(function (p) { var g = gname(p.name); if (g && groups.indexOf(g) < 0) groups.push(g); });
+    if (groups.length) {
+      h += '<div class="packs"><button data-wpack="*"' + (shown === W ? ' class="on"' : '') + '>All · ' + W.length + '</button>' + groups.map(function (g) {
+        var mine = pk.filter(function (p) { return gname(p.name) === g; }), picked = shown !== W && PK.indexOf(g + ": ") === 0 ? mine.filter(function (p) { return p.name === PK; })[0] : null;
+        if (MENU === g) menu = '<div class="packmenu"><button data-wpack="' + esc(g) + ':*"' + (PK === g + ":*" ? ' class="on"' : '') + '>All ' + esc(g) + ' · ' + Vo.inPack(W, g + ":*").length + '</button>' +
+          mine.map(function (p) { return '<button data-wpack="' + esc(p.name) + '"' + (PK === p.name ? ' class="on"' : '') + '>' + esc(short(p.name)) + ' · ' + p.count + '</button>'; }).join("") + '</div>';
+        return '<button data-wgroup="' + esc(g) + '"' + (shown !== W && (PK === g + ":*" || PK.indexOf(g + ": ") === 0) ? ' class="on"' : '') + '>' +
+          esc(picked ? g + ": " + short(picked.name) + " · " + picked.count : g) + (MENU === g ? ' ▴' : ' ▾') + '</button>';
+      }).join("") + (own ? '<button data-wpack="-"' + (PK === "-" ? ' class="on"' : '') + '>My own words · ' + own.count + '</button>' : '') + '</div>' + menu;
     }
     h += '<input class="inp wsearch" id="wSearch" placeholder="Search" value="' + esc(q) + '" autocomplete="off">' + '<div id="wList">' + list(q) + '</div>';
     return h + '</div>';
@@ -244,7 +252,8 @@
     }
     if (b) {
       pill.hidden = true;
-      if (b.dataset.wpack) { PK = b.dataset.wpack; session = null; A.keepScroll(A.render); return; }
+      if (b.dataset.wgroup) { MENU = MENU === b.dataset.wgroup ? "" : b.dataset.wgroup; A.keepScroll(A.render); return; }
+      if (b.dataset.wpack) { PK = b.dataset.wpack; MENU = ""; session = null; A.keepScroll(A.render); return; }
       if (b.dataset.wnew) { openSheet({ term: "", tr: "" }); return; }
       if (b.dataset.wedit) { var w = W.filter(function (x) { return x.id === b.dataset.wedit; })[0]; if (w) openSheet(w, w.id); return; }
       if (b.dataset.wdel) {
