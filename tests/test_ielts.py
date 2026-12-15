@@ -788,7 +788,7 @@ class VocabularyPack(unittest.TestCase):
         item = l["steps"][-1]["blocks"][0]["items"][1]
         i = len(l["steps"]) - 1
         _, saved = self.run_pack("i3", events=[["click", "lsvadd", "i3:%d:0:1" % i]], expose="saved")
-        self.assertEqual(saved, [{"term": item["e"], "tr": item["tr"], "ctx": item["ex"], "src": "i3"}])
+        self.assertEqual(saved, [{"term": item["e"], "tr": item["tr"], "ctx": item["ex"], "src": "i3", "pack": l["steps"][-1]["blocks"][0]["pack"]}])
         _, html = self.run_pack("i3", events=[["click", "lsvadd", "i3:%d:0:1" % i]])
         self.assertEqual(html.count("✓ In My words"), 1)
 
@@ -836,6 +836,95 @@ class VocabularyPack(unittest.TestCase):
     def test_failed_save_is_said_on_the_button(self):
         src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
         self.assertIn("Couldn't save", src)
+
+class WordPacks(unittest.TestCase):
+    """Учитель 15.12: слова в «My words» — разными паками («IELTS: Linking words», «IELTS: Opinion phrases»…),
+    а не одной кучей; фраза — в контексте, а слабая «I think…» зачёркнута рядом с лучшей."""
+    FUNCTION = ["IELTS: Opinion phrases", "IELTS: Linking words", "IELTS: Useful synonyms"]
+
+    def blocks(self, lesson):
+        l = [x for x in data2()["lessons"] if x["id"] == lesson][0]
+        return [b for b in l["steps"][-1]["blocks"] if b["type"] == "vocab"]
+
+    def test_every_block_belongs_to_a_named_pack(self):
+        names = set()
+        for l in data2()["lessons"]:
+            for b in self.blocks(l["id"]):
+                self.assertRegex(b.get("pack", ""), r"^IELTS: [A-Z]", l["id"] + " " + b["title"])
+                names.add(b["pack"])
+        self.assertLessEqual(len(names), 6, "паков мало и они по назначению, а не по теме каждого урока: %s" % names)
+
+    def test_lesson_3_has_function_packs_first(self):
+        packs = [b["pack"] for b in self.blocks("i3")]
+        for name in self.FUNCTION:
+            self.assertIn(name, packs)
+        self.assertEqual(packs[:3], sorted(set(packs[:3]), key=packs.index), "связки и замены «I think» идут первыми")
+        self.assertIn(packs[0], self.FUNCTION)
+
+    def test_function_packs_are_phrases_in_context_with_a_weak_version(self):
+        for name, least in [(self.FUNCTION[0], 8), (self.FUNCTION[1], 10), (self.FUNCTION[2], 16)]:
+            items = [x for b in self.blocks("i3") if b["pack"] == name for x in b["items"]]
+            self.assertGreaterEqual(len(items), least, name)
+            for x in items:
+                self.assertTrue(x.get("was"), "что зачеркнуть: " + x["e"])
+                self.assertNotEqual(x["was"].lower(), x["ex"].lower())
+                self.assertGreaterEqual(len(x["ex"].split()), 6, "целое предложение, не голое слово: " + x["e"])
+                self.assertNotRegex(x["was"] + x["ex"] + x["m"], "[А-Яа-яЁё]")
+
+    def test_opinion_pack_replaces_i_think_and_in_my_opinion(self):
+        items = [x for b in self.blocks("i3") if b["pack"] == self.FUNCTION[0] for x in b["items"]]
+        for x in items:
+            self.assertNotRegex(x["e"].lower(), r"^i think|in my opinion", x["e"])
+
+    def test_screen_shows_the_weak_phrase_crossed_out(self):
+        l = [x for x in data2()["lessons"] if x["id"] == "i3"][0]
+        i = len(l["steps"]) - 1
+        out = render_step("i3", i, pre=IELTS_SRC + VocabularyPack.STUB, init={"i1rev": 3, "i2rev": 3}, events=[],
+                          expose="window.App.routes.ielts(['ielts', 'i3'])")["exposed"]
+        n = sum(1 for b in self.blocks("i3") for x in b["items"] if x.get("was"))
+        self.assertGreaterEqual(n, 30)
+        self.assertEqual(out.count("<s>"), n)
+        self.assertNotRegex(out, "[А-Яа-яЁё]")
+        self.assertIn("IELTS: Linking words", out, "название пака видно на экране")
+
+    def test_saved_phrase_carries_its_pack_and_the_words_screen_groups_by_pack(self):
+        js = """
+          var window = this, store = {}, hash = "#/words";
+          var el = function(){ return {appendChild: function(){}, textContent: "", style: {}, setAttribute: function(){}}; };
+          var document = {createElement: el, head: {appendChild: function(){}}, body: {appendChild: function(){}},
+                          addEventListener: function(){}, getElementById: function(){ return el(); }};
+          var localStorage = {getItem: function(k){ return store[k] || null; }, setItem: function(k, v){ store[k] = v; }};
+          var location = {hash: "#/words"};
+          window.addEventListener = function(){};
+          store["olymp-words"] = JSON.stringify([{id: "a", term: "in the wild", tr: "в дикой природе", ctx: "", level: 0}]);
+          window.App = {esc: String, routes: {}, keepScroll: function(f){ f(); }, render: function(){}};
+        """ + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + (ROOT / "js" / "vocab-ui.js").read_text(encoding="utf-8") + """
+          var w = window.App.words, out = {};
+          w.add({term: "on the other hand", tr: "с другой стороны", ctx: "x", pack: "IELTS: Linking words"});
+          w.add({term: "as a result", tr: "в результате", ctx: "x", pack: "IELTS: Linking words"});
+          w.add({term: "from my point of view", tr: "с моей точки зрения", ctx: "x", pack: "IELTS: Opinion phrases"});
+          out.packs = w.packs();
+          out.screen = window.App.routes.words(["words"]);
+          w.pack("IELTS: Linking words");
+          out.filtered = w.all().map(function(x){ return x.term; }).sort();
+          out.filteredScreen = window.App.routes.words(["words"]);
+          w.pack("");
+          out.all = w.all().length;
+          // старая запись без пака получает его, когда то же выражение добавляют из урока
+          w.add({term: "in the wild", tr: "в дикой природе", pack: "IELTS: Topic phrases"});
+          out.retag = w.packs();
+          JSON.stringify(out);
+        """
+        r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+        o = json.loads(r.stdout)
+        self.assertEqual(o["packs"], [{"name": "IELTS: Linking words", "count": 2}, {"name": "IELTS: Opinion phrases", "count": 1}, {"name": "", "count": 1}])
+        self.assertEqual(o["screen"].count("data-wpack="), 4, "все + три пака")
+        self.assertIn("IELTS: Linking words", o["screen"])
+        self.assertEqual(o["filtered"], ["as a result", "on the other hand"])
+        self.assertNotIn("from my point of view", o["filteredScreen"].split('id="wList"')[1])
+        self.assertEqual(o["all"], 4)
+        self.assertEqual([p["name"] for p in o["retag"]], ["IELTS: Linking words", "IELTS: Opinion phrases", "IELTS: Topic phrases"])
 
 
 if __name__ == "__main__":

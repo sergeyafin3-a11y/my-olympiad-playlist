@@ -14,16 +14,32 @@
         var upd = Object.assign({}, out[i]);
         if (entry.tr && String(entry.tr).trim()) upd.tr = String(entry.tr).trim();
         if (!upd.ctx && entry.ctx) upd.ctx = entry.ctx;
+        if (!upd.pack && entry.pack) upd.pack = entry.pack;
         out[i] = upd;
         return out;
       }
     }
     out.unshift({
       id: "w" + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36),
-      term: term, tr: String(entry.tr || "").trim(), ctx: entry.ctx || "", src: entry.src || "",
+      term: term, tr: String(entry.tr || "").trim(), ctx: entry.ctx || "", src: entry.src || "", pack: entry.pack || "",
       level: 0, added: now, seen: 0
     });
     return out;
+  }
+
+  // Паки («IELTS: Linking words»): названия по алфавиту, слова без пака — в конце под пустым названием.
+  function packs(list) {
+    var seen = {}, out = [];
+    list.forEach(function (w) {
+      var n = w.pack || "";
+      if (!seen[n]) { seen[n] = { name: n, count: 0 }; out.push(seen[n]); }
+      seen[n].count++;
+    });
+    return out.sort(function (a, b) { return (a.name === "") - (b.name === "") || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0); });
+  }
+  function inPack(list, name) {
+    if (name == null || name === "*") return list;
+    return list.filter(function (w) { return (w.pack || "-") === name; });
   }
 
   function update(list, id, patch) {
@@ -153,5 +169,5 @@
     return list.map(function (w) { return w.term + (w.tr ? " — " + w.tr : ""); }).join("\n");
   }
 
-  window.Vocab = { matchRound: matchRound, buildable: buildable, scramble: scramble, speedRound: speedRound, lookup: lookup, norm: norm, add: add, update: update, rename: rename, remove: remove, checkTyped: checkTyped, grade: grade, pick: pick, shuffle: shuffle, choiceQuestion: choiceQuestion, exportText: exportText };
+  window.Vocab = { packs: packs, inPack: inPack, matchRound: matchRound, buildable: buildable, scramble: scramble, speedRound: speedRound, lookup: lookup, norm: norm, add: add, update: update, rename: rename, remove: remove, checkTyped: checkTyped, grade: grade, pick: pick, shuffle: shuffle, choiceQuestion: choiceQuestion, exportText: exportText };
 })();
