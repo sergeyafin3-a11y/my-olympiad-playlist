@@ -986,8 +986,8 @@ class HeadingsLesson(unittest.TestCase):
         self.assertIn("roulette", [b["type"] for b in step["blocks"]], "игра со словами прошлой недели")
         # слабые предложения про сон — для «say it better» (фразы из пака 14.12 повторяются, но на новой теме)
         self.assertTrue(any(b["type"] == "reveal" for b in step["blocks"]))
-        i3_ids = {"i3-notes", "i3-tfng1", "i3-sent", "i3-tfng2", "i3-home", "i3-words"}
-        self.assertFalse(i3_ids & set(json.dumps(step).replace('"', " ").split()))
+        self.assertFalse(any("task" in b for b in step["blocks"]), "ни одного задания из i3")
+        self.assertNotIn("Note completion", text)
 
     def test_speaking_is_one_topic_through_the_lesson(self):
         w = self.step("Warm-up")["blocks"]
@@ -1030,6 +1030,26 @@ class HeadingsLesson(unittest.TestCase):
             for it, letter in zip(t["items"], "BCDEFG"):
                 self.assertEqual(it["q"], "Paragraph " + letter)
 
+    def test_each_heading_key_matches_its_paragraph(self):
+        # Ключ по смыслу: заголовок-ответ содержит слово, о котором абзац (проверка PR 104: перестановка ключей не должна проходить).
+        want = {"i4-head1": {"B": "stages", "C": "remember", "D": "waste", "E": "ages", "F": "price", "G": "better"},
+                "i4-head2": {"B": "go to bed earlier", "C": "after the change", "D": "Mixed", "E": "obstacles", "F": "Other ways", "G": "decision"},
+                "i4-headhome": {"B": "quick", "C": "length", "D": "time of day", "E": "caution", "F": "attitude"}}
+        for tid, keys in want.items():
+            t = self.tasks[tid]
+            for it in t["items"]:
+                letter = it["q"][-1]
+                heading = [o["t"] for o in t["opts"] if o["k"] == it["a"][0]][0]
+                self.assertIn(keys[letter].lower(), heading.lower(), tid + " " + it["q"])
+                para = t["text"]["ABCDEFG".index(letter)].lower()
+                self.assertTrue(para.startswith(letter.lower() + "  "))
+
+    def test_every_section_renders(self):
+        for n in range(len(self.full["steps"])):
+            html = ielts("i4", n, expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
+            self.assertNotRegex(html, r"undefined|NaN|\[object", "раздел %d" % (n + 1))
+            self.assertGreater(len(html), 800)
+
     def test_completion_and_tfng_answers(self):
         c = self.tasks["i4-sent"]
         text = " ".join(c["text"]).lower()
@@ -1070,6 +1090,13 @@ class HeadingsLesson(unittest.TestCase):
         self.assertIn("IELTS: Useful synonyms", packs)
         self.assertIn("IELTS: Linking words", packs)
         self.assertTrue(all(b["pack"].startswith("IELTS: ") for b in blocks))
+        for x in items:
+            self.assertTrue(x["m"] and x["ex"] and re.search("[а-яё]", x["tr"]), x["e"])
+        for b in blocks:
+            if b["pack"] in ("IELTS: Linking words", "IELTS: Useful synonyms"):
+                for x in b["items"]:
+                    self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
+        self.assertIn("cost", self.tasks["i4-sent"]["items"][-1]["accept"])
 
 
 if __name__ == "__main__":

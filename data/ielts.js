@@ -277,17 +277,17 @@
     "B  The pattern is known as the sleep cycle. After we drift off, we pass through a stage of light sleep and then into deep sleep, during which the heart slows, the muscles relax and it is very difficult to wake us. Towards the end of each cycle, the brain moves into a very different state, called REM sleep, named after the rapid eye movements that accompany it. Dreams are most vivid at this point, although the body is almost paralysed. A full cycle lasts roughly ninety minutes, and a typical night contains four to six of them, with deep sleep dominating the early cycles and REM sleep the later ones.",
     "C  Why the brain goes to the trouble of cycling in this way remains partly a mystery, but one of the most convincing ideas concerns memory. During the day the brain collects far more information than it can keep. Experiments suggest that deep sleep helps to replay the day’s events and move the important ones into long-term storage, while REM sleep appears to connect new information with older knowledge. In one well-known type of test, volunteers who slept after learning a list of words recalled significantly more of them than volunteers who stayed awake for the same length of time.",
     "D  Sleep may also act as a cleaning service. In 2013, a team of researchers working with mice reported that the space between brain cells widens during sleep, allowing fluid to wash away waste products that build up while the animal is awake. Among them was a protein linked to Alzheimer’s disease. Whether the same process occurs on the same scale in people is still being investigated, and several scientists have urged caution, but the finding has encouraged new research into the possible link between poor sleep and illnesses of the brain in later life.",
-    "E  The amount of sleep we need changes through life. Newborn babies sleep for up to seventeen hours a day, spread across the clock, while most adults function best on seven to nine. Teenagers are a special case. During adolescence the body clock shifts, so that they feel sleepy later in the evening and find it hard to wake early, even though they still need eight to ten hours. Older people tend to sleep more lightly and to wake more often, which is sometimes mistaken for a sleeping problem, although it is a normal part of ageing.",
+    "E  The amount of sleep we need changes through life. Newborn babies sleep for up to seventeen hours a day, spread around the clock, while most adults function best on seven to nine. Teenagers are a special case. During adolescence the body clock shifts, so that they feel sleepy later in the evening and find it hard to wake early, even though they still need eight to ten hours. Older people tend to sleep more lightly and to wake more often, which is sometimes mistaken for a sleeping problem, although it is a normal part of ageing.",
     "F  Missing sleep has consequences that most people notice quickly. After a single poor night, attention drops, reactions slow and small tasks feel harder than usual. Over a longer period, shortage of sleep has been associated with a greater risk of weight gain, heart disease and depression, although it is difficult to prove that it is the direct cause, since people who sleep badly often differ from others in many other ways. Tired drivers are a particular concern: some studies have found that being awake for a very long stretch can impair driving as seriously as drinking alcohol.",
     "G  Given all this, many experts argue that sleep deserves the same attention as diet and exercise. Practical advice is simple but often ignored: keep regular hours, avoid bright screens and heavy meals late in the evening, and make the bedroom dark, quiet and cool. Those who still lie awake for long periods are advised not to stare at the clock but to get up, do something calm and return to bed when sleepy. For persistent problems, a doctor can offer treatment that does not rely on tablets."
   ];
   var SCHOOL = [
     "A  Every weekday morning, in millions of homes, the same scene is repeated: a teenager is dragged from bed, eats little or nothing, and arrives at school half asleep. For decades, this was regarded as a matter of discipline. Increasingly, however, scientists and some head teachers are asking whether the problem lies not with the teenagers but with the timetable. Their suggestion is simple, and controversial: school should start later.",
     "B  The argument begins with biology. At about the age of puberty, the internal clock that governs sleep moves later by an hour or two. The hormone melatonin, which tells the body that night has come, is released later in the evening in adolescents than in children or adults. A fifteen-year-old who lies awake at ten o’clock is therefore not being awkward; her brain is simply not ready for sleep. Because she must still get up early, she builds up a sleep debt that she tries to repay at weekends.",
-    "C  Several schools have tested the idea. In the United States, a number of districts moved the first bell from about half past seven to after half past eight. Researchers who followed the students reported that they slept for longer on school nights, in some cases by nearly an hour, were late less often and fell asleep in lessons less frequently. In some districts the number of road accidents involving young drivers also fell, although the researchers admitted that other factors might have played a part.",
+    "C  Several schools have tested the idea. In the United States, a number of districts moved the first bell from about half past seven to after half past eight. Researchers who followed the students reported that they slept for longer on school nights, in some cases by half an hour or more, were late less often and fell asleep in lessons less frequently. In some districts the number of road accidents involving young drivers also fell, although the researchers admitted that other factors might have played a part.",
     "D  Better grades are the result most parents hope for, but the evidence is mixed. A few studies have found a modest improvement in test scores, particularly in subjects that demand concentration, such as mathematics. Others have found no change at all. Researchers point out that exam results depend on many things, including teaching, motivation and family circumstances, and that it takes time for students to adjust their habits. Some students simply use the extra morning hour to stay up even later at night.",
     "E  Not everyone is convinced. Later start times mean later finishes, and that creates difficulties. Sports teams lose daylight for afternoon training, part-time jobs become harder to fit in, and families must rearrange childcare. Bus companies, which often use the same vehicles for several schools, warn that changing one timetable may force changes in all of them, at a cost that local authorities say they cannot afford. Some teachers also dislike teaching late into the afternoon, when pupils are tired for another reason.",
-    "F  Supporters of later starts do not claim that the clock is the only answer. Many suggest that schools should teach pupils about sleep, that homework should be limited in the evening, and that mobile phones should be kept out of bedrooms, since the light from screens and the temptation to keep scrolling can delay sleep by a further hour. Sleep researchers add that even a modest change, such as starting fifteen minutes later, can help, and that it may be easier to introduce gradually than to rewrite the whole timetable at once.",
+    "F  Supporters of later starts do not claim that the clock is the only answer. Many suggest that schools should teach pupils about sleep, that homework should be limited in the evening, and that mobile phones should be kept out of bedrooms, since the light from screens and the temptation to keep scrolling can delay sleep even further. Sleep researchers add that even a modest change, such as starting thirty minutes later, can help, and that it may be easier to introduce gradually than to rewrite the whole timetable at once.",
     "G  The debate is likely to continue for some time. The research so far is encouraging but not conclusive, and each school must weigh the benefits against the costs. What most experts agree on is that teenagers need more sleep than they usually get, and that any school considering a change should measure the results carefully, so that the decision rests on evidence rather than on opinion."
   ];
   var NAP = [
@@ -357,8 +357,8 @@
   window.PRACTICE["ielts-4"] = { all: [
     {"id": "i4-head1", "type": "choice", "title": "Matching headings", "textTitle": "What happens when we sleep?", "text": SLEEP, "intro": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings. There are three extra headings. Write the number, i–ix. Example: Paragraph A — “A brain that never stops”.", "opts": [{"k": "i", "t": "Why animals sleep less than humans"}, {"k": "ii", "t": "Different needs at different ages"}, {"k": "iii", "t": "A possible way of removing waste"}, {"k": "iv", "t": "The stages we pass through each night"}, {"k": "v", "t": "Why dreams cannot be explained"}, {"k": "vi", "t": "The price of too little sleep"}, {"k": "vii", "t": "How sleep helps us remember"}, {"k": "viii", "t": "Simple ways to sleep better"}, {"k": "ix", "t": "Sleep and success at work"}], "items": [{"n": 1, "q": "Paragraph B", "a": ["iv"]}, {"n": 2, "q": "Paragraph C", "a": ["vii"]}, {"n": 3, "q": "Paragraph D", "a": ["iii"]}, {"n": 4, "q": "Paragraph E", "a": ["ii"]}, {"n": 5, "q": "Paragraph F", "a": ["vi"]}, {"n": 6, "q": "Paragraph G", "a": ["viii"]}]},
     {"id": "i4-tfng1", "type": "choice", "title": "True / False / Not Given", "textTitle": "What happens when we sleep?", "text": SLEEP, "intro": TFNG_INTRO, "opts": TFNG_OPTS, "items": [{"n": 7, "q": "During deep sleep it is easy to wake a person.", "a": ["F"]}, {"n": 8, "q": "Dreams are most vivid during REM sleep.", "a": ["T"]}, {"n": 9, "q": "Volunteers who slept learned the word list faster than those who stayed awake.", "a": ["NG"]}, {"n": 10, "q": "The 2013 research on waste removal was carried out on human volunteers.", "a": ["F"]}, {"n": 11, "q": "Lighter sleep in old age is regarded as a normal part of ageing.", "a": ["T"]}, {"n": 12, "q": "Heart disease is the most serious risk linked to a lack of sleep.", "a": ["NG"]}, {"n": 13, "q": "A doctor can help people with long-term sleep problems.", "a": ["T"]}]},
-    {"id": "i4-head2", "type": "choice", "title": "Matching headings", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings. There are three extra headings. Write the number, i–ix. Example: Paragraph A — “A question about the timetable”.", "opts": [{"k": "i", "t": "The dangers of staying up late"}, {"k": "ii", "t": "Practical obstacles for families and schools"}, {"k": "iii", "t": "Why teenagers cannot simply go to bed earlier"}, {"k": "iv", "t": "How other countries organise the school day"}, {"k": "v", "t": "Mixed results in the classroom"}, {"k": "vi", "t": "Other ways to improve students’ sleep"}, {"k": "vii", "t": "A decision that needs more evidence"}, {"k": "viii", "t": "Evidence from schools that changed their hours"}, {"k": "ix", "t": "The cost of building new schools"}], "items": [{"n": 14, "q": "Paragraph B", "a": ["iii"]}, {"n": 15, "q": "Paragraph C", "a": ["viii"]}, {"n": 16, "q": "Paragraph D", "a": ["v"]}, {"n": 17, "q": "Paragraph E", "a": ["ii"]}, {"n": 18, "q": "Paragraph F", "a": ["vi"]}, {"n": 19, "q": "Paragraph G", "a": ["vii"]}]},
-    {"id": "i4-sent", "type": "text", "title": "Sentence completion", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.", "items": [{"n": 20, "q": "In teenagers, the hormone ______ is released later in the evening.", "accept": ["melatonin"]}, {"n": 21, "q": "A tired teenager tries to repay the sleep debt at ______.", "accept": ["weekends"]}, {"n": 22, "q": "In some districts the number of road ______ involving young drivers fell after the change.", "accept": ["accidents"]}, {"n": 23, "q": "A few studies found better test scores, especially in ______.", "accept": ["mathematics"]}, {"n": 24, "q": "Bus companies often use the same ______ for several different schools.", "accept": ["vehicles"]}, {"n": 25, "q": "Some supporters say that mobile phones should be kept out of ______.", "accept": ["bedrooms"]}, {"n": 26, "q": "Each school must weigh the benefits against the ______.", "accept": ["costs"]}]},
+    {"id": "i4-head2", "type": "choice", "title": "Matching headings", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings. There are three extra headings. Write the number, i–ix. Example: Paragraph A — “A question about the timetable”.", "opts": [{"k": "i", "t": "The dangers of staying up late"}, {"k": "ii", "t": "Practical obstacles for families and schools"}, {"k": "iii", "t": "Why teenagers cannot simply go to bed earlier"}, {"k": "iv", "t": "How other countries organise the school day"}, {"k": "v", "t": "Mixed results in the classroom"}, {"k": "vi", "t": "Other ways to improve students’ sleep"}, {"k": "vii", "t": "A decision that needs more evidence"}, {"k": "viii", "t": "What happened to sleep and lateness after the change"}, {"k": "ix", "t": "The cost of building new schools"}], "items": [{"n": 14, "q": "Paragraph B", "a": ["iii"]}, {"n": 15, "q": "Paragraph C", "a": ["viii"]}, {"n": 16, "q": "Paragraph D", "a": ["v"]}, {"n": 17, "q": "Paragraph E", "a": ["ii"]}, {"n": 18, "q": "Paragraph F", "a": ["vi"]}, {"n": 19, "q": "Paragraph G", "a": ["vii"]}]},
+    {"id": "i4-sent", "type": "text", "title": "Sentence completion", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.", "items": [{"n": 20, "q": "In teenagers, the hormone ______ is released later in the evening.", "accept": ["melatonin"]}, {"n": 21, "q": "A tired teenager tries to repay the sleep debt at ______.", "accept": ["weekends"]}, {"n": 22, "q": "In some districts the number of road ______ involving young drivers fell after the change.", "accept": ["accidents"]}, {"n": 23, "q": "A few studies found better test scores, especially in ______.", "accept": ["mathematics"]}, {"n": 24, "q": "Bus companies often use the same ______ for several different schools.", "accept": ["vehicles"]}, {"n": 25, "q": "Some supporters say that mobile phones should be kept out of ______.", "accept": ["bedrooms"]}, {"n": 26, "q": "Each school must weigh the benefits against the ______.", "accept": ["costs", "cost"]}]},
     {"id": "i4-headhome", "type": "choice", "title": "Matching headings", "textTitle": "The power of a short nap", "text": NAP, "intro": "The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list of headings. There are three extra headings. Write the number, i–viii. Example: Paragraph A — “Two attitudes to napping”.", "opts": [{"k": "i", "t": "Why length matters"}, {"k": "ii", "t": "How to build a sleeping room at home"}, {"k": "iii", "t": "A slow change of attitude"}, {"k": "iv", "t": "A short rest with quick results"}, {"k": "v", "t": "Reasons for caution"}, {"k": "vi", "t": "Why children nap more than adults"}, {"k": "vii", "t": "The best time of day"}, {"k": "viii", "t": "A discovery made by accident"}], "items": [{"n": 1, "q": "Paragraph B", "a": ["iv"]}, {"n": 2, "q": "Paragraph C", "a": ["i"]}, {"n": 3, "q": "Paragraph D", "a": ["vii"]}, {"n": 4, "q": "Paragraph E", "a": ["v"]}, {"n": 5, "q": "Paragraph F", "a": ["iii"]}]},
     {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to damage something so that it works less well"}, {"k": "B", "t": "to change a little to suit a new situation"}, {"k": "C", "t": "causing a lot of argument between people"}, {"k": "D", "t": "fairly small"}, {"k": "E", "t": "being the largest or most important part"}, {"k": "F", "t": "able to make you believe that something is true"}, {"k": "G", "t": "to advise someone strongly to do something"}, {"k": "H", "t": "proving something completely"}, {"k": "I", "t": "to remember something"}, {"k": "J", "t": "getting worse over time"}], "items": [{"n": 1, "q": "The word “dominating” in: “…with deep sleep dominating the early cycles and REM sleep the later ones.”", "a": ["E"]}, {"n": 2, "q": "The word “convincing” in: “…one of the most convincing ideas concerns memory.”", "a": ["F"]}, {"n": 3, "q": "The word “impair” in: “…can impair driving as seriously as drinking alcohol.”", "a": ["A"]}, {"n": 4, "q": "The word “urged” in: “…several scientists have urged caution…”", "a": ["G"]}, {"n": 5, "q": "The word “controversial” in: “Their suggestion is simple, and controversial: school should start later.”", "a": ["C"]}, {"n": 6, "q": "The word “modest” in: “A few studies have found a modest improvement in test scores…”", "a": ["D"]}, {"n": 7, "q": "The word “adjust” in: “…it takes time for students to adjust their habits.”", "a": ["B"]}, {"n": 8, "q": "The word “conclusive” in: “The research so far is encouraging but not conclusive…”", "a": ["H"]}]}
   ] };
@@ -1321,7 +1321,7 @@
                 "“I think sleep is very important.”",
                 "“In my opinion, teenagers go to bed too late.”",
                 "“It’s a big problem when students don’t sleep enough.”",
-                "“Cities are exciting, but they are noisy.”",
+                "“Staying up late is fun, but I feel terrible the next day.”",
                 "“A lot of people use their phones before bed.”",
                 "“Too little sleep is bad for your memory.”"
               ]
@@ -1329,7 +1329,7 @@
             {
               "type": "reveal",
               "label": "Some ideas",
-              "text": "1. Sleep plays a crucial role in our health. / 2. From my point of view, teenagers go to bed too late. / 3. A lack of sleep is a major concern for many students. / 4. Cities are exciting. On the other hand, they are very noisy. / 5. A considerable number of people use their phones before bed. / 6. Too little sleep is harmful to your memory."
+              "text": "1. Sleep plays a crucial role in our health. / 2. From my point of view, teenagers go to bed too late. / 3. A lack of sleep is a major concern for many students. / 4. Staying up late is fun. On the other hand, I feel terrible the next day. / 5. A considerable number of people use their phones before bed. / 6. Too little sleep is harmful to your memory."
             },
             {
               "type": "brief",
@@ -1349,14 +1349,14 @@
                 "**sharply** — What has gone up or down sharply recently? (prices, temperature…)",
                 "**imitation** — Have you ever learned something by imitation?",
                 "**inherited** — What did you inherit from your parents: looks, a talent, a habit?",
-                "**clinging** — Describe a smell that stays on your clothes or in your room."
+                "**clinging** — What kind of smell clings to your clothes after cooking or a trip?"
               ]
             },
             {
               "type": "list",
               "title": "🎧 Your own voice",
               "items": [
-                "Open last week’s Part 2 recording (Homework → Record) and listen for 30 seconds.",
+                "Open your Part 2 recording from 14 December (Homework → Record) and listen for 30 seconds.",
                 "Choose one sentence you can say better — and say it again now."
               ]
             }
@@ -1373,7 +1373,8 @@
               "title": "🧭 What it is",
               "items": [
                 "Every paragraph has **one main idea**. You choose the heading that fits the **whole** paragraph.",
-                "There are more headings than paragraphs: some are extra. Paragraph A is usually an example."
+                "There are more headings than paragraphs: some are extra. Paragraph A is usually an example.",
+                "Each heading is used only once."
               ]
             },
             {
@@ -1622,11 +1623,11 @@
                   "tr": "по этой причине"
                 },
                 {
-                  "e": "that is why",
-                  "m": "to give a reason for a result",
-                  "was": "So I am going to bed early.",
-                  "ex": "I have a big exam. That is why I am going to bed early this week.",
-                  "tr": "вот почему"
+                  "e": "as a consequence",
+                  "m": "as a result (more formal)",
+                  "was": "So they are tired in the morning.",
+                  "ex": "Teenagers go to bed late. As a consequence, they are tired in the morning.",
+                  "tr": "вследствие этого"
                 },
                 {
                   "e": "even so",
@@ -1650,22 +1651,22 @@
                   "tr": "при условии, что; пока"
                 },
                 {
-                  "e": "in order to",
-                  "m": "to show the purpose of an action",
-                  "was": "Some schools start later to give students more sleep.",
-                  "ex": "Some schools start later in order to give students more sleep.",
-                  "tr": "для того чтобы"
+                  "e": "to ensure that",
+                  "m": "to make sure that something happens",
+                  "was": "Some schools start later so students sleep more.",
+                  "ex": "Some schools start later to ensure that students get enough sleep.",
+                  "tr": "чтобы обеспечить"
                 },
                 {
                   "e": "in the same way",
                   "m": "to show that two things are alike",
                   "was": "And adults need sleep too.",
-                  "ex": "Teenagers need plenty of sleep. In the same way, adults perform badly when they are tired.",
+                  "ex": "Teenagers need plenty of sleep. In the same way, adults need enough sleep to stay alert.",
                   "tr": "точно так же"
                 },
                 {
                   "e": "on top of that",
-                  "m": "and, even more (informal)",
+                  "m": "to add one more, often negative, point (informal)",
                   "was": "And they often skip breakfast.",
                   "ex": "Many students are late for class. On top of that, they often skip breakfast.",
                   "tr": "вдобавок ко всему"
@@ -1692,11 +1693,11 @@
                   "tr": "исследования позволяют предположить, что"
                 },
                 {
-                  "e": "studies indicate that",
-                  "m": "studies show something clearly",
-                  "was": "Studies show that teenagers sleep less.",
-                  "ex": "Studies indicate that most teenagers sleep less than they need.",
-                  "tr": "исследования указывают на то, что"
+                  "e": "evidence suggests a link between",
+                  "m": "results hint that two things are connected",
+                  "was": "Sleep and grades are connected, I think.",
+                  "ex": "Evidence suggests a link between poor sleep and low grades.",
+                  "tr": "данные указывают на связь между"
                 },
                 {
                   "e": "to be associated with",
@@ -1735,8 +1736,8 @@
                 },
                 {
                   "e": "according to",
-                  "m": "as said by",
-                  "was": "My teacher says teenagers need eight to ten hours.",
+                  "m": "as reported by; based on what someone says",
+                  "was": "I read that teenagers need eight to ten hours.",
                   "ex": "According to sleep researchers, teenagers need eight to ten hours.",
                   "tr": "согласно"
                 }
@@ -1748,16 +1749,16 @@
               "pack": "IELTS: Topic phrases",
               "items": [
                 {
-                  "e": "to get enough sleep",
-                  "m": "to sleep for the number of hours you need",
-                  "ex": "I find it hard to get enough sleep during exams.",
-                  "tr": "высыпаться"
+                  "e": "to drift off",
+                  "m": "to fall asleep slowly",
+                  "ex": "I usually drift off while I am reading.",
+                  "tr": "постепенно засыпать"
                 },
                 {
-                  "e": "a good night’s sleep",
-                  "m": "a night when you sleep well",
-                  "ex": "A good night’s sleep makes everything easier.",
-                  "tr": "хороший ночной сон"
+                  "e": "to toss and turn",
+                  "m": "to move around in bed and not be able to sleep",
+                  "ex": "I tossed and turned for hours before the exam.",
+                  "tr": "ворочаться без сна"
                 },
                 {
                   "e": "to build up a sleep debt",
@@ -1824,7 +1825,7 @@
                   "e": "to sleep on it",
                   "m": "to wait until tomorrow before you decide",
                   "ex": "It’s a big decision, so I’ll sleep on it.",
-                  "tr": "утро вечера мудренее"
+                  "tr": "отложить решение до утра, переспать с этим"
                 },
                 {
                   "e": "a night owl",
@@ -1842,7 +1843,7 @@
                   "e": "to be wide awake",
                   "m": "to be completely awake",
                   "ex": "At midnight I was still wide awake.",
-                  "tr": "совсем не спать"
+                  "tr": "бодрствовать, ни в одном глазу"
                 }
               ]
             }
