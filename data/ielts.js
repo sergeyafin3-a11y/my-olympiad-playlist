@@ -271,6 +271,98 @@
     8: ["In class you read about young city ants raised in a laboratory, away from the city. Where could their ability come from?", "inherited = passed from parents."]
   };
 
+  // Урок 21.12.2026: Reading — Matching headings; тема дня — сон. Тексты наши, в стиле IELTS Academic (не официальные); ключи — в шпаргалке teacher/21-….
+  var SLEEP = [
+    "A  For most of human history, sleep was treated as a kind of switching-off: the body rests, the mind disappears and the day begins again. Scientists now know that this picture is badly wrong. A sleeping brain is far from idle. Electrical recordings made through the night show that its activity rises and falls in a regular pattern, and that some of its busiest work takes place when we are least aware of it.",
+    "B  The pattern is known as the sleep cycle. After we drift off, we pass through a stage of light sleep and then into deep sleep, during which the heart slows, the muscles relax and it is very difficult to wake us. Towards the end of each cycle, the brain moves into a very different state, called REM sleep, named after the rapid eye movements that accompany it. Dreams are most vivid at this point, although the body is almost paralysed. A full cycle lasts roughly ninety minutes, and a typical night contains four to six of them, with deep sleep dominating the early cycles and REM sleep the later ones.",
+    "C  Why the brain goes to the trouble of cycling in this way remains partly a mystery, but one of the most convincing ideas concerns memory. During the day the brain collects far more information than it can keep. Experiments suggest that deep sleep helps to replay the day’s events and move the important ones into long-term storage, while REM sleep appears to connect new information with older knowledge. In one well-known type of test, volunteers who slept after learning a list of words recalled significantly more of them than volunteers who stayed awake for the same length of time.",
+    "D  Sleep may also act as a cleaning service. In 2013, a team of researchers working with mice reported that the space between brain cells widens during sleep, allowing fluid to wash away waste products that build up while the animal is awake. Among them was a protein linked to Alzheimer’s disease. Whether the same process occurs on the same scale in people is still being investigated, and several scientists have urged caution, but the finding has encouraged new research into the possible link between poor sleep and illnesses of the brain in later life.",
+    "E  The amount of sleep we need changes through life. Newborn babies sleep for up to seventeen hours a day, spread around the clock, while most adults function best on seven to nine. Teenagers are a special case. During adolescence the body clock shifts, so that they feel sleepy later in the evening and find it hard to wake early, even though they still need eight to ten hours. Older people tend to sleep more lightly and to wake more often, which is sometimes mistaken for a sleeping problem, although it is a normal part of ageing.",
+    "F  Missing sleep has consequences that most people notice quickly. After a single poor night, attention drops, reactions slow and small tasks feel harder than usual. Over a longer period, shortage of sleep has been associated with a greater risk of weight gain, heart disease and depression, although it is difficult to prove that it is the direct cause, since people who sleep badly often differ from others in many other ways. Tired drivers are a particular concern: some studies have found that being awake for a very long stretch can impair driving as seriously as drinking alcohol.",
+    "G  Given all this, many experts argue that sleep deserves the same attention as diet and exercise. Practical advice is simple but often ignored: keep regular hours, avoid bright screens and heavy meals late in the evening, and make the bedroom dark, quiet and cool. Those who still lie awake for long periods are advised not to stare at the clock but to get up, do something calm and return to bed when sleepy. For persistent problems, a doctor can offer treatment that does not rely on tablets."
+  ];
+  var SCHOOL = [
+    "A  Every weekday morning, in millions of homes, the same scene is repeated: a teenager is dragged from bed, eats little or nothing, and arrives at school half asleep. For decades, this was regarded as a matter of discipline. Increasingly, however, scientists and some head teachers are asking whether the problem lies not with the teenagers but with the timetable. Their suggestion is simple, and controversial: school should start later.",
+    "B  The argument begins with biology. At about the age of puberty, the internal clock that governs sleep moves later by an hour or two. The hormone melatonin, which tells the body that night has come, is released later in the evening in adolescents than in children or adults. A fifteen-year-old who lies awake at ten o’clock is therefore not being awkward; her brain is simply not ready for sleep. Because she must still get up early, she builds up a sleep debt that she tries to repay at weekends.",
+    "C  Several schools have tested the idea. In the United States, a number of districts moved the first bell from about half past seven to after half past eight. Researchers who followed the students reported that they slept for longer on school nights, in some cases by half an hour or more, were late less often and fell asleep in lessons less frequently. In some districts the number of road accidents involving young drivers also fell, although the researchers admitted that other factors might have played a part.",
+    "D  Better grades are the result most parents hope for, but the evidence is mixed. A few studies have found a modest improvement in test scores, particularly in subjects that demand concentration, such as mathematics. Others have found no change at all. Researchers point out that exam results depend on many things, including teaching, motivation and family circumstances, and that it takes time for students to adjust their habits. Some students simply use the extra morning hour to stay up even later at night.",
+    "E  Not everyone is convinced. Later start times mean later finishes, and that creates difficulties. Sports teams lose daylight for afternoon training, part-time jobs become harder to fit in, and families must rearrange childcare. Bus companies, which often use the same vehicles for several schools, warn that changing one timetable may force changes in all of them, at a cost that local authorities say they cannot afford. Some teachers also dislike teaching late into the afternoon, when pupils are tired for another reason.",
+    "F  Supporters of later starts do not claim that the clock is the only answer. Many suggest that schools should teach pupils about sleep, that homework should be limited in the evening, and that mobile phones should be kept out of bedrooms, since the light from screens and the temptation to keep scrolling can delay sleep even further. Sleep researchers add that even a modest change, such as starting thirty minutes later, can help, and that it may be easier to introduce gradually than to rewrite the whole timetable at once.",
+    "G  The debate is likely to continue for some time. The research so far is encouraging but not conclusive, and each school must weigh the benefits against the costs. What most experts agree on is that teenagers need more sleep than they usually get, and that any school considering a change should measure the results carefully, so that the decision rests on evidence rather than on opinion."
+  ];
+  var NAP = [
+    "A  In many countries, napping in the middle of the day is a normal part of life. In others, it is seen as a sign of laziness. Research in recent decades suggests that the first group may have the better of the argument.",
+    "B  The benefits begin quickly. A nap of ten to twenty minutes has been shown to improve alertness and mood for several hours, without leaving the sleeper feeling heavy and confused. Pilots on long flights, for example, have been given controlled rest periods and have performed better afterwards.",
+    "C  Longer naps work differently. If a person sleeps for more than half an hour, the brain may enter deep sleep, and waking from it often brings a period of grogginess that can last for as long as half an hour. For this reason, most sleep researchers recommend setting an alarm, and some people drink a cup of coffee just before lying down, since the caffeine begins to work as they wake.",
+    "D  Timing is also important. The body’s natural dip in energy comes in the early afternoon, which is why a nap at that time is easier and more refreshing. A nap taken late in the day, by contrast, can make it harder to fall asleep at night, particularly for people who already sleep badly.",
+    "E  Napping is not for everyone. Some people find it impossible to fall asleep in the daytime, and for a few, frequent unplanned sleep during the day may be a sign of a medical problem that should be discussed with a doctor. Workplaces have been slow to respond: although a few companies provide quiet rooms, many employees would be afraid to be seen asleep at their desks.",
+    "F  Yet attitudes may be changing. As the evidence grows, a number of schools and offices have begun to experiment with rest spaces, and some employers report that staff who rest briefly return to work more focused. The idea that sleep is a waste of time is gradually giving way to a different view: that it is part of working well."
+  ];
+  var HELP_HEAD4 = {
+    "1": [
+        "Read the first and the last sentence of paragraph B. Is it about quick results or about something else?",
+        "Paragraph B: a nap of ten to twenty minutes improves alertness and mood, and pilots performed better. The main idea is quick results from a short rest."
+    ],
+    "2": [
+        "Look for the word “longer” in paragraph C. What does the whole paragraph explain?",
+        "Paragraph C explains why the length of a nap matters: a longer nap can bring deep sleep and grogginess."
+    ],
+    "3": [
+        "Which words in paragraph D show time: “early afternoon”, “late in the day”?",
+        "The whole paragraph is about the best time of day to nap."
+    ],
+    "4": [
+        "Read the first sentence of paragraph E: “Napping is not for everyone.” What follows?",
+        "Problems and warnings: some people cannot nap, some should see a doctor, workplaces are not ready. Reasons for caution."
+    ],
+    "5": [
+        "Read the first sentence of paragraph F: “Yet attitudes may be changing.”",
+        "The paragraph describes how schools and offices slowly change their view of rest."
+    ]
+  };
+  var HELP_WORDS4 = {
+    "1": [
+        "Deep sleep comes first, then REM sleep later. Which meaning is about being the biggest part of something?",
+        "dominate = to be the largest or most important part."
+    ],
+    "2": [
+        "Think of an idea that you are ready to believe because the reasons are good.",
+        "convincing = able to make you believe something is true."
+    ],
+    "3": [
+        "Tired drivers: what happens to their driving?",
+        "impair = to damage something so that it works less well."
+    ],
+    "4": [
+        "Scientists say: “Be careful!” What do they do with the word caution?",
+        "urge = to advise strongly."
+    ],
+    "5": [
+        "The idea is simple. Why do some people argue about it?",
+        "controversial = causing a lot of argument."
+    ],
+    "6": [
+        "Some studies found an improvement, but it was not a big one.",
+        "modest = fairly small."
+    ],
+    "7": [
+        "Students change their habits step by step. Which meaning fits?",
+        "adjust = to change a little to suit a new situation."
+    ],
+    "8": [
+        "The research is encouraging, but it does not prove everything. Which meaning fits?",
+        "conclusive = proving something completely."
+    ]
+  };
+  window.PRACTICE["ielts-4"] = { all: [
+    {"id": "i4-head1", "type": "choice", "title": "Matching headings", "textTitle": "What happens when we sleep?", "text": SLEEP, "intro": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings. There are three extra headings. Write the number, i–ix. Example: Paragraph A — “A brain that never stops”.", "opts": [{"k": "i", "t": "Why animals sleep less than humans"}, {"k": "ii", "t": "Different needs at different ages"}, {"k": "iii", "t": "A possible way of removing waste"}, {"k": "iv", "t": "The stages we pass through each night"}, {"k": "v", "t": "Why dreams cannot be explained"}, {"k": "vi", "t": "The price of too little sleep"}, {"k": "vii", "t": "How sleep helps us remember"}, {"k": "viii", "t": "Simple ways to sleep better"}, {"k": "ix", "t": "Sleep and success at work"}], "items": [{"n": 1, "q": "Paragraph B", "a": ["iv"]}, {"n": 2, "q": "Paragraph C", "a": ["vii"]}, {"n": 3, "q": "Paragraph D", "a": ["iii"]}, {"n": 4, "q": "Paragraph E", "a": ["ii"]}, {"n": 5, "q": "Paragraph F", "a": ["vi"]}, {"n": 6, "q": "Paragraph G", "a": ["viii"]}]},
+    {"id": "i4-tfng1", "type": "choice", "title": "True / False / Not Given", "textTitle": "What happens when we sleep?", "text": SLEEP, "intro": TFNG_INTRO, "opts": TFNG_OPTS, "items": [{"n": 7, "q": "During deep sleep it is easy to wake a person.", "a": ["F"]}, {"n": 8, "q": "Dreams are most vivid during REM sleep.", "a": ["T"]}, {"n": 9, "q": "Volunteers who slept learned the word list faster than those who stayed awake.", "a": ["NG"]}, {"n": 10, "q": "The 2013 research on waste removal was carried out on human volunteers.", "a": ["F"]}, {"n": 11, "q": "Lighter sleep in old age is regarded as a normal part of ageing.", "a": ["T"]}, {"n": 12, "q": "Heart disease is the most serious risk linked to a lack of sleep.", "a": ["NG"]}, {"n": 13, "q": "A doctor can help people with long-term sleep problems.", "a": ["T"]}]},
+    {"id": "i4-head2", "type": "choice", "title": "Matching headings", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "The passage has seven paragraphs, A–G. Choose the correct heading for paragraphs B–G from the list of headings. There are three extra headings. Write the number, i–ix. Example: Paragraph A — “A question about the timetable”.", "opts": [{"k": "i", "t": "The dangers of staying up late"}, {"k": "ii", "t": "Practical obstacles for families and schools"}, {"k": "iii", "t": "Why teenagers cannot simply go to bed earlier"}, {"k": "iv", "t": "How other countries organise the school day"}, {"k": "v", "t": "Mixed results in the classroom"}, {"k": "vi", "t": "Other ways to improve students’ sleep"}, {"k": "vii", "t": "A decision that needs more evidence"}, {"k": "viii", "t": "What happened to sleep and lateness after the change"}, {"k": "ix", "t": "The cost of building new schools"}], "items": [{"n": 14, "q": "Paragraph B", "a": ["iii"]}, {"n": 15, "q": "Paragraph C", "a": ["viii"]}, {"n": 16, "q": "Paragraph D", "a": ["v"]}, {"n": 17, "q": "Paragraph E", "a": ["ii"]}, {"n": 18, "q": "Paragraph F", "a": ["vi"]}, {"n": 19, "q": "Paragraph G", "a": ["vii"]}]},
+    {"id": "i4-sent", "type": "text", "title": "Sentence completion", "textTitle": "Should school start later?", "text": SCHOOL, "intro": "Complete the sentences. Choose ONE WORD ONLY from the passage for each answer.", "items": [{"n": 20, "q": "In teenagers, the hormone ______ is released later in the evening.", "accept": ["melatonin"]}, {"n": 21, "q": "A tired teenager tries to repay the sleep debt at ______.", "accept": ["weekends"]}, {"n": 22, "q": "In some districts the number of road ______ involving young drivers fell after the change.", "accept": ["accidents"]}, {"n": 23, "q": "A few studies found better test scores, especially in ______.", "accept": ["mathematics"]}, {"n": 24, "q": "Bus companies often use the same ______ for several different schools.", "accept": ["vehicles"]}, {"n": 25, "q": "Some supporters say that mobile phones should be kept out of ______.", "accept": ["bedrooms"]}, {"n": 26, "q": "Each school must weigh the benefits against the ______.", "accept": ["costs", "cost"]}]},
+    {"id": "i4-headhome", "type": "choice", "title": "Matching headings", "textTitle": "The power of a short nap", "text": NAP, "intro": "The passage has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list of headings. There are three extra headings. Write the number, i–viii. Example: Paragraph A — “Two attitudes to napping”.", "opts": [{"k": "i", "t": "Why length matters"}, {"k": "ii", "t": "How to build a sleeping room at home"}, {"k": "iii", "t": "A slow change of attitude"}, {"k": "iv", "t": "A short rest with quick results"}, {"k": "v", "t": "Reasons for caution"}, {"k": "vi", "t": "Why children nap more than adults"}, {"k": "vii", "t": "The best time of day"}, {"k": "viii", "t": "A discovery made by accident"}], "items": [{"n": 1, "q": "Paragraph B", "a": ["iv"]}, {"n": 2, "q": "Paragraph C", "a": ["i"]}, {"n": 3, "q": "Paragraph D", "a": ["vii"]}, {"n": 4, "q": "Paragraph E", "a": ["v"]}, {"n": 5, "q": "Paragraph F", "a": ["iii"]}]},
+    {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to damage something so that it works less well"}, {"k": "B", "t": "to change a little to suit a new situation"}, {"k": "C", "t": "causing a lot of argument between people"}, {"k": "D", "t": "fairly small"}, {"k": "E", "t": "being the largest or most important part"}, {"k": "F", "t": "able to make you believe that something is true"}, {"k": "G", "t": "to advise someone strongly to do something"}, {"k": "H", "t": "proving something completely"}, {"k": "I", "t": "to remember something"}, {"k": "J", "t": "getting worse over time"}], "items": [{"n": 1, "q": "The word “dominating” in: “…with deep sleep dominating the early cycles and REM sleep the later ones.”", "a": ["E"]}, {"n": 2, "q": "The word “convincing” in: “…one of the most convincing ideas concerns memory.”", "a": ["F"]}, {"n": 3, "q": "The word “impair” in: “…can impair driving as seriously as drinking alcohol.”", "a": ["A"]}, {"n": 4, "q": "The word “urged” in: “…several scientists have urged caution…”", "a": ["G"]}, {"n": 5, "q": "The word “controversial” in: “Their suggestion is simple, and controversial: school should start later.”", "a": ["C"]}, {"n": 6, "q": "The word “modest” in: “A few studies have found a modest improvement in test scores…”", "a": ["D"]}, {"n": 7, "q": "The word “adjust” in: “…it takes time for students to adjust their habits.”", "a": ["B"]}, {"n": 8, "q": "The word “conclusive” in: “The research so far is encouraging but not conclusive…”", "a": ["H"]}]}
+  ] };
+
   window.IELTS = [
     {
       "id": "i1",
@@ -1116,6 +1208,645 @@
               {"e": "to be a guinea pig", "m": "to be the first person something is tested on", "ex": "I'm usually the guinea pig for my sister's new recipes.", "tr": "быть подопытным кроликом"},
               {"e": "to kill two birds with one stone", "m": "to do two things with one action", "ex": "Walking the dog kills two birds with one stone: exercise and fresh air.", "tr": "убить двух зайцев одним выстрелом"}
             ] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "date": "2026-12-21",
+      "title": "Reading: matching headings",
+      "emoji": "😴",
+      "cover": img("m07-morning"),
+      "aims": [
+        "🎯 Goal: find the main idea of a paragraph and match it with the right heading — not just a word you see."
+      ],
+      "steps": [
+        {
+          "stage": "warm-up",
+          "title": "Warm-up",
+          "minutes": 12,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "Speaking Part 1",
+              "items": [
+                "No time to prepare. Answer each question in 2–3 sentences."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about sleep.",
+              "items": [
+                "Do you usually get enough sleep? (Why / Why not?)",
+                "Are you more of an early bird or a night owl?",
+                "What do you do when you can’t fall asleep?",
+                "Do you ever take naps during the day? (Why / Why not?)"
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "Speaking Part 2",
+              "items": [
+                "Read the card. You have 1 minute to think and make notes.",
+                "Then talk for 1–2 minutes."
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Think: 1 minute"
+            },
+            {
+              "type": "speak",
+              "title": "Describe a time when you woke up very early.",
+              "seconds": 120,
+              "plan": [
+                "You should say: when it was",
+                "why you woke up so early",
+                "what you did that morning",
+                "and explain how you felt during the day."
+              ],
+              "phrases": []
+            },
+            {
+              "type": "list",
+              "title": "Rounding off",
+              "items": [
+                "Would you do it again?",
+                "Does anyone in your family get up early every day?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "feedback",
+          "title": "Last week, differently",
+          "minutes": 10,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "No checking today",
+              "items": [
+                "Last week’s homework is done: we don’t open it again.",
+                "Instead, we use what you learned — in speaking, with new sentences."
+              ]
+            },
+            {
+              "type": "list",
+              "title": "🐙 The octopus in 60 seconds",
+              "items": [
+                "Tell the story of the octopus to a friend, in your own words. No looking back at the text.",
+                "Use at least three of these: **hearts · blue blood · arms · disguise · jars · short life · eggs**.",
+                "Then say: which fact surprised you most? Why?"
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Talk: 1 minute"
+            },
+            {
+              "type": "brief",
+              "title": "🔁 Say it better",
+              "items": [
+                "Say each sentence again, stronger. Use the phrases from last week’s Vocabulary pack (Section 7).",
+                "Try first — then open the ideas."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Make these sentences stronger.",
+              "items": [
+                "“I think sleep is very important.”",
+                "“In my opinion, teenagers go to bed too late.”",
+                "“It’s a big problem when students don’t sleep enough.”",
+                "“Staying up late is fun, but I feel terrible the next day.”",
+                "“A lot of people use their phones before bed.”",
+                "“Too little sleep is bad for your memory.”"
+              ]
+            },
+            {
+              "type": "reveal",
+              "label": "Some ideas",
+              "text": "1. Sleep plays a crucial role in our health. / 2. From my point of view, teenagers go to bed too late. / 3. A lack of sleep is a major concern for many students. / 4. Staying up late is fun. On the other hand, I feel terrible the next day. / 5. A considerable number of people use their phones before bed. / 6. Too little sleep is harmful to your memory."
+            },
+            {
+              "type": "brief",
+              "title": "🎲 Last week’s words",
+              "items": [
+                "Spin, say one true sentence with the word, then spin again."
+              ]
+            },
+            {
+              "type": "roulette",
+              "seconds": 30,
+              "items": [
+                "**instinctive** — What do you do instinctively, without thinking?",
+                "**pinpoint** — Pinpoint the moment when you decided to prepare for IELTS.",
+                "**habitats** — Choose an animal and describe its natural habitat.",
+                "**drown out** — What sounds drown out other sounds where you live?",
+                "**sharply** — What has gone up or down sharply recently? (prices, temperature…)",
+                "**imitation** — Have you ever learned something by imitation?",
+                "**inherited** — What did you inherit from your parents: looks, a talent, a habit?",
+                "**clinging** — What kind of smell clings to your clothes after cooking or a trip?"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "🎧 Your own voice",
+              "items": [
+                "Open your Part 2 recording from 14 December (Homework → Record) and listen for 30 seconds.",
+                "Choose one sentence you can say better — and say it again now."
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "presentation",
+          "title": "Matching headings",
+          "minutes": 5,
+          "image": img("m09-focus"),
+          "blocks": [
+            {
+              "type": "list",
+              "title": "🧭 What it is",
+              "items": [
+                "Every paragraph has **one main idea**. You choose the heading that fits the **whole** paragraph.",
+                "There are more headings than paragraphs: some are extra. Paragraph A is usually an example.",
+                "Each heading is used only once."
+              ]
+            },
+            {
+              "type": "list",
+              "title": "🔍 Four steps",
+              "items": [
+                "Skim the list of headings first.",
+                "Read the first and the last sentence of the paragraph: they often give the main idea.",
+                "Choose the heading that covers the whole paragraph, not one detail.",
+                "Cross out used headings. Leave the hard ones for last."
+              ]
+            },
+            {
+              "type": "list",
+              "title": "⚠️ Traps",
+              "items": [
+                "The same word is not the same idea: a paragraph may mention dreams without being about dreams.",
+                "One detail is not the main idea. Ask: what is the whole paragraph about?"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "✅ Example",
+              "items": [
+                "Paragraph A of Passage 1 says that a sleeping brain is far from idle. Heading: “A brain that never stops”."
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Passage 1",
+          "minutes": 14,
+          "split": true,
+          "blocks": [
+            {
+              "type": "minitask",
+              "label": "Questions 1–6 · Matching headings",
+              "title": "Matching headings",
+              "task": "i4-head1",
+              "paras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "items": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "source": "IELTS Reading · Passage 1"
+            },
+            {
+              "type": "minitask",
+              "label": "Questions 7–13 · True / False / Not Given",
+              "title": "True / False / Not Given",
+              "task": "i4-tfng1",
+              "items": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              "source": "IELTS Reading · Passage 1"
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Passage 2",
+          "minutes": 14,
+          "split": true,
+          "blocks": [
+            {
+              "type": "minitask",
+              "label": "Questions 14–19 · Matching headings",
+              "title": "Matching headings",
+              "task": "i4-head2",
+              "paras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "items": [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "source": "IELTS Reading · Passage 2"
+            },
+            {
+              "type": "minitask",
+              "label": "Questions 20–26 · Sentence completion",
+              "title": "Sentence completion",
+              "task": "i4-sent",
+              "items": [
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+              ],
+              "source": "IELTS Reading · Passage 2"
+            }
+          ]
+        },
+        {
+          "stage": "production",
+          "title": "Discussion",
+          "minutes": 5,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "Speaking Part 3 · Sleep",
+              "items": [
+                "Answer each question: your opinion, a reason, an example."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about sleep and modern life.",
+              "items": [
+                "Why do many people today sleep less than their grandparents did?",
+                "Do you think schools should start later in the morning? (Why / Why not?)",
+                "How does technology affect the way people sleep?",
+                "Should employers let workers take short naps at work? (Why / Why not?)",
+                "How might people’s sleeping habits change in the future?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "homework",
+          "home": true,
+          "title": "Homework",
+          "minutes": 30,
+          "tries": 2,
+          "blocks": [
+            TRIES,
+            {
+              "type": "minitask",
+              "title": "Matching headings",
+              "task": "i4-headhome",
+              "paras": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "help": HELP_HEAD4,
+              "items": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "source": "IELTS Reading · Matching headings"
+            },
+            {
+              "type": "minitask",
+              "title": "Words from the texts",
+              "task": "i4-words",
+              "help": HELP_WORDS4,
+              "items": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "source": "IELTS Reading · Vocabulary"
+            },
+            {
+              "type": "brief",
+              "title": "Speaking Part 2 at home",
+              "items": [
+                "Make notes for 1 minute: 5–6 key words.",
+                "Speak for 2 minutes. Record yourself below.",
+                "Listen once and send the recording to your teacher."
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Think: 1 minute"
+            },
+            {
+              "type": "speak",
+              "title": "Describe a time when you were very tired.",
+              "seconds": 120,
+              "plan": [
+                "You should say: when it was",
+                "why you were so tired",
+                "what you did about it",
+                "and explain how you felt afterwards."
+              ],
+              "phrases": []
+            },
+            {
+              "type": "record",
+              "title": "Part 2 · Record your answer"
+            }
+          ]
+        },
+        {
+          "stage": "vocab",
+          "extra": true,
+          "title": "Vocabulary pack",
+          "minutes": 0,
+          "blocks": [
+            {
+              "type": "vocab",
+              "title": "🔗 Linking words: more ways to connect ideas",
+              "pack": "IELTS: Linking words",
+              "items": [
+                {
+                  "e": "for this reason",
+                  "m": "to give the result of what you just said",
+                  "was": "So early lessons are hard for them.",
+                  "ex": "Teenagers’ body clocks run late. For this reason, early lessons are hard for them.",
+                  "tr": "по этой причине"
+                },
+                {
+                  "e": "as a consequence",
+                  "m": "as a result (more formal)",
+                  "was": "So they are tired in the morning.",
+                  "ex": "Teenagers go to bed late. As a consequence, they are tired in the morning.",
+                  "tr": "вследствие этого"
+                },
+                {
+                  "e": "even so",
+                  "m": "but, although that is true",
+                  "was": "But many schools are thinking about it.",
+                  "ex": "The change is expensive. Even so, many schools are thinking about it.",
+                  "tr": "тем не менее"
+                },
+                {
+                  "e": "provided that",
+                  "m": "only if",
+                  "was": "Results improve if students sleep more.",
+                  "ex": "Results improve, provided that students really use the extra time to sleep.",
+                  "tr": "при условии, что"
+                },
+                {
+                  "e": "as long as",
+                  "m": "only if; on condition that",
+                  "was": "A nap is good if it is short.",
+                  "ex": "A nap is helpful as long as it is short.",
+                  "tr": "при условии, что; пока"
+                },
+                {
+                  "e": "to ensure that",
+                  "m": "to make sure that something happens",
+                  "was": "Some schools start later so students sleep more.",
+                  "ex": "Some schools start later to ensure that students get enough sleep.",
+                  "tr": "чтобы обеспечить"
+                },
+                {
+                  "e": "in the same way",
+                  "m": "to show that two things are alike",
+                  "was": "And adults need sleep too.",
+                  "ex": "Teenagers need plenty of sleep. In the same way, adults need enough sleep to stay alert.",
+                  "tr": "точно так же"
+                },
+                {
+                  "e": "on top of that",
+                  "m": "to add one more, often negative, point (informal)",
+                  "was": "And they often skip breakfast.",
+                  "ex": "Many students are late for class. On top of that, they often skip breakfast.",
+                  "tr": "вдобавок ко всему"
+                },
+                {
+                  "e": "in other words",
+                  "m": "to explain something again, more simply",
+                  "was": "I mean, they feel sleepy later at night.",
+                  "ex": "Teenagers’ body clocks run late. In other words, they feel sleepy later at night.",
+                  "tr": "другими словами"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "🧾 Reporting what research shows",
+              "pack": "IELTS: Useful synonyms",
+              "items": [
+                {
+                  "e": "research suggests that",
+                  "m": "studies give a hint, but not final proof",
+                  "was": "Research says that short naps are good.",
+                  "ex": "Research suggests that short naps improve alertness.",
+                  "tr": "исследования позволяют предположить, что"
+                },
+                {
+                  "e": "evidence suggests a link between",
+                  "m": "results hint that two things are connected",
+                  "was": "Sleep and grades are connected, I think.",
+                  "ex": "Evidence suggests a link between poor sleep and low grades.",
+                  "tr": "данные указывают на связь между"
+                },
+                {
+                  "e": "to be associated with",
+                  "m": "to be connected with",
+                  "was": "Too little sleep is connected with weight gain.",
+                  "ex": "Too little sleep is associated with weight gain.",
+                  "tr": "быть связанным с"
+                },
+                {
+                  "e": "to contribute to",
+                  "m": "to be one of the causes of",
+                  "was": "Late nights cause mistakes at school.",
+                  "ex": "Late nights contribute to mistakes at school.",
+                  "tr": "способствовать"
+                },
+                {
+                  "e": "to lead to",
+                  "m": "to cause something to happen later",
+                  "was": "Poor sleep makes serious accidents happen.",
+                  "ex": "Poor sleep can lead to serious accidents.",
+                  "tr": "приводить к"
+                },
+                {
+                  "e": "to point out that",
+                  "m": "to mention an important fact",
+                  "was": "Experts say that exam results depend on many things.",
+                  "ex": "Experts point out that exam results depend on many things.",
+                  "tr": "указывать на то, что"
+                },
+                {
+                  "e": "it is widely believed that",
+                  "m": "most people think that",
+                  "was": "Many people think that sleep is a waste of time.",
+                  "ex": "It is widely believed that sleep is a waste of time, but this view is changing.",
+                  "tr": "широко распространено мнение, что"
+                },
+                {
+                  "e": "according to",
+                  "m": "as reported by; based on what someone says",
+                  "was": "I read that teenagers need eight to ten hours.",
+                  "ex": "According to sleep researchers, teenagers need eight to ten hours.",
+                  "tr": "согласно"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "😴 Sleep and tiredness",
+              "pack": "IELTS: Topic phrases",
+              "items": [
+                {
+                  "e": "to drift off",
+                  "m": "to fall asleep slowly",
+                  "ex": "I usually drift off while I am reading.",
+                  "tr": "постепенно засыпать"
+                },
+                {
+                  "e": "to toss and turn",
+                  "m": "to move around in bed and not be able to sleep",
+                  "ex": "I tossed and turned for hours before the exam.",
+                  "tr": "ворочаться без сна"
+                },
+                {
+                  "e": "to build up a sleep debt",
+                  "m": "to sleep less than you need, again and again",
+                  "ex": "During the week I build up a sleep debt and repay it at weekends.",
+                  "tr": "накапливать недосып"
+                },
+                {
+                  "e": "to struggle to concentrate",
+                  "m": "to find it very hard to focus",
+                  "ex": "When I am tired, I struggle to concentrate in class.",
+                  "tr": "с трудом сосредотачиваться"
+                },
+                {
+                  "e": "to stick to a routine",
+                  "m": "to keep doing things at the same times",
+                  "ex": "It helps to stick to a routine, even at weekends.",
+                  "tr": "придерживаться режима"
+                },
+                {
+                  "e": "to wind down before bed",
+                  "m": "to relax before going to sleep",
+                  "ex": "I read for twenty minutes to wind down before bed.",
+                  "tr": "расслабиться перед сном"
+                },
+                {
+                  "e": "to take a toll on",
+                  "m": "to damage something slowly",
+                  "ex": "Long school days take a toll on students’ health.",
+                  "tr": "негативно сказываться на"
+                },
+                {
+                  "e": "a heavy workload",
+                  "m": "a lot of work to do",
+                  "ex": "A heavy workload leaves little time for rest.",
+                  "tr": "большая нагрузка"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "💬 Idioms",
+              "pack": "IELTS: Idioms",
+              "items": [
+                {
+                  "e": "to sleep like a log",
+                  "m": "to sleep very deeply",
+                  "ex": "After the long hike, I slept like a log.",
+                  "tr": "спать как убитый"
+                },
+                {
+                  "e": "to burn the midnight oil",
+                  "m": "to work or study late at night",
+                  "ex": "I had to burn the midnight oil to finish my project.",
+                  "tr": "засиживаться за работой допоздна"
+                },
+                {
+                  "e": "to hit the sack",
+                  "m": "to go to bed (informal)",
+                  "ex": "I’m exhausted, so I’m going to hit the sack.",
+                  "tr": "завалиться спать"
+                },
+                {
+                  "e": "to sleep on it",
+                  "m": "to wait until tomorrow before you decide",
+                  "ex": "It’s a big decision, so I’ll sleep on it.",
+                  "tr": "отложить решение до утра, переспать с этим"
+                },
+                {
+                  "e": "a night owl",
+                  "m": "a person who likes staying up late",
+                  "ex": "I’m a night owl, so I work best in the evening.",
+                  "tr": "сова (о человеке)"
+                },
+                {
+                  "e": "an early bird",
+                  "m": "a person who likes getting up early",
+                  "ex": "My dad is an early bird who wakes up at five.",
+                  "tr": "жаворонок (о человеке)"
+                },
+                {
+                  "e": "to be wide awake",
+                  "m": "to be completely awake",
+                  "ex": "At midnight I was still wide awake.",
+                  "tr": "бодрствовать, ни в одном глазу"
+                }
+              ]
+            }
           ]
         }
       ]
