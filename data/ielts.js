@@ -1033,13 +1033,13 @@
           "title": "Vocabulary pack",
           "minutes": 0,
           "blocks": [
-            { "type": "vocab", "title": "🗣 Instead of “I think” and “in my opinion”", "pack": "IELTS: Opinion phrases", "items": [
+            { "type": "vocab", "title": "🗣 Instead of “I think”, and when you need a moment", "pack": "IELTS: Opinion phrases", "items": [
               {"e": "as far as I'm concerned", "m": "this is my own view", "was": "I think zoos are good.", "ex": "As far as I'm concerned, zoos do more good than harm.", "tr": "что касается меня; на мой взгляд"},
               {"e": "from my point of view", "m": "this is how I see it", "was": "In my opinion, pets teach children responsibility.", "ex": "From my point of view, pets teach children to be responsible.", "tr": "с моей точки зрения"},
               {"e": "I'm convinced that", "m": "I am very sure that", "was": "I think cities need more parks.", "ex": "I'm convinced that cities need more green space.", "tr": "я убеждён(а), что"},
               {"e": "I tend to think that", "m": "I usually feel that", "was": "I think wild animals are better in nature.", "ex": "I tend to think that wild animals are better off in nature.", "tr": "я склонен(на) думать, что"},
-              {"e": "it seems to me that", "m": "this is how it looks to me", "was": "I think people don't see this problem.", "ex": "It seems to me that most people underestimate this problem.", "tr": "мне кажется, что"},
-              {"e": "I would argue that", "m": "I want to give a strong opinion with a reason", "was": "I think education is more important than money.", "ex": "I would argue that education matters more than money.", "tr": "я бы сказал(а), что (с доводами)"},
+              {"e": "it seems to me that", "m": "this is how it looks to me", "was": "I think most people don't take this problem seriously.", "ex": "It seems to me that most people underestimate this problem.", "tr": "мне кажется, что"},
+              {"e": "I would argue that", "m": "I want to give a strong opinion with a reason", "was": "I think education is more important than money.", "ex": "I would argue that education matters more than money.", "tr": "я бы утверждал(а), что"},
               {"e": "I'm inclined to agree", "m": "I mostly agree", "was": "I think so too.", "ex": "Some say zoos protect species, and I'm inclined to agree.", "tr": "я склонен(на) согласиться"},
               {"e": "I'm not entirely convinced", "m": "I am not sure this is right", "was": "I don't think zoos are the answer.", "ex": "I'm not entirely convinced that zoos are the answer.", "tr": "я не совсем уверен(а)"},
               {"e": "to a certain extent", "m": "partly, but not completely", "was": "I partly agree.", "ex": "I agree with this idea to a certain extent.", "tr": "до определённой степени"},
@@ -1047,14 +1047,14 @@
             ] },
             { "type": "vocab", "title": "🔗 Linking words: instead of “and”, “but”, “so”", "pack": "IELTS: Linking words", "items": [
               {"e": "on the other hand", "m": "to show a different side", "was": "Cities are exciting, but they are noisy.", "ex": "Cities are exciting; on the other hand, they are very noisy.", "tr": "с другой стороны"},
-              {"e": "having said that", "m": "but, after saying something different", "was": "But I wouldn't want to live there.", "ex": "The town is lovely. Having said that, I wouldn't want to live there.", "tr": "тем не менее; при этом"},
+              {"e": "having said that", "m": "however, after what I have just said", "was": "But I wouldn't want to live there.", "ex": "The town is lovely. Having said that, I wouldn't want to live there.", "tr": "тем не менее; при этом"},
               {"e": "in addition to this", "m": "to add one more point", "was": "And also keeping a pet costs money.", "ex": "In addition to this, keeping a pet costs a lot of money.", "tr": "вдобавок к этому"},
               {"e": "what is more", "m": "to add a stronger point", "was": "And also it is good for your health.", "ex": "Walking is fun. What is more, it is good for your health.", "tr": "более того"},
               {"e": "as a result", "m": "to show the result", "was": "So fewer people can have a pet.", "ex": "Prices went up. As a result, fewer people can afford a pet.", "tr": "в результате"},
-              {"e": "due to the fact that", "m": "because", "was": "Because there is less habitat, many species are in danger.", "ex": "Many species are in danger due to the fact that their habitat is disappearing.", "tr": "из-за того, что"},
+              {"e": "owing to", "m": "because of (formal)", "was": "Because there is less habitat, many species are in danger.", "ex": "Owing to habitat loss, many species are in danger.", "tr": "из-за; вследствие"},
               {"e": "for instance", "m": "to give an example", "was": "Like, many cities have green roofs.", "ex": "Many cities are greener now. For instance, they have green roofs.", "tr": "например"},
               {"e": "in contrast", "m": "to compare two different things", "was": "Dogs need walks but cats are independent.", "ex": "Dogs need long walks. In contrast, cats are more independent.", "tr": "напротив; в отличие от этого"},
-              {"e": "despite this", "m": "although something is true", "was": "But still many people choose cities.", "ex": "Cities are expensive. Despite this, many people choose to live in them.", "tr": "несмотря на это"},
+              {"e": "despite this", "m": "even though that is true", "was": "But still many people choose cities.", "ex": "Cities are expensive. Despite this, many people choose to live in them.", "tr": "несмотря на это"},
               {"e": "in the long run", "m": "after a long time; in the future", "was": "Later it will help everyone.", "ex": "In the long run, protecting wildlife benefits everyone.", "tr": "в конечном счёте; в перспективе"},
               {"e": "not only … but also", "m": "to add two good points together", "was": "It is fun and it is good for you.", "ex": "Not only is hiking fun, but it is also good for your health.", "tr": "не только … но и"},
               {"e": "to sum up", "m": "to finish your answer", "was": "So, that's all.", "ex": "To sum up, both sides have some good arguments.", "tr": "подводя итог"}
@@ -1063,7 +1063,7 @@
               {"e": "to play a crucial role in", "m": "to be extremely important for something", "was": "Parks are very important for city life.", "ex": "Parks play a crucial role in city life.", "tr": "играть решающую роль в"},
               {"e": "of vital importance", "m": "absolutely necessary", "was": "Clean water is very important.", "ex": "Clean water is of vital importance to every community.", "tr": "жизненно важный"},
               {"e": "a key factor", "m": "one of the most important things", "was": "Price is very important when you choose a pet.", "ex": "Price is a key factor when people choose a pet.", "tr": "ключевой фактор"},
-              {"e": "it is essential to", "m": "we must do it", "was": "It's important to protect natural habitats.", "ex": "It is essential to protect natural habitats.", "tr": "крайне необходимо"}
+              {"e": "it is essential to", "m": "it is absolutely necessary to", "was": "It's important to protect natural habitats.", "ex": "It is essential to protect natural habitats.", "tr": "крайне необходимо"}
             ] },
             { "type": "vocab", "title": "⚠️ Instead of “a big problem”", "pack": "IELTS: Useful synonyms", "items": [
               {"e": "a major concern", "m": "a serious worry", "was": "Plastic is a big problem.", "ex": "Plastic pollution is a major concern for many countries.", "tr": "серьёзная проблема; повод для тревоги"},
@@ -1074,7 +1074,7 @@
             { "type": "vocab", "title": "👍 Instead of “good”", "pack": "IELTS: Useful synonyms", "items": [
               {"e": "to have a positive effect on", "m": "to make something better", "was": "Being outside is good for your mood.", "ex": "Spending time outdoors has a positive effect on your mood.", "tr": "положительно влиять на"},
               {"e": "to be beneficial for", "m": "to be useful and helpful for", "was": "Walking is good for you.", "ex": "Walking every day is beneficial for your health.", "tr": "быть полезным для"},
-              {"e": "a rewarding experience", "m": "something difficult but worth doing", "was": "Looking after a puppy is a good experience.", "ex": "Looking after a puppy can be a very rewarding experience.", "tr": "полезный и приносящий удовлетворение опыт"},
+              {"e": "a rewarding experience", "m": "an experience that makes you feel happy or proud", "was": "Looking after a puppy is a good experience.", "ex": "Looking after a puppy can be a very rewarding experience.", "tr": "полезный и приносящий удовлетворение опыт"},
               {"e": "an obvious advantage", "m": "a clear good point", "was": "A good thing about a small town is that it's quiet.", "ex": "An obvious advantage of a small town is the peace and quiet.", "tr": "очевидное преимущество"}
             ] },
             { "type": "vocab", "title": "👎 Instead of “bad”", "pack": "IELTS: Useful synonyms", "items": [
@@ -1084,7 +1084,7 @@
             ] },
             { "type": "vocab", "title": "📈 Instead of “a lot of” and “went up / down”", "pack": "IELTS: Useful synonyms", "items": [
               {"e": "a considerable number of", "m": "quite a large number of", "was": "A lot of people keep exotic pets.", "ex": "A considerable number of people keep exotic pets.", "tr": "значительное число"},
-              {"e": "the vast majority of", "m": "almost everyone or almost everything", "was": "Most people like a quiet home.", "ex": "The vast majority of people prefer a quiet home.", "tr": "подавляющее большинство"},
+              {"e": "the vast majority of", "m": "almost everyone or almost everything", "was": "Many people prefer a quiet home.", "ex": "The vast majority of people prefer a quiet home.", "tr": "подавляющее большинство"},
               {"e": "a wide range of", "m": "many different kinds of", "was": "The zoo has a lot of different activities.", "ex": "The zoo offers a wide range of activities for children.", "tr": "широкий спектр"},
               {"e": "a sharp increase in", "m": "a very quick rise", "was": "Prices went up fast.", "ex": "There has been a sharp increase in the price of pet food.", "tr": "резкий рост"},
               {"e": "to decline steadily", "m": "to get smaller little by little", "was": "The number of bees went down.", "ex": "The number of wild bees has declined steadily over the years.", "tr": "постепенно сокращаться"}

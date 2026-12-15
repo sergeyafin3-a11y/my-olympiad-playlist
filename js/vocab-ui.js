@@ -38,6 +38,7 @@
     add: function (entry) {
       var before = W; W = Vo.add(W, entry, Date.now());
       if (!save()) { W = before; return false; }
+      PK = "*"; MENU = ""; // новое слово не должно прятаться за открытым паком
       return true;
     },
     // Запись без перевода (выделила фразу сама) ещё не «добавлена»: из vocabulary pack она получит перевод и пример.
@@ -245,6 +246,7 @@
         if (editId) W = Vo.rename(W, editId, term, tr);
         else W = Vo.add(W, { term: term, tr: tr, ctx: pending.ctx, src: (location.hash.split("/")[2] || "") }, Date.now());
         if (!save()) { W = before; sheetError("Couldn't save: the browser storage is full or blocked."); return; }
+        if (!editId) { PK = "*"; MENU = ""; }
         closeSheet(); A.keepScroll(A.render);
       }
       if (b.dataset.wcancel) closeSheet();

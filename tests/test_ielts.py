@@ -826,12 +826,12 @@ class VocabularyPack(unittest.TestCase):
         # Проверка PR 102: «role model» вместо «a role model» — не ошибка.
         pairs = [("a role model", "role model"), ("to move house", "Move house."), ("to learn something from scratch", "learn from scratch"),
                  ("the elephant in the room", "elephant in the room"), ("to bring out the best in someone", "bring out the best in"),
-                 ("a role model", "role"), ("to move house", ""), ("in the wild", "wild")]
+                 ("a role model", "role"), ("to move house", ""), ("in the wild", "wild"), ("not only … but also", "not only but also"), ("not only … but also", "not only... but also")]
         js = "var window = this;" + (ROOT / "js" / "vocab.js").read_text(encoding="utf-8") + \
              "JSON.stringify(%s.map(function(p){ return window.Vocab.checkTyped({term: p[0]}, p[1]); }));" % json.dumps(pairs)
         r = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-400:])
-        self.assertEqual(json.loads(r.stdout), [True, True, True, True, True, False, False, False])
+        self.assertEqual(json.loads(r.stdout), [True, True, True, True, True, False, False, False, True, True])
 
     def test_failed_save_is_said_on_the_button(self):
         src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
@@ -924,6 +924,7 @@ class WordPacks(unittest.TestCase):
           out.own = w.all().map(function(x){ return x.term; });
           tap({wpack: "*"});
           out.all = w.all().length;
+          tap({wpack: "-"}); w.add({term: "brand new", tr: "новое"}); out.afterAdd = w.all().length;
           // слово без пака, добавленное из урока, получает пак
           w.add({term: "in the wild", tr: "в дикой природе", pack: "IELTS: Topic phrases"});
           out.retag = w.packs();
@@ -948,7 +949,8 @@ class WordPacks(unittest.TestCase):
         self.assertEqual(o["group"], 3)
         self.assertEqual(o["own"], ["in the wild"])
         self.assertEqual(o["all"], 4)
-        self.assertEqual([p["name"] for p in o["retag"]], ["IELTS: Linking words", "IELTS: Opinion phrases", "IELTS: Topic phrases"])
+        self.assertEqual(o["afterAdd"], 5, "после добавления слова фильтр сброшен: новое слово не прячется")
+        self.assertEqual([p["name"] for p in o["retag"]], ["IELTS: Linking words", "IELTS: Opinion phrases", "IELTS: Topic phrases", ""])
 
 
 if __name__ == "__main__":

@@ -67,7 +67,7 @@
 
   // Выражения из vocabulary pack: «role model», «move house», «learn from scratch» — не ошибка из-за to, артикля и something.
   function loose(s) {
-    return norm(s).replace(/[.!?]+$/, "").replace(/^to /, "").replace(/^(a|an|the) /, "").replace(/ (something|someone)\b/g, "");
+    return norm(s).replace(/\s*(…|\.\.\.)\s*/g, " ").replace(/[.!?]+$/, "").replace(/^to /, "").replace(/^(a|an|the) /, "").replace(/ (something|someone)\b/g, "");
   }
   function checkTyped(entry, typed) {
     var t = loose(typed);
