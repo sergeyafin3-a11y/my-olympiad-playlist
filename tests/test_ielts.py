@@ -957,7 +957,7 @@ class HeadingsLesson(unittest.TestCase):
     Здесь это Cambridge English (UCLES 2009; разрешено копировать без изменений для занятий, бесплатно): Matching headings (Academic, Passage 6),
     Matching information (Academic, Passage 7), Matching headings (General Training, «Robots at work») в домашке.
     Вокруг заданий — наше: Speaking, отработка домашки, слова, листы ответов. Тексты и вопросы сверяются с официальными PDF в source-ielts/official-samples."""
-    TITLES = ["Warm-up", "Last week, differently", "Headings and information", "Passage 1", "Passage 2", "Discussion", "Homework"]
+    TITLES = ["Warm-up", "Last week, differently", "Headings and information", "Passage 1", "Passage 2", "Grammar", "Discussion", "Homework"]
     OFFICIAL = ROOT.parent / "source-ielts" / "official-samples"
 
     @staticmethod
@@ -981,7 +981,7 @@ class HeadingsLesson(unittest.TestCase):
     def test_shape(self):
         self.assertEqual(self.l["date"], "2026-12-21")
         self.assertEqual([s["title"] for s in self.l["steps"]], self.TITLES)
-        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [12, 10, 5, 14, 14, 5])
+        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [8, 7, 5, 14, 11, 10, 5])
         self.assertTrue(self.l["aims"][0].startswith("🎯 Goal:"))
         self.assertEqual(self.l["steps"][-1].get("tries"), 2)
         self.assertFalse(self.l.get("snow"), "снег был только в уроке 14.12")
@@ -1038,13 +1038,13 @@ class HeadingsLesson(unittest.TestCase):
     def test_nothing_in_the_reading_tasks_is_invented(self):
         # Учитель 17.12: никаких своих текстов и вопросов в Reading.
         for tid, t in self.tasks.items():
-            if tid in ("i4-words",):
+            if tid in ("i4-words", "i4-gram"):
                 continue
             self.assertIn(tid, ("i4-head1", "i4-info", "i4-headhome"), "лишнее задание Reading: " + tid)
         for step in self.full["steps"]:
             for b in step["blocks"]:
                 if b.get("task"):
-                    self.assertIn(b["task"], ("i4-head1", "i4-info", "i4-headhome", "i4-words"))
+                    self.assertIn(b["task"], ("i4-head1", "i4-info", "i4-headhome", "i4-words", "i4-gram"))
         self.assertIn("UCLES", json.dumps([b.get("source") for s in self.l["steps"] for b in s["blocks"] if b["type"] == "minitask"]))
 
     def test_homework_is_recycled_not_repeated(self):
@@ -1082,6 +1082,56 @@ class HeadingsLesson(unittest.TestCase):
             t = self.tasks[tid]
             self.assertEqual([o["k"] for o in t["opts"]], ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"])
         self.assertEqual([o["k"] for o in self.tasks["i4-info"]["opts"]], list("ABCDEFGH"))
+
+    def test_grammar_section_present_perfect_vs_past_simple(self):
+        # Учитель 17.12: «вставь грамматическую тему». Тема — present perfect / past simple; примеры — цитаты из текстов урока.
+        step = self.step("Grammar")
+        m = [b for b in step["blocks"] if b["type"] == "minitask"]
+        self.assertEqual([b["task"] for b in m], ["i4-gram"])
+        t = self.tasks["i4-gram"]
+        self.assertEqual(len(t["items"]), 8)
+        ans = {1: "has grown", 2: "drove", 3: "have been", 4: "built", 5: "has doubled", 6: "have missed", 7: "spent", 8: "have risen"}
+        for it in t["items"]:
+            self.assertEqual(it["q"].count("______"), 1)
+            self.assertEqual(len(it["opts"]), 3)
+            self.assertEqual([o["t"] for o in it["opts"] if o["k"] == it["a"][0]][0], ans[it["n"]])
+            self.assertNotRegex(it["q"], "[А-Яа-я]")
+        self.assertGreaterEqual(len({it["a"][0] for it in t["items"]}), 3, "правильные ответы не всегда B")
+        text = json.dumps(step, ensure_ascii=False)
+        src = self.official("academic-type4-matching-information.txt") + " " + self.official("academic-type5-matching-headings.txt")
+        for quote in ("Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.",
+                      "Invention of the motor vehicle brought personal mobility to the masses",
+                      "Adaptation to the motor car has involved adding ring roads, one-way systems and parking lots.",
+                      "discovered in 1982 that about one-fifth of its farmland was losing topsoil"):
+            self.assertIn(quote, src.replace("’", "'"), "цитата из официального текста")
+            self.assertIn(quote[:60], text.replace("**", "").replace("’", "'"), "цитата есть в разделе")
+        html = ielts("i4", [s["title"] for s in self.full["steps"]].index("Grammar"), expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
+        self.assertIn("Present perfect or past simple?", html)
+        self.assertNotRegex(html, "[А-Яа-яЁё]")
+
+    def test_word_summaries_after_each_text(self):
+        # Учитель 17.12: после текста — сводка полезных слов: слово из текста, значение по-английски, наш пример; ＋ в словарик.
+        src = {"Passage 1": self.official("academic-type5-matching-headings.txt"), "Passage 2": self.official("academic-type4-matching-information.txt")}
+        for title, text in src.items():
+            blocks = [b for b in self.step(title)["blocks"] if b["type"] == "vocab"]
+            self.assertEqual(len(blocks), 1)
+            self.assertEqual(blocks[0]["pack"], "IELTS: Words from texts")
+            self.assertGreaterEqual(len(blocks[0]["items"]), 6)
+            for x in blocks[0]["items"]:
+                self.assertTrue(x["m"] and x["ex"] and re.search("[а-яё]", x["tr"]), x["e"])
+                self.assertNotRegex(x["e"] + x["m"] + x["ex"], "[А-Яа-яЁё]")
+                key = re.sub(r"^to |^a |^an | in the long run$| levels of$| a policy$| prices$| in terms of$", "", x["e"]).split()[-1].rstrip("s")
+                self.assertIn(key.lower(), text.lower(), "слово взято из текста: " + x["e"])
+                self.assertNotIn(x["ex"], text, "пример наш, не из текста")
+            html = ielts("i4", [s["title"] for s in self.full["steps"]].index(title), expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
+            self.assertIn("Useful words from", html)
+            self.assertEqual(html.count("data-lsvadd="), len(blocks[0]["items"]))
+
+    def test_discussion_ends_with_a_today_you_can_summary(self):
+        last = self.step("Discussion")["blocks"][-1]
+        self.assertEqual(last["type"], "list")
+        self.assertIn("Today you can", last["title"])
+        self.assertGreaterEqual(len(last["items"]), 4)
 
     def test_every_section_renders(self):
         for n in range(len(self.full["steps"])):
