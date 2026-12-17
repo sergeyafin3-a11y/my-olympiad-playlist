@@ -1090,13 +1090,15 @@ class HeadingsLesson(unittest.TestCase):
         self.assertEqual([b["task"] for b in m], ["i4-gram"])
         t = self.tasks["i4-gram"]
         self.assertEqual(len(t["items"]), 8)
-        ans = {1: "has grown", 2: "drove", 3: "have been", 4: "built", 5: "has doubled", 6: "have missed", 7: "spent", 8: "have risen"}
+        ans = {1: "has grown", 2: "drove", 3: "have been", 4: "built", 5: "has doubled", 6: "has left", 7: "spent", 8: "have risen"}
         for it in t["items"]:
             self.assertEqual(it["q"].count("______"), 1)
             self.assertEqual(len(it["opts"]), 3)
             self.assertEqual([o["t"] for o in it["opts"] if o["k"] == it["a"][0]][0], ans[it["n"]])
             self.assertNotRegex(it["q"], "[А-Яа-я]")
-        self.assertGreaterEqual(len({it["a"][0] for it in t["items"]}), 3, "правильные ответы не всегда B")
+        self.assertGreaterEqual(max(sum(1 for it in t["items"] if it["a"][0] == k) for k in "ABC"), 1)
+        self.assertLessEqual(max(sum(1 for it in t["items"] if it["a"][0] == k) for k in "ABC"), 4, "ответы не должны быть одной буквой")
+        self.assertEqual(len({it["a"][0] for it in t["items"]}), 3, "встречаются A, B и C")
         text = json.dumps(step, ensure_ascii=False)
         src = self.official("academic-type4-matching-information.txt") + " " + self.official("academic-type5-matching-headings.txt")
         for quote in ("Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.",
@@ -1109,6 +1111,11 @@ class HeadingsLesson(unittest.TestCase):
         self.assertIn("Present perfect or past simple?", html)
         self.assertNotRegex(html, "[А-Яа-яЁё]")
 
+    FRAG = {"to go hand in hand": "go hand in hand", "a vested interest": "vested interest", "to scrap a policy": "scrapped most farm support",
+            "to drive up prices": "drive up the price", "to diversify": "diversify", "sustainable in the long run": "sustainable in the long run",
+            "to give rise to": "given rise to", "excessive levels of": "excessive levels of", "to be locked into": "locked into",
+            "in terms of": "in terms of", "to be blessed with": "blessed with", "to predominate": "predominate"}
+
     def test_word_summaries_after_each_text(self):
         # Учитель 17.12: после текста — сводка полезных слов: слово из текста, значение по-английски, наш пример; ＋ в словарик.
         src = {"Passage 1": self.official("academic-type5-matching-headings.txt"), "Passage 2": self.official("academic-type4-matching-information.txt")}
@@ -1120,8 +1127,8 @@ class HeadingsLesson(unittest.TestCase):
             for x in blocks[0]["items"]:
                 self.assertTrue(x["m"] and x["ex"] and re.search("[а-яё]", x["tr"]), x["e"])
                 self.assertNotRegex(x["e"] + x["m"] + x["ex"], "[А-Яа-яЁё]")
-                key = re.sub(r"^to |^a |^an | in the long run$| levels of$| a policy$| prices$| in terms of$", "", x["e"]).split()[-1].rstrip("s")
-                self.assertIn(key.lower(), text.lower(), "слово взято из текста: " + x["e"])
+                frag = self.FRAG[x["e"]]
+                self.assertIn(frag.lower(), text.lower().replace("’", "'"), "фраза взята из текста: " + x["e"])
                 self.assertNotIn(x["ex"], text, "пример наш, не из текста")
             html = ielts("i4", [s["title"] for s in self.full["steps"]].index(title), expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
             self.assertIn("Useful words from", html)
