@@ -981,7 +981,7 @@ class HeadingsLesson(unittest.TestCase):
     def test_shape(self):
         self.assertEqual(self.l["date"], "2026-12-21")
         self.assertEqual([s["title"] for s in self.l["steps"]], self.TITLES)
-        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [8, 7, 5, 14, 11, 10, 5])
+        self.assertEqual([s["minutes"] for s in self.l["steps"] if not s.get("home")], [8, 5, 5, 14, 11, 12, 5])
         self.assertTrue(self.l["aims"][0].startswith("🎯 Goal:"))
         self.assertEqual(self.l["steps"][-1].get("tries"), 2)
         self.assertFalse(self.l.get("snow"), "снег был только в уроке 14.12")
@@ -1052,11 +1052,19 @@ class HeadingsLesson(unittest.TestCase):
         self.assertNotIn("minitask", [b["type"] for b in step["blocks"]], "задание из домашки заново не решаем")
         self.assertFalse([b for b in step["blocks"] if b.get("task")])
         text = json.dumps(step, ensure_ascii=False).lower()
-        for word in ["octopus", "instinctive", "pinpoint", "inherited", "habitats", "drown out", "sharply", "imitation", "clinging"]:
-            self.assertIn(word, text, "слово или тема прошлой домашки: " + word)
+        for word in ["instinctive", "pinpoint", "inherited", "habitats", "drown out", "sharply", "imitation", "clinging"]:
+            self.assertIn(word, text, "слово прошлой домашки: " + word)
         self.assertIn("roulette", [b["type"] for b in step["blocks"]], "игра со словами прошлой недели")
         self.assertTrue(any(b["type"] == "reveal" for b in step["blocks"]))
         self.assertNotIn("Note completion", text)
+
+    def test_last_week_has_no_octopus_no_friend_no_filler(self):
+        # Учитель 17.12: «нафига рассказывать про осьминога… какому другу — у нас репетиторство… зачем эта вода».
+        step = self.step("Last week, differently")
+        text = json.dumps(step, ensure_ascii=False).lower()
+        for bad in ("octopus", "🐙", "friend", "no checking today", "we don’t open it again", "we don't open it again", "is done"):
+            self.assertNotIn(bad, text, bad)
+        self.assertEqual(step["blocks"][0]["title"], "🔁 Say it better", "сразу к делу, без вводной «воды»")
 
     def test_speaking_is_one_topic_through_the_lesson(self):
         w = json.dumps(self.step("Warm-up")["blocks"]).lower()
@@ -1083,33 +1091,40 @@ class HeadingsLesson(unittest.TestCase):
             self.assertEqual([o["k"] for o in t["opts"]], ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"])
         self.assertEqual([o["k"] for o in self.tasks["i4-info"]["opts"]], list("ABCDEFGH"))
 
-    def test_grammar_section_present_perfect_vs_past_simple(self):
-        # Учитель 17.12: «вставь грамматическую тему». Тема — present perfect / past simple; примеры — цитаты из текстов урока.
+    def test_grammar_section_conditionals(self):
+        # Учитель 17.12: уровень почти C1 — present perfect слишком просто; нужны conditionals 0–3, без mixed.
         step = self.step("Grammar")
         m = [b for b in step["blocks"] if b["type"] == "minitask"]
         self.assertEqual([b["task"] for b in m], ["i4-gram"])
         t = self.tasks["i4-gram"]
-        self.assertEqual(len(t["items"]), 8)
-        ans = {1: "has grown", 2: "drove", 3: "have been", 4: "built", 5: "has doubled", 6: "has left", 7: "spent", 8: "have risen"}
+        self.assertEqual(t["title"], "Conditionals")
+        self.assertEqual(len(t["items"]), 10)
+        ans = {1: "boils", 2: "builds", 3: "had", 4: "had been widened", 5: "were", 6: "takes", 7: "would have bought",
+               8: "would give", 9: "will cancel", 10: "had taken"}
         for it in t["items"]:
             self.assertEqual(it["q"].count("______"), 1)
             self.assertEqual(len(it["opts"]), 3)
             self.assertEqual([o["t"] for o in it["opts"] if o["k"] == it["a"][0]][0], ans[it["n"]])
             self.assertNotRegex(it["q"], "[А-Яа-я]")
-        self.assertGreaterEqual(max(sum(1 for it in t["items"] if it["a"][0] == k) for k in "ABC"), 1)
-        self.assertLessEqual(max(sum(1 for it in t["items"] if it["a"][0] == k) for k in "ABC"), 4, "ответы не должны быть одной буквой")
+        counts = [sum(1 for it in t["items"] if it["a"][0] == k) for k in "ABC"]
+        self.assertLessEqual(max(counts), 4, "ответы не должны быть одной буквой")
         self.assertEqual(len({it["a"][0] for it in t["items"]}), 3, "встречаются A, B и C")
         text = json.dumps(step, ensure_ascii=False)
-        src = self.official("academic-type4-matching-information.txt") + " " + self.official("academic-type5-matching-headings.txt")
-        for quote in ("Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.",
-                      "Invention of the motor vehicle brought personal mobility to the masses",
-                      "Adaptation to the motor car has involved adding ring roads, one-way systems and parking lots.",
-                      "discovered in 1982 that about one-fifth of its farmland was losing topsoil"):
-            self.assertIn(quote, src.replace("’", "'"), "цитата из официального текста")
-            self.assertIn(quote[:60], text.replace("**", "").replace("’", "'"), "цитата есть в разделе")
+        low = text.lower()
+        for must in ("zero", "first", "second", "third"):
+            self.assertIn(must, low)
+        self.assertIn("were", low)
+        self.assertNotIn("present perfect", low)
+        self.assertNotIn("past simple?", low)
+        self.assertRegex(low, "mixed", "сказано, что mixed — не сегодня")
+        types = [b["type"] for b in step["blocks"]]
+        self.assertIn("talk", types, "после теста — устно, 3 вопроса на conditionals")
         html = ielts("i4", [s["title"] for s in self.full["steps"]].index("Grammar"), expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
-        self.assertIn("Present perfect or past simple?", html)
+        self.assertIn("Conditionals", html)
         self.assertNotRegex(html, "[А-Яа-яЁё]")
+        end = json.dumps(self.step("Discussion"), ensure_ascii=False).lower()
+        self.assertIn("conditional", end)
+        self.assertNotIn("present perfect", end)
 
     FRAG = {"to go hand in hand": "go hand in hand", "a vested interest": "vested interest", "to scrap a policy": "scrapped most farm support",
             "to drive up prices": "drive up the price", "to diversify": "diversify", "sustainable in the long run": "sustainable in the long run",

@@ -381,7 +381,7 @@
     {"id": "i4-info", "type": "choice", "title": "Matching information", "textTitle": "The Motor Car", "text": PASSAGE7, "intro": "Sample Passage 7 has eight paragraphs labelled A-H. Which paragraphs contains the following information? Write the correct letter A-H in boxes 14-19 on your answer sheet. NB You may use any letter more than once.", "opts": [{"k": "A", "t": "Paragraph A"}, {"k": "B", "t": "Paragraph B"}, {"k": "C", "t": "Paragraph C"}, {"k": "D", "t": "Paragraph D"}, {"k": "E", "t": "Paragraph E"}, {"k": "F", "t": "Paragraph F"}, {"k": "G", "t": "Paragraph G"}, {"k": "H", "t": "Paragraph H"}], "items": [{"n": 14, "q": "a comparison of past and present transportation methods", "a": ["C"]}, {"n": 15, "q": "how driving habits contribute to road problems", "a": ["F"]}, {"n": 16, "q": "the relative merits of cars and public transport", "a": ["E"]}, {"n": 17, "q": "the writer’s prediction on future solutions", "a": ["H"]}, {"n": 18, "q": "the increasing use of motor vehicles", "a": ["A"]}, {"n": 19, "q": "the impact of the car on city development", "a": ["D"]}]},
     {"id": "i4-headhome", "type": "choice", "title": "Matching headings", "textTitle": "ROBOTS AT WORK", "text": ROBOTS, "intro": "The text has seven paragraphs A-G. Choose the correct heading for paragraphs A, B and D-G from the list of headings below. Write the correct number, i-ix, in boxes 27-32 on your answer sheet. Example: Paragraph C — ix", "opts": [{"k": "i", "t": "Robots working together"}, {"k": "ii", "t": "Preparing LGVs for take-over"}, {"k": "iii", "t": "Looking ahead"}, {"k": "iv", "t": "The LGVs’ main functions"}, {"k": "v", "t": "Split location for newspaper production"}, {"k": "vi", "t": "Newspapers superseded by technology"}, {"k": "vii", "t": "Getting the newspaper to the printing centre"}, {"k": "viii", "t": "Controlling the robots"}, {"k": "ix", "t": "Beware of robots!"}], "items": [{"n": 27, "q": "Paragraph A", "a": ["v"]}, {"n": 28, "q": "Paragraph B", "a": ["vii"]}, {"n": 29, "q": "Paragraph D", "a": ["iv"]}, {"n": 30, "q": "Paragraph E", "a": ["i"]}, {"n": 31, "q": "Paragraph F", "a": ["viii"]}, {"n": 32, "q": "Paragraph G", "a": ["iii"]}]},
     {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to make something dirty or poisonous"}, {"k": "B", "t": "to be greater or better than something"}, {"k": "C", "t": "the process of using something up so that very little is left"}, {"k": "D", "t": "to make a bad situation worse"}, {"k": "E", "t": "to help to pay for something with public money"}, {"k": "F", "t": "badly affected by something unpleasant"}, {"k": "G", "t": "too much traffic, so that vehicles move slowly"}, {"k": "H", "t": "to make something smaller or weaker"}, {"k": "I", "t": "to go back to an earlier state"}, {"k": "J", "t": "to move something from one place to another"}], "items": [{"n": 1, "q": "The word “subsidise” in: “They actually subsidise the exploitation and consumption of natural resources.”", "a": ["E"]}, {"n": 2, "q": "The word “exacerbate” in: “…the abandonment of fallow periods tend to exacerbate soil erosion…”", "a": ["D"]}, {"n": 3, "q": "The word “contaminate” in: “…chemical fertilisers and pesticides may contaminate water supplies…”", "a": ["A"]}, {"n": 4, "q": "The word “diminish” in: “…losing topsoil at a rate likely to diminish the soil's productivity.”", "a": ["H"]}, {"n": 5, "q": "The word “congestion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["G"]}, {"n": 6, "q": "The word “afflicted” in: “Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.”", "a": ["F"]}, {"n": 7, "q": "The word “depletion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["C"]}, {"n": 8, "q": "The word “surpass” in: “Yet cars easily surpass trains or buses as a flexible and convenient mode of personal transport.”", "a": ["B"]}]},
-    {"id": "i4-gram", "type": "choice", "title": "Present perfect or past simple?", "intro": "Choose the correct form, A–C.", "items": [{"n": 1, "q": "Car use ______ fast since 2000.", "opts": [{"k": "A", "t": "grew"}, {"k": "B", "t": "has grown"}, {"k": "C", "t": "was growing"}], "a": ["B"]}, {"n": 2, "q": "My grandfather ______ a bus in 1985.", "opts": [{"k": "A", "t": "has driven"}, {"k": "B", "t": "has been driving"}, {"k": "C", "t": "drove"}], "a": ["C"]}, {"n": 3, "q": "I ______ to Moscow twice so far.", "opts": [{"k": "A", "t": "went"}, {"k": "B", "t": "was going"}, {"k": "C", "t": "have been"}], "a": ["C"]}, {"n": 4, "q": "The city ______ its first metro line in 1935.", "opts": [{"k": "A", "t": "built"}, {"k": "B", "t": "has built"}, {"k": "C", "t": "has been building"}], "a": ["A"]}, {"n": 5, "q": "In recent years, the number of cyclists ______.", "opts": [{"k": "A", "t": "has doubled"}, {"k": "B", "t": "doubled"}, {"k": "C", "t": "was doubling"}], "a": ["A"]}, {"n": 6, "q": "The train ______ already, so we are waiting for the next one.", "opts": [{"k": "A", "t": "left"}, {"k": "B", "t": "was leaving"}, {"k": "C", "t": "has left"}], "a": ["C"]}, {"n": 7, "q": "Yesterday I ______ two hours in traffic.", "opts": [{"k": "A", "t": "have spent"}, {"k": "B", "t": "spent"}, {"k": "C", "t": "had spent"}], "a": ["B"]}, {"n": 8, "q": "Prices ______ sharply since last year.", "opts": [{"k": "A", "t": "rose"}, {"k": "B", "t": "were rising"}, {"k": "C", "t": "have risen"}], "a": ["C"]}]}
+    {"id": "i4-gram", "type": "choice", "title": "Conditionals", "intro": "Choose the correct form, A–C.", "items": [{"n": 1, "q": "If you heat water to 100 °C, it ______.", "opts": [{"k": "A", "t": "boils"}, {"k": "B", "t": "would boil"}, {"k": "C", "t": "will have boiled"}], "a": ["A"]}, {"n": 2, "q": "If the city ______ more bus lanes, traffic will move faster.", "opts": [{"k": "A", "t": "will build"}, {"k": "B", "t": "builds"}, {"k": "C", "t": "built"}], "a": ["B"]}, {"n": 3, "q": "If I ______ a car, I would drive to work every day.", "opts": [{"k": "A", "t": "will have"}, {"k": "B", "t": "have"}, {"k": "C", "t": "had"}], "a": ["C"]}, {"n": 4, "q": "If the road ______ earlier, the traffic jam wouldn’t have happened.", "opts": [{"k": "A", "t": "would widen"}, {"k": "B", "t": "had been widened"}, {"k": "C", "t": "was widened"}], "a": ["B"]}, {"n": 5, "q": "If petrol ______ twice as expensive, more people would use public transport.", "opts": [{"k": "A", "t": "were"}, {"k": "B", "t": "is"}, {"k": "C", "t": "will be"}], "a": ["A"]}, {"n": 6, "q": "Unless the government ______ action, air pollution will get worse.", "opts": [{"k": "A", "t": "takes"}, {"k": "B", "t": "will take"}, {"k": "C", "t": "took"}], "a": ["A"]}, {"n": 7, "q": "If cars hadn’t been so cheap in the 1960s, fewer families ______ one.", "opts": [{"k": "A", "t": "would buy"}, {"k": "B", "t": "will buy"}, {"k": "C", "t": "would have bought"}], "a": ["C"]}, {"n": 8, "q": "I ______ you a lift if I had a car, but I don’t.", "opts": [{"k": "A", "t": "will give"}, {"k": "B", "t": "would give"}, {"k": "C", "t": "would have given"}], "a": ["B"]}, {"n": 9, "q": "If it rains tomorrow, we ______ the picnic.", "opts": [{"k": "A", "t": "would cancel"}, {"k": "B", "t": "had cancelled"}, {"k": "C", "t": "will cancel"}], "a": ["C"]}, {"n": 10, "q": "She wouldn’t have been late if she ______ the earlier bus.", "opts": [{"k": "A", "t": "took"}, {"k": "B", "t": "would take"}, {"k": "C", "t": "had taken"}], "a": ["C"]}]}
   ] };
 
   window.IELTS = [
@@ -1294,35 +1294,13 @@
         {
           "stage": "feedback",
           "title": "Last week, differently",
-          "minutes": 7,
+          "minutes": 5,
           "blocks": [
-            {
-              "type": "brief",
-              "title": "No checking today",
-              "items": [
-                "Last week’s homework is done: we don’t open it again.",
-                "Instead, we use what you learned — in speaking, with new sentences."
-              ]
-            },
-            {
-              "type": "list",
-              "title": "🐙 The octopus in 60 seconds",
-              "items": [
-                "Tell the story of the octopus to a friend, in your own words. No looking back at the text.",
-                "Use at least three of these: **hearts · blue blood · arms · disguise · jars · short life · eggs**.",
-                "Then say: which fact surprised you most? Why?"
-              ]
-            },
-            {
-              "type": "timer",
-              "minutes": 1,
-              "label": "Talk: 1 minute"
-            },
             {
               "type": "brief",
               "title": "🔁 Say it better",
               "items": [
-                "Say each sentence again, stronger. Use the phrases from last week’s Vocabulary pack (Section 7).",
+                "Say each sentence again, stronger, with the phrases from last week’s Vocabulary pack (Section 7).",
                 "Try first — then open the ideas."
               ]
             },
@@ -1499,53 +1477,67 @@
         {
           "stage": "practice",
           "title": "Grammar",
-          "minutes": 10,
+          "minutes": 12,
           "blocks": [
-            {
-              "type": "list",
-              "title": "🧭 Two tenses, two questions",
-              "items": [
-                "**Past simple** — a finished time in the past (in 1985, yesterday, last year, when I was young). Ask yourself: WHEN?",
-                "**Present perfect** (have / has + past participle) — the past is connected with now: a result now, an experience, a change up to now (since 2010, so far, up to now, recently, ever / never). Ask yourself: SO WHAT NOW?"
-              ]
-            },
-            {
-              "type": "list",
-              "title": "📖 Both tenses in today’s texts",
-              "items": [
-                "“Even Moscow **has joined** the list of capitals afflicted by congestion and traffic fumes.” (present perfect: a change that is still true)",
-                "“Invention of the motor vehicle **brought** personal mobility to the masses…” (past simple: a historical event)",
-                "“Adaptation to the motor car **has involved** adding ring roads, one-way systems and parking lots.” (present perfect: up to now)",
-                "“The United States… **discovered** in 1982 that about one-fifth of its farmland was losing topsoil…” (past simple: with a date)"
-              ]
-            },
-            {
-              "type": "minitask",
-              "label": "Present perfect or past simple?",
-              "title": "Present perfect or past simple?",
-              "task": "i4-gram",
-              "items": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8
-              ],
-              "source": "Grammar"
-            },
-            {
-              "type": "list",
-              "title": "⚠️ Typical mistakes",
-              "items": [
-                "✗ I have seen him yesterday. → ✓ I saw him yesterday.",
-                "✗ I live here since 2020. → ✓ I have lived here since 2020.",
-                "In IELTS Speaking, use the present perfect for experience: “I’ve never driven in a big city.”"
-              ]
-            }
-          ]
+              {
+                "type": "list",
+                "title": "🧭 Four conditionals (no mixing today)",
+                "items": [
+                  "**Zero** — if + present, present: always true. “If traffic is heavy, every journey takes longer.”",
+                  "**First** — if + present, will + verb: a real possibility. “If the city builds more cycle lanes, more people will cycle.”",
+                  "**Second** — if + past simple, would + verb: unlikely or imaginary now. “If petrol were free, everyone would drive.” (After if: I / he / she / it **were**.)",
+                  "**Third** — if + past perfect, would have + past participle: an imaginary past. “If the metro had opened earlier, fewer people would have bought cars.”"
+                ]
+              },
+              {
+                "type": "list",
+                "title": "🔍 Which one? Ask yourself",
+                "items": [
+                  "Is it always true? → **zero**.",
+                  "Is it real and possible? → **first**. (Also: unless / as long as / provided that + present.)",
+                  "Is it unlikely or imaginary now? → **second**.",
+                  "Is it about a past that cannot change? → **third**.",
+                  "Mixed conditionals (second + third) are not for today."
+                ]
+              },
+              {
+                "type": "minitask",
+                "label": "Conditionals",
+                "title": "Conditionals",
+                "task": "i4-gram",
+                "items": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "source": "Grammar"
+              },
+              {
+                "type": "talk",
+                "title": "Now say it. Use if.",
+                "items": [
+                  "If you were the mayor of your city, what would you change about transport?",
+                  "What will happen to the air in big cities if everyone keeps driving?",
+                  "Think of a journey that went wrong. What would you do differently?"
+                ]
+              },
+              {
+                "type": "list",
+                "title": "⚠️ Typical mistakes",
+                "items": [
+                  "✗ If I will have time, I will help. → ✓ If I have time, I will help.",
+                  "✗ If I would be you, I would go. → ✓ If I were you, I would go.",
+                  "✗ If I had known, I would help. → ✓ If I had known, I would have helped."
+                ]
+              }
+            ]
         },
         {
           "stage": "production",
@@ -1576,7 +1568,7 @@
               "items": [
                 "match a heading with a paragraph: main idea, first and last sentence;",
                 "find the paragraph that contains a given piece of information;",
-                "choose between the present perfect and the past simple;",
+                "use the four conditionals: zero, first, second and third (if + tense, will / would / would have);",
                 "say it better: crucial role, major concern, on the other hand…",
                 "use new words and phrases from the texts (save them in My words with ＋)."
               ]
