@@ -953,9 +953,20 @@ class WordPacks(unittest.TestCase):
         self.assertEqual([p["name"] for p in o["retag"]], ["IELTS: Linking words", "IELTS: Opinion phrases", "IELTS: Topic phrases", ""])
 
 class HeadingsLesson(unittest.TestCase):
-    """Урок 21.12 (учитель 15.12): как 14.12, но в начале — отработка домашки «через другую призму» (говорение, игры),
-    а не то же задание заново. Тема Reading — Matching headings; тема дня — сон."""
-    TITLES = ["Warm-up", "Last week, differently", "Matching headings", "Passage 1", "Passage 2", "Discussion", "Homework"]
+    """Урок 21.12. Учитель 17.12: задания Reading только официальные и без изменений — «не придумывай сам».
+    Здесь это Cambridge English (UCLES 2009; разрешено копировать без изменений для занятий, бесплатно): Matching headings (Academic, Passage 6),
+    Matching information (Academic, Passage 7), Matching headings (General Training, «Robots at work») в домашке.
+    Вокруг заданий — наше: Speaking, отработка домашки, слова, листы ответов. Тексты и вопросы сверяются с официальными PDF в source-ielts/official-samples."""
+    TITLES = ["Warm-up", "Last week, differently", "Headings and information", "Passage 1", "Passage 2", "Discussion", "Homework"]
+    OFFICIAL = ROOT.parent / "source-ielts" / "official-samples"
+
+    @staticmethod
+    def norm(t):
+        t = re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "-", t)
+        return re.sub(r"\s+", " ", t).strip()
+
+    def official(self, name):
+        return self.norm((self.OFFICIAL / name).read_text(encoding="utf-8"))
 
     def setUp(self):
         d = ielts("i4", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-4'].all}")["exposed"]
@@ -976,6 +987,39 @@ class HeadingsLesson(unittest.TestCase):
         self.assertFalse(self.l.get("snow"), "снег был только в уроке 14.12")
         self.assertEqual(self.full["steps"][-1]["title"], "Vocabulary pack")
 
+    def test_official_passages_and_questions_are_word_for_word(self):
+        sources = {"i4-head1": "academic-type5-matching-headings.txt", "i4-info": "academic-type4-matching-information.txt",
+                   "i4-headhome": "general-training-type5-matching-headings.txt"}
+        for tid, name in sources.items():
+            t, src = self.tasks[tid], self.official(name)
+            for para in t["text"]:
+                self.assertIn(self.norm(para), src, "абзац изменён: " + para[:50])
+            for needle in [t["intro"].split(" Example")[0]] + [it["q"] for it in t["items"]] + [o["t"] for o in t["opts"] if len(o["t"]) > 12]:
+                self.assertIn(self.norm(needle), src, "формулировка изменена: " + needle[:60])
+            self.assertGreaterEqual(len(" ".join(t["text"]).split()), 250)
+
+    def test_official_keys(self):
+        keys = {"i4-head1": ["v", "vii", "ii", "iv", "i"], "i4-info": ["C", "F", "E", "H", "A", "D"], "i4-headhome": ["v", "vii", "iv", "i", "viii", "iii"]}
+        for tid, k in keys.items():
+            self.assertEqual([it["a"][0] for it in self.tasks[tid]["items"]], k, tid)
+        self.assertEqual([it["n"] for it in self.tasks["i4-head1"]["items"]], [1, 2, 3, 4, 5])
+        self.assertEqual([it["n"] for it in self.tasks["i4-info"]["items"]], [14, 15, 16, 17, 18, 19])
+        self.assertEqual([it["n"] for it in self.tasks["i4-headhome"]["items"]], [27, 28, 29, 30, 31, 32])
+        self.assertIn("Example", self.tasks["i4-head1"]["intro"])
+        self.assertIn("Section E", self.tasks["i4-head1"]["intro"])
+
+    def test_nothing_in_the_reading_tasks_is_invented(self):
+        # Учитель 17.12: никаких своих текстов и вопросов в Reading.
+        for tid, t in self.tasks.items():
+            if tid in ("i4-words",):
+                continue
+            self.assertIn(tid, ("i4-head1", "i4-info", "i4-headhome"), "лишнее задание Reading: " + tid)
+        for step in self.full["steps"]:
+            for b in step["blocks"]:
+                if b.get("task"):
+                    self.assertIn(b["task"], ("i4-head1", "i4-info", "i4-headhome", "i4-words"))
+        self.assertIn("UCLES", json.dumps([b.get("source") for s in self.l["steps"] for b in s["blocks"] if b["type"] == "minitask"]))
+
     def test_homework_is_recycled_not_repeated(self):
         step = self.step("Last week, differently")
         self.assertNotIn("minitask", [b["type"] for b in step["blocks"]], "задание из домашки заново не решаем")
@@ -984,65 +1028,33 @@ class HeadingsLesson(unittest.TestCase):
         for word in ["octopus", "instinctive", "pinpoint", "inherited", "habitats", "drown out", "sharply", "imitation", "clinging"]:
             self.assertIn(word, text, "слово или тема прошлой домашки: " + word)
         self.assertIn("roulette", [b["type"] for b in step["blocks"]], "игра со словами прошлой недели")
-        # слабые предложения про сон — для «say it better» (фразы из пака 14.12 повторяются, но на новой теме)
         self.assertTrue(any(b["type"] == "reveal" for b in step["blocks"]))
-        self.assertFalse(any("task" in b for b in step["blocks"]), "ни одного задания из i3")
         self.assertNotIn("Note completion", text)
 
     def test_speaking_is_one_topic_through_the_lesson(self):
-        w = self.step("Warm-up")["blocks"]
-        self.assertEqual([b["type"] for b in w][0], "brief")
-        self.assertIn("speak", [b["type"] for b in w])
-        self.assertIn("sleep", json.dumps(w).lower())
-        d = self.step("Discussion")["blocks"]
-        self.assertIn("sleep", json.dumps(d).lower())
+        w = json.dumps(self.step("Warm-up")["blocks"]).lower()
+        d = json.dumps(self.step("Discussion")["blocks"]).lower()
+        for part in (w, d):
+            self.assertIn("transport", part)
+        self.assertEqual(self.step("Warm-up")["blocks"][0]["type"], "brief")
+        self.assertIn("speak", [b["type"] for b in self.step("Warm-up")["blocks"]])
 
-    def test_two_passages_with_26_questions_headings_first(self):
-        numbers = []
-        for title in ("Passage 1", "Passage 2"):
+    def test_passage_steps(self):
+        for title, ids in (("Passage 1", ["i4-head1"]), ("Passage 2", ["i4-info"])):
             step = self.step(title)
             self.assertTrue(step.get("split"))
             m = [b for b in step["blocks"] if b["type"] == "minitask"]
-            self.assertEqual(len(m), 2)
-            self.assertIn("Matching headings", m[0]["title"])
-            text = self.tasks[m[0]["task"]]["text"]
-            self.assertEqual(len(text), 7)
-            for n, para in enumerate(text):
-                self.assertTrue(para.startswith("ABCDEFG"[n] + "  "), "абзац помечен буквой: " + para[:20])
-            self.assertGreaterEqual(sum(len(p.split()) for p in text), 520, title)
-            self.assertEqual(m[0]["paras"], list(range(7)))
-            numbers += m[0]["items"] + m[1]["items"]
-        self.assertEqual(numbers, list(range(1, 27)))
+            self.assertEqual([b["task"] for b in m], ids)
+            self.assertEqual(m[0]["paras"], list(range(len(self.tasks[ids[0]]["text"]))))
+            html = ielts("i4", [s["title"] for s in self.l["steps"]].index(title), expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
+            self.assertIn('class="ls-split"', html)
+            self.assertIn("UCLES", html, "источник виден на экране")
 
-    def test_headings_tasks_are_well_formed(self):
-        for tid in ("i4-head1", "i4-head2", "i4-headhome"):
+    def test_headings_options_are_roman_and_letters_are_a_to_h(self):
+        for tid in ("i4-head1", "i4-headhome"):
             t = self.tasks[tid]
-            keys = [o["k"] for o in t["opts"]]
-            romans = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"]
-            self.assertEqual(keys, romans[:len(keys)])
-            answers = [it["a"][0] for it in t["items"]]
-            self.assertEqual(len(set(answers)), len(answers), "один заголовок — один абзац")
-            self.assertGreaterEqual(len(keys), len(answers) + 3 if tid != "i4-headhome" else len(answers) + 2)
-            self.assertTrue(all(a in keys for a in answers))
-            self.assertTrue(set(answers) != set(keys))
-            self.assertEqual(len({o["t"] for o in t["opts"]}), len(keys))
-            self.assertIn("Paragraph A", t["intro"], "пример для абзаца A")
-            for it, letter in zip(t["items"], "BCDEFG"):
-                self.assertEqual(it["q"], "Paragraph " + letter)
-
-    def test_each_heading_key_matches_its_paragraph(self):
-        # Ключ по смыслу: заголовок-ответ содержит слово, о котором абзац (проверка PR 104: перестановка ключей не должна проходить).
-        want = {"i4-head1": {"B": "stages", "C": "remember", "D": "waste", "E": "ages", "F": "price", "G": "better"},
-                "i4-head2": {"B": "go to bed earlier", "C": "after the change", "D": "Mixed", "E": "obstacles", "F": "Other ways", "G": "decision"},
-                "i4-headhome": {"B": "quick", "C": "length", "D": "time of day", "E": "caution", "F": "attitude"}}
-        for tid, keys in want.items():
-            t = self.tasks[tid]
-            for it in t["items"]:
-                letter = it["q"][-1]
-                heading = [o["t"] for o in t["opts"] if o["k"] == it["a"][0]][0]
-                self.assertIn(keys[letter].lower(), heading.lower(), tid + " " + it["q"])
-                para = t["text"]["ABCDEFG".index(letter)].lower()
-                self.assertTrue(para.startswith(letter.lower() + "  "))
+            self.assertEqual([o["k"] for o in t["opts"]], ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"])
+        self.assertEqual([o["k"] for o in self.tasks["i4-info"]["opts"]], list("ABCDEFGH"))
 
     def test_every_section_renders(self):
         for n in range(len(self.full["steps"])):
@@ -1050,37 +1062,16 @@ class HeadingsLesson(unittest.TestCase):
             self.assertNotRegex(html, r"undefined|NaN|\[object", "раздел %d" % (n + 1))
             self.assertGreater(len(html), 800)
 
-    def test_completion_and_tfng_answers(self):
-        c = self.tasks["i4-sent"]
-        text = " ".join(c["text"]).lower()
-        pos = []
-        for it in c["items"]:
-            word = it["accept"][0].lower()
-            self.assertRegex(word, r"^[a-z]+$")
-            m = re.search(r"\b%s\b" % word, text)
-            self.assertTrue(m, word)
-            self.assertNotRegex(it["q"].lower(), r"\b%s\b" % word)
-            pos.append(m.start())
-        self.assertEqual(pos, sorted(pos))
-        self.assertIn("ONE WORD ONLY", c["intro"])
-        t = self.tasks["i4-tfng1"]
-        self.assertEqual(sorted({it["a"][0] for it in t["items"]}), ["F", "NG", "T"], "все три ответа встречаются")
-
-    def test_headings_render_with_roman_options(self):
-        html = ielts("i4", 3, expose="window.App.routes.ielts(['ielts', 'i4'])")["exposed"]
-        self.assertIn("Matching headings", html)
-        self.assertIn("Paragraph B", html)
-        self.assertIn("A brain that never stops", html, "заголовок-пример виден в задании")
-        self.assertNotIn("undefined", html)
-
     def test_homework_has_headings_words_and_speaking(self):
         step = self.l["steps"][-1]
         kinds = [b.get("task") or b["type"] for b in step["blocks"]]
-        self.assertIn("i4-headhome", kinds)
-        self.assertIn("i4-words", kinds)
-        self.assertIn("record", kinds)
-        self.assertEqual(self.tasks["i4-words"]["items"][0]["n"], 1)
+        for k in ("i4-headhome", "i4-words", "record"):
+            self.assertIn(k, kinds)
         self.assertEqual(len(self.tasks["i4-words"]["items"]), 8)
+        for it in self.tasks["i4-words"]["items"]:
+            quote = re.findall("“([^”]+)”", it["q"])[1].strip("….").strip()
+            src = self.official("academic-type5-matching-headings.txt") + " " + self.official("academic-type4-matching-information.txt")
+            self.assertIn(quote.split("…")[-1].strip(" .”"), src.replace("’", "'"), "цитата из официального текста: " + it["q"])
 
     def test_pack_at_the_end_follows_the_pack_rules(self):
         blocks = [b for b in self.full["steps"][-1]["blocks"] if b["type"] == "vocab"]
@@ -1096,7 +1087,6 @@ class HeadingsLesson(unittest.TestCase):
             if b["pack"] in ("IELTS: Linking words", "IELTS: Useful synonyms"):
                 for x in b["items"]:
                     self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
-        self.assertIn("cost", self.tasks["i4-sent"]["items"][-1]["accept"])
 
 
 if __name__ == "__main__":
