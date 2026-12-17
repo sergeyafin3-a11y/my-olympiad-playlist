@@ -988,15 +988,42 @@ class HeadingsLesson(unittest.TestCase):
         self.assertEqual(self.full["steps"][-1]["title"], "Vocabulary pack")
 
     def test_official_passages_and_questions_are_word_for_word(self):
-        sources = {"i4-head1": "academic-type5-matching-headings.txt", "i4-info": "academic-type4-matching-information.txt",
-                   "i4-headhome": "general-training-type5-matching-headings.txt"}
-        for tid, name in sources.items():
+        sources = {"i4-head1": ("academic-type5-matching-headings.txt", "Sample Task"), "i4-info": ("academic-type4-matching-information.txt", "Sample Task"),
+                   "i4-headhome": ("general-training-type5-matching-headings.txt", "ROBOTS AT WORK")}
+        for tid, (name, before) in sources.items():
             t, src = self.tasks[tid], self.official(name)
-            for para in t["text"]:
-                self.assertIn(self.norm(para), src, "абзац изменён: " + para[:50])
-            for needle in [t["intro"].split(" Example")[0]] + [it["q"] for it in t["items"]] + [o["t"] for o in t["opts"] if len(o["t"]) > 12]:
-                self.assertIn(self.norm(needle), src, "формулировка изменена: " + needle[:60])
-            self.assertGreaterEqual(len(" ".join(t["text"]).split()), 250)
+            joined = self.norm(" ".join(t["text"]))
+            at = src.index(joined)  # весь текст — одним куском, без пропусков и вставок
+            self.assertTrue(src[:at].rstrip().endswith(before), "текст начинается не с начала: " + tid)
+            tail = src[at + len(joined):].strip()
+            self.assertTrue(tail == "" or tail.startswith("Questions"), "текст оборван: " + tid)
+            self.assertGreaterEqual(len(joined.split()), 250)
+
+    def test_official_instructions_headings_and_questions_are_exact(self):
+        h6 = ["The probable effects of the new international trade agreement", "The environmental impact of modern farming", "Farming and soil erosion", "The effects of government policy in rich countries", "Governments and management of the environment", "The effects of government policy in poor countries", "Farming and food output", "The effects of government policy on food output", "The new prospects for world trade"]
+        hr = ["Robots working together", "Preparing LGVs for take-over", "Looking ahead", "The LGVs’ main functions", "Split location for newspaper production", "Newspapers superseded by technology", "Getting the newspaper to the printing centre", "Controlling the robots", "Beware of robots!"]
+        roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"]
+        self.assertEqual([(o["k"], o["t"]) for o in self.tasks["i4-head1"]["opts"]], list(zip(roman, h6)))
+        self.assertEqual([(o["k"], o["t"]) for o in self.tasks["i4-headhome"]["opts"]], list(zip(roman, hr)))
+        self.assertEqual(self.tasks["i4-head1"]["intro"], "Sample Passage 6 has six sections A-F. Choose the correct heading for sections A-D and F from the list of headings below. Write the correct number i-ix in boxes 1-5 on your answer sheet. Example: Section E — vi")
+        self.assertEqual(self.tasks["i4-info"]["intro"], "Sample Passage 7 has eight paragraphs labelled A-H. Which paragraphs contains the following information? Write the correct letter A-H in boxes 14-19 on your answer sheet. NB You may use any letter more than once.")
+        self.assertEqual(self.tasks["i4-headhome"]["intro"], "The text has seven paragraphs A-G. Choose the correct heading for paragraphs A, B and D-G from the list of headings below. Write the correct number, i-ix, in boxes 27-32 on your answer sheet. Example: Paragraph C — ix")
+        self.assertEqual([it["q"] for it in self.tasks["i4-head1"]["items"]], ["Section A", "Section B", "Section C", "Section D", "Section F"])
+        self.assertEqual([it["q"] for it in self.tasks["i4-info"]["items"]], ["a comparison of past and present transportation methods", "how driving habits contribute to road problems", "the relative merits of cars and public transport", "the writer’s prediction on future solutions", "the increasing use of motor vehicles", "the impact of the car on city development"])
+        self.assertEqual([it["q"] for it in self.tasks["i4-headhome"]["items"]], ["Paragraph A", "Paragraph B", "Paragraph D", "Paragraph E", "Paragraph F", "Paragraph G"])
+        self.assertEqual(self.tasks["i4-info"]["textTitle"], "The Motor Car")
+        for name, task in (("academic-type5-matching-headings.txt", "i4-head1"), ("academic-type4-matching-information.txt", "i4-info"), ("general-training-type5-matching-headings.txt", "i4-headhome")):
+            src = self.official(name)
+            for needle in [self.tasks[task]["intro"].split(" Example")[0]] + [it["q"] for it in self.tasks[task]["items"]] + [o["t"] for o in self.tasks[task]["opts"] if len(o["t"]) > 12]:
+                self.assertIn(self.norm(needle), src, needle[:60])
+
+    def test_homework_hints_are_found_by_question_number(self):
+        # Проверка PR 105: подсказки ищутся по номеру вопроса it.n — у «Robots at work» это 27–32.
+        for step in self.l["steps"]:
+            for b in step["blocks"]:
+                if b["type"] == "minitask" and b.get("help"):
+                    for it in self.tasks[b["task"]]["items"]:
+                        self.assertTrue(b["help"].get(str(it["n"]), [""])[0], "нет подсказки к вопросу %s" % it["n"])
 
     def test_official_keys(self):
         keys = {"i4-head1": ["v", "vii", "ii", "iv", "i"], "i4-info": ["C", "F", "E", "H", "A", "D"], "i4-headhome": ["v", "vii", "iv", "i", "viii", "iii"]}

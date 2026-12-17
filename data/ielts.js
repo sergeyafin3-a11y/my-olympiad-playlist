@@ -317,27 +317,27 @@
     "The question newspaper workers must now ask, however is, “how long will it be before the robots are writing the newspapers as well as running the printing centre, churning out the latest edition every morning and distributing the papers to sales outlets?”"
   ];
   var HELP_ROB4 = {
-    "1": [
+    "27": [
         "Official clue words for Paragraph A: “…journalists working on the upper floors and printing presses going on the ground floor.” … “…a totally different building or maybe even a different city.” … “…compiled in the heart of the city but printed far away in the suburbs…”",
         "Heading v: Split location for newspaper production."
     ],
-    "2": [
+    "28": [
         "Official clue words for Paragraph B: “…transmitted electronically from the pre-press centre to the printing centre” … “delivers…” … “are sent…”",
         "Heading vii: Getting the newspaper to the printing centre."
     ],
-    "3": [
+    "29": [
         "Official clue words for Paragraph D: “…the LGVs are programmed to go about their work…” … “The LGVs collect…and take them…” … “…fulfilling their two key functions – to collect …”",
         "Heading iv: The LGVs’ main functions."
     ],
-    "4": [
+    "30": [
         "Official clue words for Paragraph E: “Then one of four…robots moves in.” … “An LGV…another LGV…”",
         "Heading i: Robots working together."
     ],
-    "5": [
+    "31": [
         "Official clue words for Paragraph F: “The company has chosen a laser-guide function system for the vehicles…” … “…if you want to change the routes, you can work out a new route on your computer and lay it down for them to follow.”",
         "Heading viii: Controlling the robots."
     ],
-    "6": [
+    "32": [
         "Official prompt for the last paragraph: “how long will it be before…”",
         "Heading iii: Looking ahead."
     ]
@@ -378,9 +378,9 @@
   };
   window.PRACTICE["ielts-4"] = { all: [
     {"id": "i4-head1", "type": "choice", "title": "Matching headings", "textTitle": "Sample Passage 6", "text": PASSAGE6, "intro": "Sample Passage 6 has six sections A-F. Choose the correct heading for sections A-D and F from the list of headings below. Write the correct number i-ix in boxes 1-5 on your answer sheet. Example: Section E — vi", "opts": [{"k": "i", "t": "The probable effects of the new international trade agreement"}, {"k": "ii", "t": "The environmental impact of modern farming"}, {"k": "iii", "t": "Farming and soil erosion"}, {"k": "iv", "t": "The effects of government policy in rich countries"}, {"k": "v", "t": "Governments and management of the environment"}, {"k": "vi", "t": "The effects of government policy in poor countries"}, {"k": "vii", "t": "Farming and food output"}, {"k": "viii", "t": "The effects of government policy on food output"}, {"k": "ix", "t": "The new prospects for world trade"}], "items": [{"n": 1, "q": "Section A", "a": ["v"]}, {"n": 2, "q": "Section B", "a": ["vii"]}, {"n": 3, "q": "Section C", "a": ["ii"]}, {"n": 4, "q": "Section D", "a": ["iv"]}, {"n": 5, "q": "Section F", "a": ["i"]}]},
-    {"id": "i4-info", "type": "choice", "title": "Matching information", "textTitle": "Sample Passage 7", "text": PASSAGE7, "intro": "Sample Passage 7 has eight paragraphs labelled A-H. Which paragraphs contains the following information? Write the correct letter A-H in boxes 14-19 on your answer sheet. NB You may use any letter more than once.", "opts": [{"k": "A", "t": "Paragraph A"}, {"k": "B", "t": "Paragraph B"}, {"k": "C", "t": "Paragraph C"}, {"k": "D", "t": "Paragraph D"}, {"k": "E", "t": "Paragraph E"}, {"k": "F", "t": "Paragraph F"}, {"k": "G", "t": "Paragraph G"}, {"k": "H", "t": "Paragraph H"}], "items": [{"n": 14, "q": "a comparison of past and present transportation methods", "a": ["C"]}, {"n": 15, "q": "how driving habits contribute to road problems", "a": ["F"]}, {"n": 16, "q": "the relative merits of cars and public transport", "a": ["E"]}, {"n": 17, "q": "the writer’s prediction on future solutions", "a": ["H"]}, {"n": 18, "q": "the increasing use of motor vehicles", "a": ["A"]}, {"n": 19, "q": "the impact of the car on city development", "a": ["D"]}]},
+    {"id": "i4-info", "type": "choice", "title": "Matching information", "textTitle": "The Motor Car", "text": PASSAGE7, "intro": "Sample Passage 7 has eight paragraphs labelled A-H. Which paragraphs contains the following information? Write the correct letter A-H in boxes 14-19 on your answer sheet. NB You may use any letter more than once.", "opts": [{"k": "A", "t": "Paragraph A"}, {"k": "B", "t": "Paragraph B"}, {"k": "C", "t": "Paragraph C"}, {"k": "D", "t": "Paragraph D"}, {"k": "E", "t": "Paragraph E"}, {"k": "F", "t": "Paragraph F"}, {"k": "G", "t": "Paragraph G"}, {"k": "H", "t": "Paragraph H"}], "items": [{"n": 14, "q": "a comparison of past and present transportation methods", "a": ["C"]}, {"n": 15, "q": "how driving habits contribute to road problems", "a": ["F"]}, {"n": 16, "q": "the relative merits of cars and public transport", "a": ["E"]}, {"n": 17, "q": "the writer’s prediction on future solutions", "a": ["H"]}, {"n": 18, "q": "the increasing use of motor vehicles", "a": ["A"]}, {"n": 19, "q": "the impact of the car on city development", "a": ["D"]}]},
     {"id": "i4-headhome", "type": "choice", "title": "Matching headings", "textTitle": "ROBOTS AT WORK", "text": ROBOTS, "intro": "The text has seven paragraphs A-G. Choose the correct heading for paragraphs A, B and D-G from the list of headings below. Write the correct number, i-ix, in boxes 27-32 on your answer sheet. Example: Paragraph C — ix", "opts": [{"k": "i", "t": "Robots working together"}, {"k": "ii", "t": "Preparing LGVs for take-over"}, {"k": "iii", "t": "Looking ahead"}, {"k": "iv", "t": "The LGVs’ main functions"}, {"k": "v", "t": "Split location for newspaper production"}, {"k": "vi", "t": "Newspapers superseded by technology"}, {"k": "vii", "t": "Getting the newspaper to the printing centre"}, {"k": "viii", "t": "Controlling the robots"}, {"k": "ix", "t": "Beware of robots!"}], "items": [{"n": 27, "q": "Paragraph A", "a": ["v"]}, {"n": 28, "q": "Paragraph B", "a": ["vii"]}, {"n": 29, "q": "Paragraph D", "a": ["iv"]}, {"n": 30, "q": "Paragraph E", "a": ["i"]}, {"n": 31, "q": "Paragraph F", "a": ["viii"]}, {"n": 32, "q": "Paragraph G", "a": ["iii"]}]},
-    {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to make something dirty or poisonous"}, {"k": "B", "t": "to be greater or better than something"}, {"k": "C", "t": "the process of using something up so that very little is left"}, {"k": "D", "t": "to make a bad situation worse"}, {"k": "E", "t": "to help to pay for something with public money"}, {"k": "F", "t": "badly affected by something unpleasant"}, {"k": "G", "t": "too much traffic, so that vehicles move slowly"}, {"k": "H", "t": "to become smaller or weaker"}, {"k": "I", "t": "to go back to an earlier state"}, {"k": "J", "t": "to move something from one place to another"}], "items": [{"n": 1, "q": "The word “subsidise” in: “They actually subsidise the exploitation and consumption of natural resources.”", "a": ["E"]}, {"n": 2, "q": "The word “exacerbate” in: “…the abandonment of fallow periods tend to exacerbate soil erosion…”", "a": ["D"]}, {"n": 3, "q": "The word “contaminate” in: “…chemical fertilisers and pesticides may contaminate water supplies…”", "a": ["A"]}, {"n": 4, "q": "The word “diminish” in: “…losing topsoil at a rate likely to diminish the soil's productivity.”", "a": ["H"]}, {"n": 5, "q": "The word “congestion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["G"]}, {"n": 6, "q": "The word “afflicted” in: “Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.”", "a": ["F"]}, {"n": 7, "q": "The word “depletion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["C"]}, {"n": 8, "q": "The word “surpass” in: “Yet cars easily surpass trains or buses as a flexible and convenient mode of personal transport.”", "a": ["B"]}]}
+    {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to make something dirty or poisonous"}, {"k": "B", "t": "to be greater or better than something"}, {"k": "C", "t": "the process of using something up so that very little is left"}, {"k": "D", "t": "to make a bad situation worse"}, {"k": "E", "t": "to help to pay for something with public money"}, {"k": "F", "t": "badly affected by something unpleasant"}, {"k": "G", "t": "too much traffic, so that vehicles move slowly"}, {"k": "H", "t": "to make something smaller or weaker"}, {"k": "I", "t": "to go back to an earlier state"}, {"k": "J", "t": "to move something from one place to another"}], "items": [{"n": 1, "q": "The word “subsidise” in: “They actually subsidise the exploitation and consumption of natural resources.”", "a": ["E"]}, {"n": 2, "q": "The word “exacerbate” in: “…the abandonment of fallow periods tend to exacerbate soil erosion…”", "a": ["D"]}, {"n": 3, "q": "The word “contaminate” in: “…chemical fertilisers and pesticides may contaminate water supplies…”", "a": ["A"]}, {"n": 4, "q": "The word “diminish” in: “…losing topsoil at a rate likely to diminish the soil's productivity.”", "a": ["H"]}, {"n": 5, "q": "The word “congestion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["G"]}, {"n": 6, "q": "The word “afflicted” in: “Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.”", "a": ["F"]}, {"n": 7, "q": "The word “depletion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["C"]}, {"n": 8, "q": "The word “surpass” in: “Yet cars easily surpass trains or buses as a flexible and convenient mode of personal transport.”", "a": ["B"]}]}
   ] };
 
   window.IELTS = [
@@ -1666,7 +1666,7 @@
                   "m": "to make sure that something happens",
                   "was": "Governments can tax fuel so drivers pay for the damage.",
                   "ex": "Governments can tax fuel to ensure that drivers pay for the damage they cause.",
-                  "tr": "чтобы обеспечить"
+                  "tr": "обеспечить, чтобы; убедиться, что"
                 },
                 {
                   "e": "in the same way",
@@ -1792,7 +1792,7 @@
                 {
                   "e": "urban sprawl",
                   "m": "cities spreading out into the countryside",
-                  "ex": "Urban sprawl means that life without a car is difficult.",
+                  "ex": "Urban sprawl forces many families to buy a second car.",
                   "tr": "неконтролируемое разрастание городов"
                 },
                 {
