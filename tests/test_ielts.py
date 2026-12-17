@@ -1047,6 +1047,20 @@ class HeadingsLesson(unittest.TestCase):
                     self.assertIn(b["task"], ("i4-head1", "i4-info", "i4-headhome", "i4-words", "i4-gram"))
         self.assertIn("UCLES", json.dumps([b.get("source") for s in self.l["steps"] for b in s["blocks"] if b["type"] == "minitask"]))
 
+    def test_pictures_are_not_repeated_from_other_lessons(self):
+        # Учитель 17.12: «ты одни и те же картинки используешь? зачем?» — раздел 3 получил бесплатное фото Unsplash (Ian Ward).
+        d = ielts("i4", 0, expose="window.IELTS")["exposed"]
+        mine = [self.l.get("cover")] + [s.get("image") for s in self.l["steps"]]
+        others = [x for l in d if l["id"] != "i4" for x in [l.get("cover")] + [s.get("image") for s in l["steps"]]]
+        for pic in mine:
+            if pic:
+                self.assertNotIn(pic, others, "картинка уже была в другом IELTS-уроке: " + pic)
+        self.assertEqual(self.step("Headings and information")["image"], "media/memes/u01-signpost.jpg")
+        self.assertTrue((ROOT / "media" / "memes" / "u01-signpost.jpg").is_file())
+        credits = (ROOT / "media" / "CREDITS.txt").read_text(encoding="utf-8")
+        self.assertIn("u01-signpost.jpg", credits)
+        self.assertIn("Ian Ward", credits)
+
     def test_homework_is_recycled_not_repeated(self):
         step = self.step("Last week, differently")
         self.assertNotIn("minitask", [b["type"] for b in step["blocks"]], "задание из домашки заново не решаем")

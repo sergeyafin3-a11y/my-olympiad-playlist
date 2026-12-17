@@ -1356,7 +1356,7 @@
           "stage": "presentation",
           "title": "Headings and information",
           "minutes": 5,
-          "image": img("m09-focus"),
+          "image": "media/memes/u01-signpost.jpg",
           "blocks": [
             {
               "type": "list",
