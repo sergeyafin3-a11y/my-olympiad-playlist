@@ -380,7 +380,8 @@
     {"id": "i4-head1", "type": "choice", "title": "Matching headings", "textTitle": "Sample Passage 6", "text": PASSAGE6, "intro": "Sample Passage 6 has six sections A-F. Choose the correct heading for sections A-D and F from the list of headings below. Write the correct number i-ix in boxes 1-5 on your answer sheet. Example: Section E — vi", "opts": [{"k": "i", "t": "The probable effects of the new international trade agreement"}, {"k": "ii", "t": "The environmental impact of modern farming"}, {"k": "iii", "t": "Farming and soil erosion"}, {"k": "iv", "t": "The effects of government policy in rich countries"}, {"k": "v", "t": "Governments and management of the environment"}, {"k": "vi", "t": "The effects of government policy in poor countries"}, {"k": "vii", "t": "Farming and food output"}, {"k": "viii", "t": "The effects of government policy on food output"}, {"k": "ix", "t": "The new prospects for world trade"}], "items": [{"n": 1, "q": "Section A", "a": ["v"]}, {"n": 2, "q": "Section B", "a": ["vii"]}, {"n": 3, "q": "Section C", "a": ["ii"]}, {"n": 4, "q": "Section D", "a": ["iv"]}, {"n": 5, "q": "Section F", "a": ["i"]}]},
     {"id": "i4-info", "type": "choice", "title": "Matching information", "textTitle": "The Motor Car", "text": PASSAGE7, "intro": "Sample Passage 7 has eight paragraphs labelled A-H. Which paragraphs contains the following information? Write the correct letter A-H in boxes 14-19 on your answer sheet. NB You may use any letter more than once.", "opts": [{"k": "A", "t": "Paragraph A"}, {"k": "B", "t": "Paragraph B"}, {"k": "C", "t": "Paragraph C"}, {"k": "D", "t": "Paragraph D"}, {"k": "E", "t": "Paragraph E"}, {"k": "F", "t": "Paragraph F"}, {"k": "G", "t": "Paragraph G"}, {"k": "H", "t": "Paragraph H"}], "items": [{"n": 14, "q": "a comparison of past and present transportation methods", "a": ["C"]}, {"n": 15, "q": "how driving habits contribute to road problems", "a": ["F"]}, {"n": 16, "q": "the relative merits of cars and public transport", "a": ["E"]}, {"n": 17, "q": "the writer’s prediction on future solutions", "a": ["H"]}, {"n": 18, "q": "the increasing use of motor vehicles", "a": ["A"]}, {"n": 19, "q": "the impact of the car on city development", "a": ["D"]}]},
     {"id": "i4-headhome", "type": "choice", "title": "Matching headings", "textTitle": "ROBOTS AT WORK", "text": ROBOTS, "intro": "The text has seven paragraphs A-G. Choose the correct heading for paragraphs A, B and D-G from the list of headings below. Write the correct number, i-ix, in boxes 27-32 on your answer sheet. Example: Paragraph C — ix", "opts": [{"k": "i", "t": "Robots working together"}, {"k": "ii", "t": "Preparing LGVs for take-over"}, {"k": "iii", "t": "Looking ahead"}, {"k": "iv", "t": "The LGVs’ main functions"}, {"k": "v", "t": "Split location for newspaper production"}, {"k": "vi", "t": "Newspapers superseded by technology"}, {"k": "vii", "t": "Getting the newspaper to the printing centre"}, {"k": "viii", "t": "Controlling the robots"}, {"k": "ix", "t": "Beware of robots!"}], "items": [{"n": 27, "q": "Paragraph A", "a": ["v"]}, {"n": 28, "q": "Paragraph B", "a": ["vii"]}, {"n": 29, "q": "Paragraph D", "a": ["iv"]}, {"n": 30, "q": "Paragraph E", "a": ["i"]}, {"n": 31, "q": "Paragraph F", "a": ["viii"]}, {"n": 32, "q": "Paragraph G", "a": ["iii"]}]},
-    {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to make something dirty or poisonous"}, {"k": "B", "t": "to be greater or better than something"}, {"k": "C", "t": "the process of using something up so that very little is left"}, {"k": "D", "t": "to make a bad situation worse"}, {"k": "E", "t": "to help to pay for something with public money"}, {"k": "F", "t": "badly affected by something unpleasant"}, {"k": "G", "t": "too much traffic, so that vehicles move slowly"}, {"k": "H", "t": "to make something smaller or weaker"}, {"k": "I", "t": "to go back to an earlier state"}, {"k": "J", "t": "to move something from one place to another"}], "items": [{"n": 1, "q": "The word “subsidise” in: “They actually subsidise the exploitation and consumption of natural resources.”", "a": ["E"]}, {"n": 2, "q": "The word “exacerbate” in: “…the abandonment of fallow periods tend to exacerbate soil erosion…”", "a": ["D"]}, {"n": 3, "q": "The word “contaminate” in: “…chemical fertilisers and pesticides may contaminate water supplies…”", "a": ["A"]}, {"n": 4, "q": "The word “diminish” in: “…losing topsoil at a rate likely to diminish the soil's productivity.”", "a": ["H"]}, {"n": 5, "q": "The word “congestion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["G"]}, {"n": 6, "q": "The word “afflicted” in: “Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.”", "a": ["F"]}, {"n": 7, "q": "The word “depletion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["C"]}, {"n": 8, "q": "The word “surpass” in: “Yet cars easily surpass trains or buses as a flexible and convenient mode of personal transport.”", "a": ["B"]}]}
+    {"id": "i4-words", "type": "choice", "title": "Words from the texts", "intro": "Choose the meaning, A–J, for each word or phrase. Two meanings are extra.", "opts": [{"k": "A", "t": "to make something dirty or poisonous"}, {"k": "B", "t": "to be greater or better than something"}, {"k": "C", "t": "the process of using something up so that very little is left"}, {"k": "D", "t": "to make a bad situation worse"}, {"k": "E", "t": "to help to pay for something with public money"}, {"k": "F", "t": "badly affected by something unpleasant"}, {"k": "G", "t": "too much traffic, so that vehicles move slowly"}, {"k": "H", "t": "to make something smaller or weaker"}, {"k": "I", "t": "to go back to an earlier state"}, {"k": "J", "t": "to move something from one place to another"}], "items": [{"n": 1, "q": "The word “subsidise” in: “They actually subsidise the exploitation and consumption of natural resources.”", "a": ["E"]}, {"n": 2, "q": "The word “exacerbate” in: “…the abandonment of fallow periods tend to exacerbate soil erosion…”", "a": ["D"]}, {"n": 3, "q": "The word “contaminate” in: “…chemical fertilisers and pesticides may contaminate water supplies…”", "a": ["A"]}, {"n": 4, "q": "The word “diminish” in: “…losing topsoil at a rate likely to diminish the soil's productivity.”", "a": ["H"]}, {"n": 5, "q": "The word “congestion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["G"]}, {"n": 6, "q": "The word “afflicted” in: “Even Moscow has joined the list of capitals afflicted by congestion and traffic fumes.”", "a": ["F"]}, {"n": 7, "q": "The word “depletion” in: “…environmental pollution, depletion of oil resources, traffic congestion and safety.”", "a": ["C"]}, {"n": 8, "q": "The word “surpass” in: “Yet cars easily surpass trains or buses as a flexible and convenient mode of personal transport.”", "a": ["B"]}]},
+    {"id": "i4-gram", "type": "choice", "title": "Present perfect or past simple?", "intro": "Choose the correct form, A–C.", "items": [{"n": 1, "q": "Car use ______ fast since 2000.", "opts": [{"k": "A", "t": "grew"}, {"k": "B", "t": "has grown"}, {"k": "C", "t": "was growing"}], "a": ["B"]}, {"n": 2, "q": "My grandfather ______ a bus in 1985.", "opts": [{"k": "A", "t": "has driven"}, {"k": "B", "t": "has been driving"}, {"k": "C", "t": "drove"}], "a": ["C"]}, {"n": 3, "q": "I ______ to Moscow twice so far.", "opts": [{"k": "A", "t": "went"}, {"k": "B", "t": "was going"}, {"k": "C", "t": "have been"}], "a": ["C"]}, {"n": 4, "q": "The city ______ its first metro line in 1935.", "opts": [{"k": "A", "t": "built"}, {"k": "B", "t": "has built"}, {"k": "C", "t": "has been building"}], "a": ["A"]}, {"n": 5, "q": "In recent years, the number of cyclists ______.", "opts": [{"k": "A", "t": "has doubled"}, {"k": "B", "t": "doubled"}, {"k": "C", "t": "was doubling"}], "a": ["A"]}, {"n": 6, "q": "The train ______ already, so we are waiting for the next one.", "opts": [{"k": "A", "t": "left"}, {"k": "B", "t": "was leaving"}, {"k": "C", "t": "has left"}], "a": ["C"]}, {"n": 7, "q": "Yesterday I ______ two hours in traffic.", "opts": [{"k": "A", "t": "have spent"}, {"k": "B", "t": "spent"}, {"k": "C", "t": "had spent"}], "a": ["B"]}, {"n": 8, "q": "Prices ______ sharply since last year.", "opts": [{"k": "A", "t": "rose"}, {"k": "B", "t": "were rising"}, {"k": "C", "t": "have risen"}], "a": ["C"]}]}
   ] };
 
   window.IELTS = [
@@ -1245,7 +1246,7 @@
         {
           "stage": "warm-up",
           "title": "Warm-up",
-          "minutes": 12,
+          "minutes": 8,
           "blocks": [
             {
               "type": "brief",
@@ -1260,8 +1261,7 @@
               "items": [
                 "How do you usually get to school or to your lessons?",
                 "Do you prefer travelling by car, by bus or by train? (Why?)",
-                "Is there a lot of traffic where you live?",
-                "Would you like to learn to drive? (Why / Why not?)"
+                "Is there a lot of traffic where you live?"
               ]
             },
             {
@@ -1288,21 +1288,13 @@
                 "and explain why you remember this journey."
               ],
               "phrases": []
-            },
-            {
-              "type": "list",
-              "title": "Rounding off",
-              "items": [
-                "Would you like to make the same journey again?",
-                "Do you prefer short trips or long journeys?"
-              ]
             }
           ]
         },
         {
           "stage": "feedback",
           "title": "Last week, differently",
-          "minutes": 10,
+          "minutes": 7,
           "blocks": [
             {
               "type": "brief",
@@ -1355,7 +1347,7 @@
               "type": "brief",
               "title": "🎲 Last week’s words",
               "items": [
-                "Spin, say one true sentence with the word, then spin again."
+                "Spin, say one true sentence with the word, then spin again — as many times as the time allows."
               ]
             },
             {
@@ -1466,13 +1458,14 @@
                 5
               ],
               "source": "© UCLES 2009 · Cambridge English · IELTS Academic Reading Task Type 5 (Matching Headings), Sample Task · used without alteration for classroom use"
-            }
+            },
+            {"type": "vocab", "title": "📚 Useful words from Passage 6", "pack": "IELTS: Words from texts", "items": [{"e": "to go hand in hand", "m": "to be closely connected and happen together", "ex": "Economic growth and a clean environment can go hand in hand.", "tr": "идти рука об руку"}, {"e": "a vested interest", "m": "a strong personal reason to want something to stay the same, because you gain from it", "ex": "Many companies have a vested interest in keeping fuel cheap.", "tr": "корыстная заинтересованность"}, {"e": "to scrap a policy", "m": "to stop or cancel a plan or a system", "ex": "The city decided to scrap its plan for a new motorway.", "tr": "отказаться от политики, отменить"}, {"e": "to drive up prices", "m": "to make prices go higher", "ex": "Cheap loans can drive up the price of land.", "tr": "поднимать цены"}, {"e": "to diversify", "m": "to start doing several different things instead of only one", "ex": "Many farmers diversified and began to offer tourism as well.", "tr": "разнообразить деятельность"}, {"e": "sustainable in the long run", "m": "able to continue for a long time without causing harm", "ex": "Short-term profit is not sustainable in the long run.", "tr": "устойчивый в долгосрочной перспективе"}]}
           ]
         },
         {
           "stage": "practice",
           "title": "Passage 2",
-          "minutes": 14,
+          "minutes": 11,
           "split": true,
           "blocks": [
             {
@@ -1499,6 +1492,58 @@
                 19
               ],
               "source": "© UCLES 2009 · Cambridge English · IELTS Academic Reading Task Type 4 (Matching Information), Sample Task · used without alteration for classroom use"
+            },
+            {"type": "vocab", "title": "📚 Useful words from Passage 7", "pack": "IELTS: Words from texts", "items": [{"e": "to give rise to", "m": "to cause something to happen or to exist", "ex": "Rapid growth in car use has given rise to serious pollution.", "tr": "порождать, вызывать"}, {"e": "excessive levels of", "m": "much more than is necessary or acceptable", "ex": "Some old buses produce excessive levels of smoke.", "tr": "чрезмерный уровень"}, {"e": "to be locked into", "m": "to be unable to change a way of doing something", "ex": "Many cities are locked into car-based planning.", "tr": "быть «привязанным» к чему-то"}, {"e": "in terms of", "m": "when you consider one particular aspect of something", "ex": "In terms of cost, trains are cheaper for society.", "tr": "с точки зрения; в плане"}, {"e": "to be blessed with", "m": "to be lucky to have something good", "ex": "Few cities are blessed with enough money to rebuild their centres.", "tr": "быть наделённым, повезло иметь"}, {"e": "to predominate", "m": "to be the most common or the strongest", "ex": "In small towns, private cars predominate.", "tr": "преобладать"}]}
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Grammar",
+          "minutes": 10,
+          "blocks": [
+            {
+              "type": "list",
+              "title": "🧭 Two tenses, two questions",
+              "items": [
+                "**Past simple** — a finished time in the past (in 1985, yesterday, last year, when I was young). Ask yourself: WHEN?",
+                "**Present perfect** (have / has + past participle) — the past is connected with now: a result now, an experience, a change up to now (since 2010, so far, up to now, recently, ever / never). Ask yourself: SO WHAT NOW?"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "📖 Both tenses in today’s texts",
+              "items": [
+                "“Even Moscow **has joined** the list of capitals afflicted by congestion and traffic fumes.” (present perfect: a change that is still true)",
+                "“Invention of the motor vehicle **brought** personal mobility to the masses…” (past simple: a historical event)",
+                "“Adaptation to the motor car **has involved** adding ring roads, one-way systems and parking lots.” (present perfect: up to now)",
+                "“The United States… **discovered** in 1982 that about one-fifth of its farmland was losing topsoil…” (past simple: with a date)"
+              ]
+            },
+            {
+              "type": "minitask",
+              "label": "Present perfect or past simple?",
+              "title": "Present perfect or past simple?",
+              "task": "i4-gram",
+              "items": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "source": "Grammar"
+            },
+            {
+              "type": "list",
+              "title": "⚠️ Typical mistakes",
+              "items": [
+                "✗ I have seen him yesterday. → ✓ I saw him yesterday.",
+                "✗ I live here since 2020. → ✓ I have lived here since 2020.",
+                "In IELTS Speaking, use the present perfect for experience: “I’ve never driven in a big city.”"
+              ]
             }
           ]
         },
@@ -1523,6 +1568,17 @@
                 "Do you think governments should make petrol and diesel more expensive? (Why / Why not?)",
                 "How has transport changed in your country in the last fifty years?",
                 "What do you think travelling will be like in the future?"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "🏁 Today you can",
+              "items": [
+                "match a heading with a paragraph: main idea, first and last sentence;",
+                "find the paragraph that contains a given piece of information;",
+                "choose between the present perfect and the past simple;",
+                "say it better: crucial role, major concern, on the other hand…",
+                "use new words and phrases from the texts (save them in My words with ＋)."
               ]
             }
           ]
