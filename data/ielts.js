@@ -1321,7 +1321,7 @@
             {
               "type": "reveal",
               "label": "Some ideas",
-              "text": "1. As far as I’m concerned, animals shouldn’t be kept in zoos. / 2. It is essential to protect wild animals. / 3. Cutting down forests poses a serious risk to many species. / 4. Having a dog has a positive effect on your health. / 5. Plastic rubbish is harmful to birds. / 6. A considerable number of people in my city keep cats. / 7. The number of bees has declined steadily. / 8. Dogs are loyal companions. On the other hand, they need a lot of time."
+              "text": "1. From my point of view, animals shouldn’t be kept in zoos. / 2. It is essential to protect wild animals. / 3. Cutting down forests is a growing threat to many species. / 4. Having a dog has a positive effect on your health. / 5. Plastic rubbish is harmful to birds. / 6. A large number of people in my city keep cats. / 7. The number of bees has declined. / 8. Dogs are loyal companions. On the other hand, they need a lot of time."
             },
             {
               "type": "brief",
