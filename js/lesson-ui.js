@@ -103,7 +103,7 @@
   var games = st.games;   // состояние игр (выбор, найденные слова, разложенные карточки, перефразирования)
   function game(k) { return games[k] || (games[k] = {}); }
   function blockOf(key) { var p = key.split(":"), l = byId(p[0]); return l && l.steps[+p[1]].blocks[+p[2]]; }
-  var STAGE = { "warm-up": "☕", "presentation": "💡", "practice": "✏️", "production": "🏆", "feedback": "🔍", "wrap-up": "🏁", "homework": "🏠", "vocab": "💗", "new-year": "🎄" };
+  var STAGE = { "warm-up": "☕", "presentation": "💡", "practice": "✏️", "production": "🏆", "feedback": "🔍", "wrap-up": "🏁", "homework": "🏠", "vocab": "💗" };
 
   var css = document.createElement("style");
   css.textContent = [
@@ -158,21 +158,6 @@
     ".ls-sticker{position:absolute;left:12px;bottom:12px;transform:rotate(-4deg);padding:6px 12px;border-radius:10px;background:#FFF3B0;color:#111;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35);letter-spacing:.01em}",
     ".ls-meme{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}",
     ".ls-roul{margin-top:12px;padding:18px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}.ls-roul .q{font-size:22px;line-height:1.35;font-weight:700;min-height:60px;margin:0 0 14px}.ls-roul .q.idle{font-weight:400;color:var(--mute)}.ls-roul small{display:block;margin-top:8px;color:var(--mute)}",
-    // Новогоднее колесо (учитель 21.12): ночь, гирлянда, колокольчики, 9 закрытых окошек; выпавшее распахивается во весь блок.
-    ".ls-wheel{position:relative;margin-top:14px;padding:92px 16px 74px;border-radius:24px;overflow:hidden;text-align:center;color:#FFF6E0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 83% 31%,#fff,transparent),radial-gradient(1px 1px at 27% 48%,#fff,transparent),radial-gradient(1px 1px at 91% 56%,#fff,transparent),radial-gradient(1.5px 1.5px at 7% 66%,#fff,transparent),radial-gradient(ellipse at 50% 45%,#2B4A86 0,#14264F 55%,#0B1533 100%)}",
-    ".lw-lights{position:absolute;top:0;left:0;width:100%;height:84px}.lw-lights .b{animation:lw-glow 2.4s ease-in-out infinite}.lw-lights .b:nth-child(3n){animation-delay:-.8s}.lw-lights .b:nth-child(3n+1){animation-delay:-1.6s}@keyframes lw-glow{0%,100%{opacity:1}50%{opacity:.35}}",
-    ".lw-bell{position:absolute;top:34px;width:92px;height:104px;transform-origin:50% 0;animation:lw-swing 3.2s ease-in-out infinite}.lw-bell.l{left:2.5%}.lw-bell.r{right:2.5%;animation-delay:-1.6s}.ls-wheel.ring .lw-bell{animation-duration:.7s}@keyframes lw-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}",
-    ".lw-drift{position:absolute;left:0;bottom:0;width:100%;height:64px;pointer-events:none}",
-    ".lw-disc{position:relative;width:min(470px,100%,max(280px,calc(100vh - 350px)));margin:0 auto}.lw-disc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}.lw-disc .lw-ptr{position:absolute;z-index:1;top:-6%;left:50%;width:15%;margin-left:-7.5%;transform-origin:50% 8%}",
-    ".lw-num{font:800 15px var(--head);text-anchor:middle}",
-    ".lw-go{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:20px}.lw-go .spin{border:0;border-radius:99px;padding:15px 34px;font:800 20px var(--head);color:#4A1206;background:linear-gradient(#FFE79A,#F2B632);box-shadow:0 6px 0 #A86E10,0 14px 24px rgba(0,0,0,.35);cursor:pointer}.lw-go .spin:active{transform:translateY(4px);box-shadow:0 2px 0 #A86E10}.lw-go .spin:disabled{opacity:.6;cursor:default}.lw-go .ghost{color:#FFF6E0;border-color:rgba(255,246,224,.5)}.lw-go small{flex-basis:100%;font-size:15px;color:#FFF6E0}",
-    ".lw-show{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px;background:rgba(8,15,38,.93);perspective:1400px}",
-    ".lw-card{position:relative;box-sizing:border-box;width:min(520px,82%);min-height:340px;border:10px solid #FFF6E0;border-radius:50% 50% 10px 10px/34% 34% 3% 3%;box-shadow:0 0 90px rgba(255,205,96,.55);background:radial-gradient(ellipse at 50% 60%,#FFF9E6 0,#FFE6A6 70%,#FFCF6B 100%);transform-style:preserve-3d}",
-    ".lw-card::after{content:'';position:absolute;left:-32px;right:-32px;bottom:-30px;height:24px;border-radius:14px 14px 6px 6px;background:linear-gradient(#fff,#DCE8FA)}",
-    ".lw-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;box-sizing:border-box;padding:64px 34px 30px;color:#43170C}.lw-in b{font:800 17px var(--head);color:#A3212B}.lw-in p{margin:0;font-size:clamp(20px,3.2vw,29px);line-height:1.32;font-weight:650;text-wrap:balance}",
-    ".lw-sh{position:absolute;top:0;bottom:0;width:50%;box-sizing:border-box;border:3px solid #7E1620;background:repeating-linear-gradient(#C5303B 0 16px,#A9232E 16px 20px);transition:transform 1.5s cubic-bezier(.3,.05,.25,1)}.lw-sh.l{left:0;border-radius:100% 0 0 0/34% 0 0 0;transform-origin:0 50%;transform:rotateY(-112deg)}.lw-sh.r{right:0;border-radius:0 100% 0 0/0 34% 0 0;transform-origin:100% 50%;transform:rotateY(112deg)}",
-    ".lw-show.shut .lw-sh{transform:rotateY(0);transition:none}.lw-show .lw-in,.lw-show .ghost{transition:opacity .7s .7s}.lw-show.shut .lw-in,.lw-show.shut .ghost{opacity:0;transition:none}.lw-show .ghost{color:#FFF6E0;border-color:rgba(255,246,224,.6);font-size:17px}",
-    "@media (max-width:560px){.ls-wheel{padding-left:8px;padding-right:8px}.lw-bell{width:62px;height:70px}.lw-in{padding:56px 18px 22px}}",
     ".ls-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:12px}.ls-pics figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.ls-pics img{display:block;width:100%;height:auto}.ls-pics figcaption{padding:10px 12px;font-size:16px;line-height:1.4}",
     ".ls-meme .row{display:grid;grid-template-columns:72px 1fr;align-items:center;min-height:72px}",
     ".ls-meme .row span{font-size:42px;text-align:center}",
@@ -317,94 +302,6 @@
     }
     return h + '</div>';
   }
-  // Колесо с закрытыми окошками. В памяти: rot — угол, seen — открытые окошки, cur — последнее, open — послание на экране.
-  function wheelState(key, n) {
-    var g = game(key);
-    if (!g || typeof g !== "object" || Array.isArray(g)) g = games[key] = {};
-    g.seen = (Array.isArray(g.seen) ? g.seen : []).filter(function (x, i, a) { return typeof x === "number" && x % 1 === 0 && x >= 0 && x < n && a.indexOf(x) === i; });
-    if (g.seen.indexOf(g.cur) < 0) g.cur = null;
-    if (typeof g.rot !== "number" || !isFinite(g.rot)) g.rot = 0;
-    g.rot %= 360;
-    g.open = !!g.open && g.cur != null;
-    return g;
-  }
-  var BELL = '<path d="M0-20C-13-20-14-5-16 7-17 13-22 15-22 19H22C22 15 17 13 16 7 14-5 13-20 0-20Z" fill="url(#lwGold)"/><path d="M-9-9C-11-3-11 3-12 10" fill="none" stroke="#FFF7D6" stroke-width="3" stroke-linecap="round"/><circle cy="22" r="5" fill="#A86E10"/>';
-  function wheelBells(side) {
-    return '<svg class="lw-bell ' + side + '" viewBox="-46 -12 92 104" aria-hidden="true"><path d="M0-12V20" stroke="#A3212B" stroke-width="4"/><g transform="translate(-15 47) rotate(20)">' + BELL + '</g><g transform="translate(15 47) rotate(-20)">' + BELL + '</g>' +
-      '<path d="M0 20C-12 4-34 4-32 18-30 32-10 30 0 20 12 4 34 4 32 18 30 32 10 30 0 20ZM-2 22-16 46-8 44-4 50 2 24ZM2 22 16 46 8 44 4 50-2 24Z" fill="#D8333F"/><circle cy="20" r="6" fill="#A3212B"/></svg>';
-  }
-  function wheelLights() {
-    var h = '<svg class="lw-lights" viewBox="0 0 900 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">', cols = ["#FF6B6B", "#FFD35C", "#6BE3A4", "#7CC4FF"];
-    for (var k = 0; k < 6; k++) h += '<path d="M' + k * 150 + ' 6Q' + (k * 150 + 75) + ' 66 ' + (k + 1) * 150 + ' 6" fill="none" stroke="#2F7D5B" stroke-width="5"/>';
-    for (var n = 0; n < 30; n++) {
-      var t = (n % 5 + .5) / 5, x = 150 * (Math.floor(n / 5) + t), y = 6 + 120 * t * (1 - t);
-      h += '<g class="b"><circle cx="' + x + '" cy="' + (y + 11).toFixed(1) + '" r="13" fill="' + cols[n % 4] + '" opacity=".28"/><ellipse cx="' + x + '" cy="' + (y + 11).toFixed(1) + '" rx="5.5" ry="8" fill="' + cols[n % 4] + '"/></g>';
-    }
-    return h + '</svg>';
-  }
-  function wheelBlock(key, b) {
-    var n = b.items.length, a = 360 / n, g = wheelState(key, n), r = Math.PI * a / 360, X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), done = g.seen.length >= n;
-    var sect = ["#B3262E", "#F6E9CF", "#1F6048"], shut = ["#F6E9CF", "#B3262E", "#F2B632"], slat = ["#D9C7A2", "#8E1A22", "#B97F14"];
-    var h = '<div class="ls-wheel" data-wheel="' + key + '">' + wheelLights() + wheelBells("l") + wheelBells("r") +
-      '<svg class="lw-drift" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C130 4 250 18 380 36S640 8 760 22 860 34 900 26V64H0Z" fill="#C9DAF5"/><path d="M0 50C160 28 300 34 450 48S720 34 900 46V64H0Z" fill="#fff"/></svg>' +
-      '<div class="lw-disc"><svg class="lw-ptr" viewBox="-30 -26 60 78" aria-hidden="true">' + BELL + '<path d="M-9 28H9L0 48Z" fill="#fff"/></svg>' +
-      '<svg viewBox="-206 -206 412 412" role="img" aria-label="A wheel with ' + n + ' windows, ' + g.seen.length + ' open"><defs><linearGradient id="lwGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE79A"/><stop offset=".5" stop-color="#F2B632"/><stop offset="1" stop-color="#C07C12"/></linearGradient></defs>' +
-      '<circle r="204" fill="url(#lwGold)"/><circle r="187" fill="#7E1620"/>';
-    for (var q = 0; q < 24; q++) h += '<circle cx="' + (195.5 * Math.sin(q * Math.PI / 12)).toFixed(1) + '" cy="' + (195.5 * Math.cos(q * Math.PI / 12)).toFixed(1) + '" r="4" fill="' + (q % 2 ? "#fff" : "#D8333F") + '"/>';
-    h += '<g class="lw-rot" transform="rotate(' + g.rot.toFixed(2) + ')">';
-    b.items.forEach(function (x, j) {
-      var c = j % 3, open = g.seen.indexOf(j) >= 0;
-      h += '<g transform="rotate(' + j * a + ')"><path d="M0 0L-' + X + '-' + Y + 'A184 184 0 0 1 ' + X + '-' + Y + 'Z" fill="' + sect[c] + '"/><g class="lw-win' + (open ? ' open' : '') + '" transform="translate(0 -122)">' +
-        '<path d="M-28 33V-8A28 28 0 0 1 28-8V33Z" fill="#fff"/><path d="M-23 29V-8A23 23 0 0 1 23-8V29Z" fill="' + (open ? "#FFD35C" : shut[c]) + '"/>' +
-        (open ? '<path d="M-23 29-35 35V-10L-23-8ZM23 29 35 35V-10L23-8Z" fill="' + shut[c] + '" stroke="' + slat[c] + '"/><path d="M0-15 5-3 18-3 8 5 12 17 0 10-12 17-8 5-18-3-5-3Z" fill="#fff"/>' :
-          '<path d="M-19-9H-4M4-9H19M-19-1H-4M4-1H19M-19 16H-4M4 16H19M-19 23H-4M4 23H19M0-31V29" stroke="' + slat[c] + '" stroke-width="2.5"/><circle cy="7" r="12.5" fill="#fff"/><text class="lw-num" y="12.5" fill="#43170C" data-a="' + j * a + '" transform="rotate(' + (-(g.rot + j * a)).toFixed(2) + ' 0 7)">' + (j + 1) + '</text>') +
-        '<path d="M-33 34C-33 28-20 31-12 30S8 31 16 29 33 28 33 34V39H-33Z" fill="#fff"/></g></g>';
-    });
-    h += '</g><circle r="34" fill="url(#lwGold)"/><path d="M0-25 6-9 23-8 10 3 15 20 0 10-15 20-10 3-23-8-6-9Z" fill="#fff"/></svg></div>' +
-      '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">↺ Close all the windows</button>' : '<button class="spin" data-lswheel="' + key + '"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
-      (g.cur != null ? '<button class="ghost" data-lswopen="' + key + '">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
-    if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + '</b><p>' + rich(b.items[g.cur]) + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="ghost" data-lswclose="' + key + '">Back to the wheel</button></div>';
-    return h + '</div>';
-  }
-  var SPIN = false;   // колесо крутится: второе нажатие не считается
-  // Послание: ставни закрыты, через миг распахиваются.
-  function wheelReveal(key) {
-    stay();
-    var w = document.querySelector('[data-wheel="' + key + '"]'), c = w && w.querySelector(".lw-show");
-    if (!c) return;
-    c.classList.add("shut"); w.classList.add("ring"); void c.offsetWidth;
-    setTimeout(function () { c.classList.remove("shut"); }, 500);
-    setTimeout(function () { w.classList.remove("ring"); }, 3000);
-  }
-  function wheelSpin(key) {
-    var n = blockOf(key).items.length, a = 360 / n, g = wheelState(key, n), pool = [];
-    for (var j = 0; j < n; j++) if (g.seen.indexOf(j) < 0) pool.push(j);
-    if (SPIN || g.open || !pool.length) return;
-    var win = pool[Math.floor(Math.random() * pool.length)], from = g.rot;
-    // Останавливается не ровно посередине сектора, но и не у границы: спорить, что выпало, не придётся.
-    var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
-    var finish = function () { g.cur = win; g.seen.push(win); g.rot = to % 360; g.open = true; };
-    var w = document.querySelector('[data-wheel="' + key + '"]'), disc = w && w.querySelector(".lw-rot"), ptr = w && w.querySelector(".lw-ptr");
-    // Крутится и при системном «уменьшить движение»: ученица сама нажала Spin, без вращения колеса нет (проверка PR 109).
-    if (!disc || !window.requestAnimationFrame) { finish(); stay(); return; }
-    SPIN = true; w.classList.add("ring"); w.querySelector(".lw-go .spin").disabled = true;
-    var t0 = null, sec = null, kick = 0, nums = w.querySelectorAll(".lw-num");
-    var frame = function (now) {
-      if (t0 == null) t0 = now;
-      var t = Math.min(1, (now - t0) / 6200), rot = from + (to - from) * (1 - Math.pow(1 - t, 3.4)), cell = Math.floor((rot + a / 2) / a);
-      if (cell !== sec) { sec = cell; kick = now; }
-      disc.setAttribute("transform", "rotate(" + rot.toFixed(2) + ")");
-      [].forEach.call(nums, function (x) { x.setAttribute("transform", "rotate(" + (-(rot + +x.getAttribute("data-a"))).toFixed(2) + " 0 7)"); });
-      ptr.style.transform = "rotate(" + (-20 * Math.max(0, 1 - (now - kick) / 160)).toFixed(1) + "deg)";
-      if (t < 1) { requestAnimationFrame(frame); return; }
-      setTimeout(function () {
-        SPIN = false; finish(); save();
-        // Уходили из раздела и вернулись — колесо нарисовано заново: послание открывается на нём (проверка PR 109).
-        if (document.querySelector('[data-wheel="' + key + '"]')) wheelReveal(key);
-      }, 450);
-    };
-    requestAnimationFrame(frame);
-  }
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
   // Перерисовка урока после нажатия — на том же месте. Учитель 26.10: «нажимаю на слово — вся страница едет
   // вниз». Разметка заменяется целиком, и новая картинка раздела, пока не догрузилась (Safari), — без высоты:
@@ -488,7 +385,7 @@
       return h + '</div>';
     }
     var i = Math.min(st.step[l.id] || 0, l.steps.length - 1), s = l.steps[i];
-    if (l.snow || s.festive) h += snow();
+    if (l.snow) h += snow();
     if (i === 0 && l.aims) h += '<div class="ls-box"><h3>Today\'s aims</h3><ul class="ls-ol">' + l.aims.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ul></div>';
     h += '<div class="ls-steps" role="tablist" aria-label="Lesson steps">' + l.steps.map(function (x, j) {
       return '<button class="' + (j === i ? 'on' : j < i ? 'past' : '') + '" data-lsgo="' + l.id + ':' + j + '" role="tab" aria-selected="' + (j === i) + '">' + (j + 1) + ' · ' + esc(x.title) + '</button>';
@@ -606,7 +503,6 @@
         '<button class="bigplay" data-lsspin="' + key + '">🎲 Spin</button><small>' + (rg.seen || []).length + ' / ' + b.items.length + '</small>' +
         (b.seconds ? block(l, i, k + "t", { type: "timer", minutes: b.seconds / 60, label: "Start talking" }) : '') + '</div>';
     }
-    if (b.type === "wheel") return wheelBlock(key, b);
     // Картинки для разговора (учитель 30.11: «warm-up из Pinterest», её мемы): картинка и вопрос к ней, без полей для ответа.
     if (b.type === "pics") return '<div class="ls-pics">' + b.items.map(function (x) { return '<figure><img src="' + esc(x.src) + '" alt="" loading="lazy"><figcaption>💬 ' + rich(x.ask) + '</figcaption></figure>'; }).join("") + '</div>';
     if (b.type === "talk") return (b.title ? '<p class="ls-talkh">' + esc(b.title) + '</p>' : '') + '<ol class="ls-talk"' + (b.start > 1 ? ' start="' + (b.start | 0) + '"' : '') + '>' + b.items.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join("") + '</ol>';
@@ -962,10 +858,6 @@
       stay(); return;
     }
     if (d.lscheck) { game(d.lscheck).checked = true; stay(); return; }
-    if (d.lswheel) { wheelSpin(d.lswheel); return; }
-    if (d.lswclose) { game(d.lswclose).open = false; stay(); return; }
-    if (d.lswopen) { if (SPIN) return; game(d.lswopen).open = true; wheelReveal(d.lswopen); return; }
-    if (d.lswreset) { games[d.lswreset] = {}; stay(); return; }
     if (d.lsspin) {
       // Испорченное сохранение (не массив, чужие номера) не ломает Spin; новая тема — таймер блока с нуля (проверка PR 90).
       var sg = game(d.lsspin), sn = blockOf(d.lsspin).items.length, pool = [];
