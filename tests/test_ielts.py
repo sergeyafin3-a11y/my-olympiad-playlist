@@ -1089,17 +1089,16 @@ class HeadingsLesson(unittest.TestCase):
         self.assertEqual((len(said), len(ideas)), (8, 8))
         for bad in ("transport", "traffic", "cars"):
             self.assertNotIn(bad, " ".join(said + ideas).lower())
+        # Учитель 21.12: цель 6–7 баллов — «на хорошем уверенном уровне», без разнобоя, слова пригодятся и в ЕГЭ.
+        self.assertEqual([y.split(". ", 1)[1] for y in ideas], ["From my point of view, animals shouldn’t be kept in zoos.", "It is essential to protect wild animals.", "Cutting down forests is a growing threat to many species.", "Having a dog has a positive effect on your health.", "Plastic rubbish is harmful to birds.", "A large number of people in my city keep cats.", "The number of bees has declined.", "Dogs are loyal companions. On the other hand, they need a lot of time."])
         d = ielts("i4", 0, expose="window.IELTS")["exposed"]
-        pack = [x["e"].lower() for b in [l for l in d if l["id"] == "i3"][0]["steps"][-1]["blocks"] for x in b.get("items", [])]
-        stems = {"to have a positive effect on": "has a positive effect on", "to be harmful to": "harmful to", "it is essential to": "it is essential to",
-                 "to pose a serious risk": "poses a serious risk", "to decline steadily": "declined steadily"}
-        used = set()
-        for n, (x, y) in enumerate(zip(said, ideas)):
+        pack = " ".join(x["e"] for b in [l for l in d if l["id"] == "i3"][0]["steps"][-1]["blocks"] for x in b.get("items", [])).replace("’", "'").lower()
+        for stem in ("from my point of view", "it is essential to", "a growing threat to", "a positive effect on", "harmful to", "decline", "loyal companion", "on the other hand"):
+            self.assertIn(stem, pack, "фраза из прошлого урока: " + stem)
+        for x in said:
             self.assertIn("**", x, "выделено, что заменить: " + x)
-            found = [e for e in pack if stems.get(e, e).replace("’", "'") in y.lower().replace("’", "'")]
-            self.assertTrue(found, "нет фразы из прошлого урока: " + y)
-            used.update(found)
-        self.assertGreaterEqual(len(used), 8)
+        for heavy in ("considerable", "steadily", "poses", "convinced", "crucial", "lots of"):
+            self.assertNotIn(heavy, " ".join(ideas).lower())
 
     def test_speaking_is_one_topic_through_the_lesson(self):
         w = json.dumps(self.step("Warm-up")["blocks"]).lower()
