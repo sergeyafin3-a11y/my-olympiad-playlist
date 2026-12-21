@@ -1080,6 +1080,27 @@ class HeadingsLesson(unittest.TestCase):
             self.assertNotIn(bad, text, bad)
         self.assertEqual(step["blocks"][0]["title"], "🔁 Say it better", "сразу к делу, без вводной «воды»")
 
+    def test_say_it_better_is_about_last_weeks_animals_with_last_weeks_phrases(self):
+        # Учитель 21.12: «про транспорт мы же в прошлый раз не говорили… вроде про животных… распространённые предложения…
+        # чтобы она перефразировала это на уровень IELTS» новыми фразами из прошлого урока.
+        blocks = self.step("Last week, differently")["blocks"]
+        said = [b for b in blocks if b["type"] == "talk"][0]["items"]
+        ideas = [b for b in blocks if b["type"] == "reveal"][0]["text"].split(" / ")
+        self.assertEqual((len(said), len(ideas)), (8, 8))
+        for bad in ("transport", "traffic", "cars"):
+            self.assertNotIn(bad, " ".join(said + ideas).lower())
+        d = ielts("i4", 0, expose="window.IELTS")["exposed"]
+        pack = [x["e"].lower() for b in [l for l in d if l["id"] == "i3"][0]["steps"][-1]["blocks"] for x in b.get("items", [])]
+        stems = {"to have a positive effect on": "has a positive effect on", "to be harmful to": "harmful to", "it is essential to": "it is essential to",
+                 "to pose a serious risk": "poses a serious risk", "to decline steadily": "declined steadily"}
+        used = set()
+        for n, (x, y) in enumerate(zip(said, ideas)):
+            self.assertIn("**", x, "выделено, что заменить: " + x)
+            found = [e for e in pack if stems.get(e, e).replace("’", "'") in y.lower().replace("’", "'")]
+            self.assertTrue(found, "нет фразы из прошлого урока: " + y)
+            used.update(found)
+        self.assertGreaterEqual(len(used), 8)
+
     def test_speaking_is_one_topic_through_the_lesson(self):
         w = json.dumps(self.step("Warm-up")["blocks"]).lower()
         d = json.dumps(self.step("Discussion")["blocks"]).lower()

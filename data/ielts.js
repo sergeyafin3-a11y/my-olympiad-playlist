@@ -1300,7 +1300,7 @@
               "type": "brief",
               "title": "🔁 Say it better",
               "items": [
-                "Say each sentence again, stronger, with the phrases from last week’s Vocabulary pack (Section 7).",
+                "Say each sentence again at IELTS level: change the **bold** words. Use the phrases from last week’s Vocabulary pack (Section 7).",
                 "Try first — then open the ideas."
               ]
             },
@@ -1308,18 +1308,20 @@
               "type": "talk",
               "title": "Make these sentences stronger.",
               "items": [
-                "“I think public transport is very important.”",
-                "“In my opinion, there are too many cars in big cities.”",
-                "“Traffic is a big problem in my city.”",
-                "“Cars are convenient, but they pollute the air.”",
-                "“A lot of people drive to work every day.”",
-                "“Traffic fumes are bad for your health.”"
+                "“**I think** animals shouldn’t be kept in zoos.”",
+                "“Protecting wild animals is **very important**.”",
+                "“Cutting down forests is **a big problem** for many species.”",
+                "“Having a dog is **good** for your health.”",
+                "“Plastic rubbish is **bad** for birds.”",
+                "“**A lot of** people in my city keep cats.”",
+                "“The number of bees **went down**.”",
+                "“Dogs are **great company**, **but** they need a lot of time.”"
               ]
             },
             {
               "type": "reveal",
               "label": "Some ideas",
-              "text": "1. Public transport plays a crucial role in city life. / 2. From my point of view, there are too many cars in big cities. / 3. Traffic is a major concern in my city. / 4. Cars are convenient. On the other hand, they pollute the air. / 5. A considerable number of people drive to work every day. / 6. Traffic fumes are harmful to your health."
+              "text": "1. As far as I’m concerned, animals shouldn’t be kept in zoos. / 2. It is essential to protect wild animals. / 3. Cutting down forests poses a serious risk to many species. / 4. Having a dog has a positive effect on your health. / 5. Plastic rubbish is harmful to birds. / 6. A considerable number of people in my city keep cats. / 7. The number of bees has declined steadily. / 8. Dogs are loyal companions. On the other hand, they need a lot of time."
             },
             {
               "type": "brief",
