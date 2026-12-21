@@ -738,6 +738,11 @@ class CompletionLesson(unittest.TestCase):
             self.assertNotIn("undefined", html)
 
 
+def without_festive(lessons):
+    """Новогоднее колесо (21.12) стоит после словаря: правила про «последний раздел — словарь» его не считают."""
+    return [dict(l, steps=[s for s in l["steps"] if not s.get("festive")]) for l in lessons]
+
+
 class VocabularyPack(unittest.TestCase):
     """Учитель 9.12: «в конце каждого урока — vocabulary pack: выражения и идиомы по теме, а не I like cats;
     и чтобы каждую фразу можно было добавить в словарик». Вкладка последняя, после домашки: номера домашки не сдвигаются."""
@@ -748,7 +753,7 @@ class VocabularyPack(unittest.TestCase):
     """
 
     def lessons(self):
-        return data2()["lessons"]
+        return without_festive(data2()["lessons"])
 
     def run_pack(self, lesson, events=(), expose=None):
         l = [x for x in self.lessons() if x["id"] == lesson][0]
@@ -843,7 +848,7 @@ class WordPacks(unittest.TestCase):
     FUNCTION = ["IELTS: Opinion phrases", "IELTS: Linking words", "IELTS: Useful synonyms"]
 
     def blocks(self, lesson):
-        l = [x for x in data2()["lessons"] if x["id"] == lesson][0]
+        l = [x for x in without_festive(data2()["lessons"]) if x["id"] == lesson][0]
         return [b for b in l["steps"][-1]["blocks"] if b["type"] == "vocab"]
 
     def test_every_block_belongs_to_a_named_pack(self):
@@ -970,7 +975,7 @@ class HeadingsLesson(unittest.TestCase):
 
     def setUp(self):
         d = ielts("i4", 0, expose="{lessons: window.IELTS, tasks: window.PRACTICE['ielts-4'].all}")["exposed"]
-        self.l = [x for x in d["lessons"] if x["id"] == "i4"][0]
+        self.l = [x for x in without_festive(d["lessons"]) if x["id"] == "i4"][0]
         self.full = self.l
         self.l = dict(self.l, steps=[s for s in self.l["steps"] if not s.get("extra")])
         self.tasks = {t["id"]: t for t in d["tasks"]}
@@ -1200,6 +1205,139 @@ class HeadingsLesson(unittest.TestCase):
             if b["pack"] in ("IELTS: Linking words", "IELTS: Useful synonyms"):
                 for x in b["items"]:
                     self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
+
+
+class NewYearWheel(unittest.TestCase):
+    """Учитель 21.12: «колесо рандома… в конце урока… закрытые окошки… на чём остановится, то и выпадет, красиво… новогоднее оформление,
+    колокольчики»; тексты B1–B2, вперемешку пожелания и предсказания на 2027; «без звука»; «в конце просто самым», грамматику не трогать."""
+    PAGE = "window.App.routes.ielts(['ielts', 'i4'])"
+
+    def setUp(self):
+        self.lessons = ielts("i4", 0, expose="window.IELTS")["exposed"]
+        self.l = [x for x in self.lessons if x["id"] == "i4"][0]
+        self.i = len(self.l["steps"]) - 1
+        self.s = self.l["steps"][self.i]
+        self.k = [j for j, b in enumerate(self.s["blocks"]) if b["type"] == "wheel"][0]
+        self.items = self.s["blocks"][self.k]["items"]
+        self.key = "i4:%d:%d" % (self.i, self.k)
+
+    def page(self, events=(), extra=None):
+        return ielts("i4", self.i, events=list(events), expose=extra or self.PAGE)["exposed"]
+
+    def spin(self, n):
+        # «Spin» и «к колесу» по очереди: пока открыто послание, колесо под ним не крутят.
+        return ([["click", "lswheel", self.key], ["click", "lswclose", self.key]] * n)[:-1]
+
+    def test_very_last_section_and_the_lesson_is_still_an_hour(self):
+        self.assertTrue(self.s["festive"])
+        self.assertEqual([s["title"] for s in self.l["steps"]][-3:], ["Homework", "Vocabulary pack", self.s["title"]])
+        self.assertTrue(self.s["extra"], "не входит в 60 минут")
+        self.assertEqual(sum(s["minutes"] for s in self.l["steps"] if not s.get("home") and not s.get("extra")), 60)
+        for l in self.lessons:
+            if l["id"] != "i4":
+                self.assertFalse([s for s in l["steps"] if s.get("festive")])
+
+    def test_nine_different_messages_in_simple_english(self):
+        self.assertEqual(len(self.items), 9)
+        self.assertEqual(len(set(self.items)), 9)
+        for t in self.items:
+            self.assertNotRegex(t, "[А-Яа-яЁё]")
+            self.assertLessEqual(len(t.split()), 20, "прочитать с экрана за один вдох: " + t)
+        self.assertGreaterEqual(sum(t.startswith("May ") for t in self.items), 3, "пожелания")
+        self.assertGreaterEqual(sum(" will " in t for t in self.items), 3, "предсказания")
+        self.assertIn("2027", " ".join(self.items))
+
+    def test_windows_are_closed_before_the_first_spin(self):
+        html = self.page()
+        self.assertEqual(html.count('class="lw-win"'), 9)
+        self.assertNotIn("lw-win open", html)
+        self.assertFalse([t for t in self.items if t[:20] in html], "послания не подсмотреть")
+        self.assertIn('data-lswheel="%s"' % self.key, html)
+        self.assertNotRegex(html, "[А-Яа-яЁё]|undefined|NaN")
+        self.assertNotIn("Clear answers", html)
+        self.assertNotIn("0 min", html.split('class="ls-head"')[1][:200])
+
+    def test_spin_opens_one_window_with_its_message(self):
+        for _ in range(3):
+            out = self.page(self.spin(1), "{html: %s, g: JSON.parse(store['olymp-lessons']).games['%s']}" % (self.PAGE, self.key))
+            cur = out["g"]["cur"]
+            self.assertEqual(out["g"]["seen"], [cur])
+            self.assertIn(self.items[cur], out["html"])
+            self.assertEqual(out["html"].count("lw-win open"), 1)
+            # колесо стоит так, что выпавшее окошко — под стрелкой сверху
+            off = (out["g"]["rot"] + cur * 40) % 360
+            self.assertLess(min(off, 360 - off), 16, "стрелка внутри сектора")
+
+    def test_every_window_opens_once_then_all_can_be_closed(self):
+        g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
+        out = self.page(self.spin(9), "{html: %s, g: %s}" % (self.PAGE, g))
+        self.assertEqual(sorted(out["g"]["seen"]), list(range(9)))
+        out = self.page(self.spin(9) + [["click", "lswclose", self.key]], self.PAGE)
+        self.assertNotIn("data-lswheel=", out, "все открыты — крутить нечего")
+        self.assertIn("data-lswreset=", out)
+        out = self.page(self.spin(9) + [["click", "lswclose", self.key], ["click", "lswreset", self.key]], self.PAGE)
+        self.assertNotIn("lw-win open", out)
+        self.assertIn("data-lswheel=", out)
+
+    def test_broken_saved_state_does_not_break_the_wheel(self):
+        for bad in ({"seen": "x", "cur": 99, "rot": "y", "open": True}, {"seen": [1, 1, 50, None], "cur": 1, "rot": 5}):
+            out = ielts("i4", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: bad}}, expose=self.PAGE)["exposed"]
+            self.assertNotRegex(out, "undefined|NaN")
+            self.assertEqual(out.count("lw-win"), 9)
+
+    # Проверка PR 109. Здесь колесо крутится по-настоящему: кадры и таймеры — по очереди вручную.
+    def animated(self, calm=False, leave=False):
+        pre = """
+          var frames = [], timers = [];
+          window.requestAnimationFrame = function(f){ frames.push(f); };
+          var setTimeout = function(f){ timers.push(f); };
+          window.matchMedia = function(){ return {matches: CALM}; };
+          function node(){ var n = {isConnected: true, shut: 0, classList: {add: function(c){ if (c === "shut") n.shut++; }, remove: function(){}}, style: {}, setAttribute: function(){},
+              querySelectorAll: function(){ return []; }}; var kids = {}; n.querySelector = function(q){ return kids[q] || (kids[q] = node()); }; return n; }
+          var shown = node();
+          document.querySelector = function(q){ return q.indexOf("[data-wheel=") === 0 ? shown : null; };
+        """.replace("CALM", "true" if calm else "false")
+        leave_js = "var old = shown; old.isConnected = false; shown = node();" if leave else "var old = shown;"
+        expose = """(function(){ var spinning = frames.length, drawn = %s; %s var t = 0;
+            while (frames.length) { t += 7000; frames.shift()(t); } while (timers.length) timers.shift()();
+            return {spinning: spinning, drawn: drawn, shut: shown.querySelector(".lw-show").shut, g: JSON.parse(store['olymp-lessons']).games['%s'], after: %s}; })()""" % (self.PAGE, leave_js, self.key, self.PAGE)
+        return render_step("i4", self.i, pre=IELTS_SRC + pre, init={"i1rev": 3, "i2rev": 3}, events=[["click", "lswheel", self.key]], expose=expose)["exposed"]
+
+    def test_leaving_the_section_mid_spin_still_shows_the_message(self):
+        out = self.animated(leave=True)
+        self.assertRegex(out["drawn"], r'class="spin" data-lswheel="[^"]+" disabled', "пока крутится, кнопка заблокирована и после перерисовки")
+        self.assertEqual(out["shut"], 1, "послание открывается на заново нарисованном колесе")
+        self.assertTrue(out["g"]["open"])
+        self.assertIn("lw-show", out["after"])
+
+    def test_wheel_spins_even_with_reduced_motion(self):
+        out = self.animated(calm=True)
+        self.assertTrue(out["spinning"], "учитель: «покрутили колесо» — крутится и при «уменьшить движение»")
+        self.assertEqual(out["shut"], 1)
+
+    def test_angle_is_right_after_every_spin(self):
+        g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
+        for n in (2, 5, 9):
+            st = self.page(self.spin(n), g)
+            off = (st["rot"] + st["cur"] * 40) % 360
+            self.assertLess(min(off, 360 - off), 16, n)
+
+    def test_a_number_instead_of_saved_state_does_not_crash(self):
+        for bad in (5, "x", [1]):
+            out = ielts("i4", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: bad}}, expose=self.PAGE)["exposed"]
+            self.assertEqual(out.count("lw-win"), 9, bad)
+
+    def test_new_year_look_only_here_and_no_sound(self):
+        html = self.page()
+        self.assertEqual(html.count('class="ls-snow"'), 1)
+        self.assertIn("lw-bell", html)
+        self.assertIn("lw-lights", html)
+        for i in range(self.i):
+            other = ielts("i4", i, expose=self.PAGE)["exposed"]
+            self.assertNotIn("ls-snow", other)
+            self.assertNotIn("lw-", other)
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertNotIn("AudioContext", src, "учитель: без звука")
 
 
 if __name__ == "__main__":
