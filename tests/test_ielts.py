@@ -1285,6 +1285,48 @@ class NewYearWheel(unittest.TestCase):
             self.assertNotRegex(out, "undefined|NaN")
             self.assertEqual(out.count("lw-win"), 9)
 
+    # Проверка PR 109. Здесь колесо крутится по-настоящему: кадры и таймеры — по очереди вручную.
+    def animated(self, calm=False, leave=False):
+        pre = """
+          var frames = [], timers = [];
+          window.requestAnimationFrame = function(f){ frames.push(f); };
+          var setTimeout = function(f){ timers.push(f); };
+          window.matchMedia = function(){ return {matches: CALM}; };
+          function node(){ var n = {isConnected: true, shut: 0, classList: {add: function(c){ if (c === "shut") n.shut++; }, remove: function(){}}, style: {}, setAttribute: function(){},
+              querySelectorAll: function(){ return []; }}; var kids = {}; n.querySelector = function(q){ return kids[q] || (kids[q] = node()); }; return n; }
+          var shown = node();
+          document.querySelector = function(q){ return q.indexOf("[data-wheel=") === 0 ? shown : null; };
+        """.replace("CALM", "true" if calm else "false")
+        leave_js = "var old = shown; old.isConnected = false; shown = node();" if leave else "var old = shown;"
+        expose = """(function(){ var spinning = frames.length, drawn = %s; %s var t = 0;
+            while (frames.length) { t += 7000; frames.shift()(t); } while (timers.length) timers.shift()();
+            return {spinning: spinning, drawn: drawn, shut: shown.querySelector(".lw-show").shut, g: JSON.parse(store['olymp-lessons']).games['%s'], after: %s}; })()""" % (self.PAGE, leave_js, self.key, self.PAGE)
+        return render_step("i4", self.i, pre=IELTS_SRC + pre, init={"i1rev": 3, "i2rev": 3}, events=[["click", "lswheel", self.key]], expose=expose)["exposed"]
+
+    def test_leaving_the_section_mid_spin_still_shows_the_message(self):
+        out = self.animated(leave=True)
+        self.assertRegex(out["drawn"], r'class="spin" data-lswheel="[^"]+" disabled', "пока крутится, кнопка заблокирована и после перерисовки")
+        self.assertEqual(out["shut"], 1, "послание открывается на заново нарисованном колесе")
+        self.assertTrue(out["g"]["open"])
+        self.assertIn("lw-show", out["after"])
+
+    def test_wheel_spins_even_with_reduced_motion(self):
+        out = self.animated(calm=True)
+        self.assertTrue(out["spinning"], "учитель: «покрутили колесо» — крутится и при «уменьшить движение»")
+        self.assertEqual(out["shut"], 1)
+
+    def test_angle_is_right_after_every_spin(self):
+        g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
+        for n in (2, 5, 9):
+            st = self.page(self.spin(n), g)
+            off = (st["rot"] + st["cur"] * 40) % 360
+            self.assertLess(min(off, 360 - off), 16, n)
+
+    def test_a_number_instead_of_saved_state_does_not_crash(self):
+        for bad in (5, "x", [1]):
+            out = ielts("i4", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: bad}}, expose=self.PAGE)["exposed"]
+            self.assertEqual(out.count("lw-win"), 9, bad)
+
     def test_new_year_look_only_here_and_no_sound(self):
         html = self.page()
         self.assertEqual(html.count('class="ls-snow"'), 1)
@@ -1296,7 +1338,6 @@ class NewYearWheel(unittest.TestCase):
             self.assertNotIn("lw-", other)
         src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
         self.assertNotIn("AudioContext", src, "учитель: без звука")
-        self.assertRegex(src, r"prefers-reduced-motion")
 
 
 if __name__ == "__main__":

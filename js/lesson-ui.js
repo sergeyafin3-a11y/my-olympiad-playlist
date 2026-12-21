@@ -320,9 +320,11 @@
   // Колесо с закрытыми окошками. В памяти: rot — угол, seen — открытые окошки, cur — последнее, open — послание на экране.
   function wheelState(key, n) {
     var g = game(key);
+    if (!g || typeof g !== "object" || Array.isArray(g)) g = games[key] = {};
     g.seen = (Array.isArray(g.seen) ? g.seen : []).filter(function (x, i, a) { return typeof x === "number" && x % 1 === 0 && x >= 0 && x < n && a.indexOf(x) === i; });
     if (g.seen.indexOf(g.cur) < 0) g.cur = null;
     if (typeof g.rot !== "number" || !isFinite(g.rot)) g.rot = 0;
+    g.rot %= 360;
     g.open = !!g.open && g.cur != null;
     return g;
   }
@@ -359,7 +361,7 @@
         '<path d="M-33 34C-33 28-20 31-12 30S8 31 16 29 33 28 33 34V39H-33Z" fill="#fff"/></g></g>';
     });
     h += '</g><circle r="34" fill="url(#lwGold)"/><path d="M0-25 6-9 23-8 10 3 15 20 0 10-15 20-10 3-23-8-6-9Z" fill="#fff"/></svg></div>' +
-      '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">↺ Close all the windows</button>' : '<button class="spin" data-lswheel="' + key + '">Spin the wheel</button>') +
+      '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">↺ Close all the windows</button>' : '<button class="spin" data-lswheel="' + key + '"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
       (g.cur != null ? '<button class="ghost" data-lswopen="' + key + '">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
     if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + '</b><p>' + rich(b.items[g.cur]) + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="ghost" data-lswclose="' + key + '">Back to the wheel</button></div>';
     return h + '</div>';
@@ -383,8 +385,8 @@
     var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
     var finish = function () { g.cur = win; g.seen.push(win); g.rot = to % 360; g.open = true; };
     var w = document.querySelector('[data-wheel="' + key + '"]'), disc = w && w.querySelector(".lw-rot"), ptr = w && w.querySelector(".lw-ptr");
-    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!disc || !window.requestAnimationFrame || calm) { finish(); stay(); return; }
+    // Крутится и при системном «уменьшить движение»: ученица сама нажала Spin, без вращения колеса нет (проверка PR 109).
+    if (!disc || !window.requestAnimationFrame) { finish(); stay(); return; }
     SPIN = true; w.classList.add("ring"); w.querySelector(".lw-go .spin").disabled = true;
     var t0 = null, sec = null, kick = 0, nums = w.querySelectorAll(".lw-num");
     var frame = function (now) {
@@ -397,7 +399,8 @@
       if (t < 1) { requestAnimationFrame(frame); return; }
       setTimeout(function () {
         SPIN = false; finish(); save();
-        if (w.isConnected) wheelReveal(key);   // ушли в другой раздел — послание ждёт в колесе
+        // Уходили из раздела и вернулись — колесо нарисовано заново: послание открывается на нём (проверка PR 109).
+        if (document.querySelector('[data-wheel="' + key + '"]')) wheelReveal(key);
       }, 450);
     };
     requestAnimationFrame(frame);
