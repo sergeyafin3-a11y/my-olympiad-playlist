@@ -96,6 +96,11 @@ class IeltsTopics(unittest.TestCase):
               if (it.opts.filter(function(o, k, a){ return a.indexOf(o) === k; }).length !== it.opts.length) bad.push(t.id + "#" + (i + 1)); pos[it.a]++; }); });
           return {bad: bad, pos: pos};""")
         self.assertEqual(r["bad"], [])
+        total = sum(r["pos"])
+        self.assertGreater(total, 50)
+        for k in range(4):
+            self.assertGreaterEqual(r["pos"][k], total * 0.15, "правильный ответ не должен чаще всего стоять на одном месте: %s" % r["pos"])
+            self.assertLessEqual(r["pos"][k], total * 0.40, "правильный ответ не должен чаще всего стоять на одном месте: %s" % r["pos"])
 
     def test_no_olympiad_left_in_lexis(self):
         import re
