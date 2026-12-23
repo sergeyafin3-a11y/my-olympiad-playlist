@@ -1956,7 +1956,7 @@
               "type": "brief",
               "title": "🎲 Spin and talk",
               "items": [
-                "Spin, say one true sentence with the word, then spin again, as many times as the time allows."
+                "Spin a card and answer the question. Use the word in your answer! Then spin again, as many times as the time allows."
               ]
             },
             {
@@ -1994,7 +1994,7 @@
               "title": "Starters",
               "items": [
                 "I **once** … / I **have never** … / I **can** …",
-                "**Last year** I … / **This year** I … for the first time.",
+                "**Last year** I … / **This year** I (visited / tried / learned) … for the first time.",
                 "My **favourite** … is … / I am **afraid of** …"
               ]
             },
@@ -2062,7 +2062,7 @@
                 "**The best song, video or show** — Why is it so good?",
                 "**The best place you visited** — What was special about it?",
                 "**The best gift you gave or got** — Tell the story.",
-                "**The person you are thankful to** — Why?"
+                "**The person you are grateful to** — Why?"
               ]
             }
           ]
@@ -2076,8 +2076,8 @@
               "type": "brief",
               "title": "🙊 Don’t say the word!",
               "items": [
-                "Spin a card. Explain the word without saying it, and without the three forbidden words.",
-                "Your partner guesses. Fastest guess wins a point!"
+                "Spin a card. Only the person who explains looks at the card: the other player must not see it!",
+                "Explain the word without saying it, and without the three forbidden words. Your partner guesses. Fastest guess wins a point!"
               ]
             },
             {
@@ -2086,13 +2086,13 @@
               "items": [
                 "**a present** — don’t say: gift, wrap, box",
                 "**fireworks** — don’t say: sky, bang, night",
-                "**a snowman** — don’t say: snow, carrot, hat",
+                "**a snowman** — don’t say: cold, carrot, hat",
                 "**a countdown** — don’t say: numbers, ten, midnight",
                 "**hot chocolate** — don’t say: drink, cocoa, sweet",
                 "**a Christmas jumper** — don’t say: sweater, wear, warm",
                 "**a candle** — don’t say: fire, light, wax",
-                "**a New Year’s resolution** — don’t say: promise, year, change",
-                "**a gingerbread man** — don’t say: biscuit, cookie, ginger",
+                "**a New Year’s resolution** — don’t say: promise, January, goal",
+                "**a gingerbread man** — don’t say: biscuit, cookie, sweet",
                 "**a sleigh** — don’t say: Santa, snow, horse"
               ]
             }
@@ -2144,11 +2144,11 @@
               "items": [
                 {
                   "src": "media/memes/u03-tree-presents.jpg",
-                  "ask": "Would you rather spend New Year in a cosy evening at home like this, or at a big noisy party?"
+                  "ask": "Would you rather have a cosy evening at home like this on New Year’s Eve, or go to a big noisy party?"
                 },
                 {
                   "src": "media/memes/u04-festive-table.jpg",
-                  "ask": "Would you rather cook a dinner like this for ten guests, or just eat it without doing anything (but wash up for ever)?"
+                  "ask": "Would you rather cook a dinner like this for ten guests, or have someone else cook it and then wash up for ever?"
                 },
                 {
                   "src": "media/memes/u05-fireworks.jpg",
@@ -2439,7 +2439,7 @@
                 "In 2027 you will do something so brave that you will tell the story for the rest of your life.",
                 "A trip you have dreamed about for years will finally happen. Your suitcase is already waiting!",
                 "May your English take you somewhere you never expected: a new friend, a big stage or a dream university.",
-                "You will get exactly the IELTS score you wanted, and you will scream with joy. In a good way!",
+                "You will watch a whole film in English without subtitles, understand every joke and laugh at the right moment!",
                 "An animal with four legs will steal your heart and half of your sofa. Start saving snacks!",
                 "One ordinary Tuesday will turn into the best day of the year. Keep your phone charged for the photos!",
                 "You will finish something big that you started in 2026, and everyone will say: “We knew you could!”",

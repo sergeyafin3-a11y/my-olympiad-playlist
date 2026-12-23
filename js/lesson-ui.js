@@ -375,7 +375,7 @@
       '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">' + (lim < n ? '↺ Spin again from the start' : '↺ Close all the windows') + '</button>' : '<button class="spin" data-lswheel="' + key + '"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
       (g.cur != null ? '<button class="ghost" data-lswopen="' + key + '">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
     if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + '</b><p>' + rich(b.items[g.cur]) + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="ghost" data-lswclose="' + key + '">Back to the wheel</button></div>';
-    if (done && !g.open && lim < n) h += '<div class="lw-sumbox"><h3>🐐 Your ' + lim + ' predictions for 2027</h3><ol>' + g.seen.map(function (j) { return '<li>' + rich(b.items[j]) + '</li>'; }).join("") + '</ol></div>';
+    if (done && !g.open && lim < n) h += '<div class="lw-sumbox"><h3>🐐 Your ' + lim + ' predictions for 2027</h3><ol>' + g.seen.slice(0, lim).map(function (j) { return '<li>' + rich(b.items[j]) + '</li>'; }).join("") + '</ol></div>';
     return h + '</div>';
   }
   var SPIN = false;   // колесо крутится: второе нажатие не считается

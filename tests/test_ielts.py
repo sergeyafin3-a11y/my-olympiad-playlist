@@ -1359,6 +1359,13 @@ class ChristmasLesson(unittest.TestCase):
         self.assertGreaterEqual(len(r["items"]), 10)
         for i in r["items"]:
             self.assertRegex(i, r"^\*\*[^*]+\*\* — don’t say: \w+, \w+, \w+$", i)
+            word = re.match(r"\*\*(?:an? )?([^*]+)\*\*", i).group(1).lower()
+            for banned in re.findall(r"\w+", i.split("don’t say:")[1].lower()):
+                self.assertNotIn(banned, word, "запретное слово входит в само слово: " + i)
+
+    def test_screen_rule_and_conditionals_are_in_the_lesson(self):
+        self.assertIn("must not see it", json.dumps(self.step("Explain without saying"), ensure_ascii=False))
+        self.assertIn("If I had to choose, I would", json.dumps(self.step("Would you rather"), ensure_ascii=False))
 
     def test_emoji_stories_are_three_emojis_each(self):
         r = self.roulette("Emoji stories")
@@ -1387,6 +1394,8 @@ class ChristmasLesson(unittest.TestCase):
             self.assertIn(p.split("/")[-1], credits, "источник фото записан")
         pics = [b for s in self.steps for b in s["blocks"] if b["type"] == "pics"][0]["items"]
         self.assertFalse(set(s["image"] for s in self.steps if s.get("image")) & {x["src"] for x in pics}, "та же картинка сверху и в карточке")
+        inside = mine[1:]  # обложка совпадает с картинкой разминки — так и задумано
+        self.assertEqual(len(inside), len(set(inside)), "внутри урока нет двух одинаковых картинок")
 
     def test_last_week_words_come_back_as_a_game(self):
         r = self.roulette("Last week’s words")
@@ -1470,10 +1479,10 @@ class NewYearWheel(unittest.TestCase):
     def test_messages_are_for_varya_not_random(self):
         # Учитель 23.12: «не просто рандомные предсказания, а то, что она реально любит»; художку она уже закончила, олимпиада — не вспоминаем.
         text = " ".join(self.items).lower()
-        for theme in ("ielts", "english", "animal", "trip", "goat", "snacks", "story"):
+        for theme in ("subtitles", "english", "animal", "trip", "goat", "snacks", "story"):
             self.assertIn(theme, text, theme)
-        for bad in ("olympiad", "drawing", "painting", "art school"):
-            self.assertNotIn(bad, text)
+        for bad in ("olympiad", "drawing", "painting", "art school", "ielts", "score", "exam"):
+            self.assertNotIn(bad, text, "урок без экзамена: послания не обещают баллов")
 
     def test_wheel_gives_three_predictions_and_a_goat_is_drawn(self):
         block = self.s["blocks"][self.k]
@@ -1523,6 +1532,12 @@ class NewYearWheel(unittest.TestCase):
         self.assertNotIn("lw-win open", again)
         self.assertNotIn("Your 3 predictions", again)
         self.assertIn("data-lswheel=", again)
+
+    def test_old_save_with_more_than_three_windows_shows_only_three(self):
+        old = {"seen": [0, 1, 2, 3, 4], "cur": 4, "rot": 10, "open": False}
+        out = ielts("i5", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: old}}, expose=self.PAGE)["exposed"]
+        self.assertIn("Your 3 predictions for 2027", out)
+        self.assertEqual(out.split("lw-sumbox")[1].count("<li>"), 3, "в списке ровно три послания")
 
     def test_broken_saved_state_does_not_break_the_wheel(self):
         for bad in ({"seen": "x", "cur": 99, "rot": "y", "open": True}, {"seen": [1, 1, 50, None], "cur": 1, "rot": 5}):
