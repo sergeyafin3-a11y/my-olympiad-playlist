@@ -11,7 +11,7 @@
     { min: 750, name: "Fluent", emoji: "🌊" },
     { min: 1200, name: "Lexicon Legend", emoji: "👑" }
   ];
-  var DAY_POINTS = 5, LEARNED_LEVEL = 3, TOPIC_MAX = 10, WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var DAY_POINTS = 5, LEARNED_LEVEL = 3, TOPIC_MAX = 10, WORDS_CAP = 50, WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   function num(x) { x = +x; return isFinite(x) && x > 0 ? x : 0; }
 
@@ -52,12 +52,23 @@
       { id: "ielts", label: "IELTS lessons", icon: "🗣️", points: ielts, note: "right answers in the lesson tasks" },
       { id: "lexis", label: "Lexis", icon: "🔥", points: sumBest(inp.lexis), note: "your best score in each topic" },
       { id: "grammar", label: "Grammar", icon: "📐", points: sumBest(inp.grammar), note: "your best score in each topic" },
-      { id: "words", label: "Words", icon: "💗", points: words.length + 2 * learned, note: "1 for each word, +2 when you know it" }
+      { id: "words", label: "Words", icon: "💗", points: Math.min(words.length, WORDS_CAP) + 2 * Math.min(learned, WORDS_CAP), note: "1 for each word, +2 when you know it (up to 50 words)" }
     ];
     var bonus = days * DAY_POINTS, total = bonus;
     areas.forEach(function (a) { total += a.points; });
     return { areas: areas, bonus: bonus, total: total, days: days, words: words.length, learned: learned };
   }
 
-  window.Results = { LEVELS: LEVELS, DAY_POINTS: DAY_POINTS, level: level, week: week, compute: compute };
+  // Очки не уменьшаются: стёртый урок, удалённое слово или ошибка в квизе не отнимают заработанное.
+  // prev — прежние рекорды {id: очки}; возвращает новые рекорды и итог по ним.
+  function keepPeaks(prev, c) {
+    prev = prev && typeof prev === "object" && !Array.isArray(prev) ? prev : {};
+    var peaks = {}, total = 0;
+    c.areas.concat([{ id: "bonus", points: c.bonus }]).forEach(function (a) {
+      peaks[a.id] = Math.max(num(prev[a.id]), a.points); total += peaks[a.id];
+    });
+    return { peaks: peaks, total: total };
+  }
+
+  window.Results = { LEVELS: LEVELS, DAY_POINTS: DAY_POINTS, level: level, week: week, compute: compute, keepPeaks: keepPeaks };
 })();

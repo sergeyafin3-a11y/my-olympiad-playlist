@@ -136,6 +136,37 @@ class Screen(unittest.TestCase):
         self.assertNotIn("NaN", html)
 
 
+class Rules(unittest.TestCase):
+    def test_points_never_go_down(self):
+        r = run_js("""
+          var a = R.compute({ielts: {got: 30}, lexis: {a: 8}, words: [{level: 3}, {level: 3}], days: ["2026-12-23"]});
+          var k1 = R.keepPeaks({}, a);
+          var b = R.compute({ielts: {got: 0}, lexis: {a: 5}, words: [], days: ["2026-12-23"]});  // урок стёрт, слова удалены
+          var k2 = R.keepPeaks(k1.peaks, b);
+          return [k1.total, k2.total, k2.peaks.ielts, k2.peaks.words, k2.peaks.lexis];""")
+        self.assertEqual(r[0], 30 + 8 + 6 + 5)
+        self.assertEqual(r[1], r[0], "очки не упали")
+        self.assertEqual(r[2:], [30, 6, 8])
+
+    def test_junk_words_cannot_farm_points(self):
+        r = run_js("""var w = []; for (var i = 0; i < 500; i++) w.push({level: 5}); return R.compute({words: w}).areas[3].points;""")
+        self.assertEqual(r, 50 + 2 * 50)
+
+    def test_broken_saved_peaks_are_ignored(self):
+        r = run_js("""var c = R.compute({ielts: {got: 3}}); return [R.keepPeaks("x", c).total, R.keepPeaks({ielts: "q", lexis: -4}, c).total, R.keepPeaks([1], c).total];""")
+        self.assertEqual(r, [3, 3, 3])
+
+    def test_only_existing_topics_count_on_the_screen(self):
+        src = (ROOT / "js" / "results-ui.js").read_text(encoding="utf-8")
+        self.assertIn("window.LEXIS", src)
+        self.assertIn("window.GRAMMAR", src)
+
+    def test_lesson_check_buttons_count_for_the_streak(self):
+        src = (ROOT / "js" / "streak-ui.js").read_text(encoding="utf-8")
+        for k in ("lscheck", "lscheckall", "lstry", "lspcheck", "tfcheck"):
+            self.assertIn('"%s"' % k, src, k)
+
+
 class Page(unittest.TestCase):
     def test_results_page_is_loaded_and_old_olympiad_page_is_gone(self):
         for f in ("js/results.js", "js/results-ui.js"):
