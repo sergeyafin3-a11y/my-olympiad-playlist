@@ -20,6 +20,7 @@
 
   var css = document.createElement("style");
   css.textContent = [
+    ".ls-streakrow .streak{margin:10px 0 0}",
     ".streak{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0 8px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;vertical-align:middle}",
     ".streak.on{background:linear-gradient(135deg,#FF8A00,#FF3D6E);color:#1A0A00}",
     ".streak.off{background:var(--card);border:1px solid var(--line);color:var(--mute)}",
@@ -43,14 +44,14 @@
   ].join("\n");
   document.head.appendChild(css);
 
-  // Огонёк на главной: сделано сегодня — горит; ещё нет — серый и напоминает, что делать.
-  A.homeTop.push(function () {
+  // Огонёк над списком уроков IELTS: сделано сегодня — горит; ещё нет — серый и напоминает, что делать.
+  A.streakBadge = function () {
     S = load();
     var t = today(), n = K.current(S, t), done = S.days.indexOf(t) >= 0;
     if (done) return '<span class="streak on" title="Day streak"><span class="fl">🔥</span>' + n + (n === 1 ? ' day' : ' days') + ' in a row</span>';
-    if (n > 0) return '<span class="streak off"><span class="fl">🔥</span>' + n + ' <small>· check one task today to keep it</small></span>';
-    return '<span class="streak off"><span class="fl">🔥</span><small>Check one task today to start a streak</small></span>';
-  });
+    if (n > 0) return '<span class="streak off"><span class="fl">🔥</span>' + n + ' <small>· do one task today to keep it</small></span>';
+    return '<span class="streak off"><span class="fl">🔥</span><small>Do one task today to start a streak</small></span>';
+  };
 
   function toast(text) {
     var el = document.createElement("div"); el.className = "stoast"; el.setAttribute("role", "status"); el.textContent = text;
@@ -82,14 +83,14 @@
     S = r.state; save();
     if (r.milestone) celebrate(r.milestone, r.count);
     else toast("🔥 Day " + r.count + "!");
-    if (location.hash === "" || location.hash === "#/") A.keepScroll(A.render);
+    if (/^(#\/?|#\/ielts|#\/results)$/.test(location.hash)) A.keepScroll(A.render);
   }
 
   // Игры со словами зовут это сами: у них свои кнопки, которых нет в списке ниже.
   A.markActivity = markActivity;
 
-  // Действия, которые засчитывают день: проверка задания в экзамене, грамматике, лексике и занятия словами.
-  var COUNTS = ["check", "gcheck", "lcheck", "wgrade", "wcheck", "wpick"];
+  // Действия, которые засчитывают день: проверка заданий урока, грамматики и лексики, игры урока и занятия словами.
+  var COUNTS = ["gcheck", "lcheck", "wgrade", "wcheck", "wpick", "lscheck", "lscheckall", "lstry", "lspcheck", "tfcheck", "lsspin", "lsvadd", "lsvall", "lswheel"];
   document.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var hit = COUNTS.some(function (k) { return b.dataset[k] != null; }); if (!hit) return;

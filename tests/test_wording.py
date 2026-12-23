@@ -31,16 +31,9 @@ class Wording(unittest.TestCase):
 
     def test_every_tab_explains_itself(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        # Results — подсказка, задания (в т.ч. Writing и Speaking) — карточка «Как решать»
-        self.assertGreaterEqual(html.count('class="howto"'), 1)
-        self.assertIn('class="how"', html)
-        for name in ["lexis-ui.js", "grammar-ui.js", "vocab-ui.js"]:
+        # у каждой вкладки внизу — короткая подсказка; у IELTS она в самом списке уроков
+        for name in ["lexis-ui.js", "grammar-ui.js", "vocab-ui.js", "results-ui.js"]:
             self.assertIn('class="howto"', (ROOT / "js" / name).read_text(encoding="utf-8"), name)
-
-    def test_task_shows_steps(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="steps"', html)
-
 
 class Name(unittest.TestCase):
     def test_app_is_called_lexicon_legend(self):

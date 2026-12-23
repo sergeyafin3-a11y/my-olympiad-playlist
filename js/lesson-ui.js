@@ -433,6 +433,16 @@
     b.items.forEach(function (num, n) { if (miniOk(mi, miniItem(mi, num), miniVal(mi, key, n))) got++; });
     return { got: got, first: g.first, max: b.items.length, checked: !!g.checked };
   }
+  // Очки для вкладки Results: верные ответы в проверенных заданиях всех уроков (где две попытки — только с первой).
+  A.ieltsPoints = function () {
+    var got = 0, max = 0, done = 0;
+    LS.forEach(function (l) { (l.steps || []).forEach(function (s, i) { s.blocks.forEach(function (b, k) {
+      if (b.type !== "minitask") return;
+      var ms = miniScore(l, i, k, b); max += ms.max;
+      if (ms.checked) { got += s.tries ? ms.first || 0 : ms.got; done++; }
+    }); }); });
+    return { got: got, max: max, done: done };
+  };
   function miniItem(mi, num) { return mi.items.filter(function (x) { return x.n === num; })[0]; }
   function miniVal(mi, key, n) { return (mi.type === "choice" ? (game(key).pick || {})[n] : game(key + ":" + n).v) || ""; }
   function miniOk(mi, it, v) { return mi.type === "choice" ? v === it.a[0] : matches(it, v); }
@@ -460,6 +470,7 @@
   function list(course) {
     var ls = LS.filter(function (l) { return courseOf(l) === course; }), cur = current(ls), t = today();
     var h = '<div style="--c:' + COLOR + '"><div class="tabtop"></div><div class="album"><span class="sq" aria-hidden="true">🗣️</span><div><span class="eyebrow" style="color:#DADADA">Speaking practice</span><h1>IELTS</h1><p>' + ls.length + (ls.length === 1 ? ' topic' : ' topics') + ' · 60 minutes each</p></div></div>';
+    h += A.streakBadge ? '<div class="ls-streakrow">' + A.streakBadge() + '</div>' : '';
     ls.forEach(function (l) {
       var dp = dateParts(l.date), isCur = l === cur, past = l.date < t && !isCur;
       var badge = isCur ? '<span class="ls-badge now">' + (l.date === t ? 'Today' : 'Next') + '</span>' : past ? '<span class="ls-badge done">✓ done</span>' : '<span class="ls-badge soon">soon</span>';
