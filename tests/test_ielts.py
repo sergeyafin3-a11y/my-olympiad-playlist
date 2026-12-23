@@ -752,17 +752,20 @@ class VocabularyPack(unittest.TestCase):
 
     def run_pack(self, lesson, events=(), expose=None):
         l = [x for x in self.lessons() if x["id"] == lesson][0]
-        i = len(l["steps"]) - 1
+        i = [j for j, s in enumerate(l["steps"]) if s["title"] == "Vocabulary pack"][0]
         out = render_step(lesson, i, pre=IELTS_SRC + self.STUB, init={"i1rev": 3, "i2rev": 3}, events=list(events),
                           expose=expose or "window.App.routes.ielts(['ielts', '%s'])" % lesson)
         return i, out["exposed"]
 
     def test_every_ielts_lesson_ends_with_a_pack(self):
         for l in self.lessons():
-            last = l["steps"][-1]
-            self.assertEqual(last["title"], "Vocabulary pack", l["id"])
+            k = [j for j, s in enumerate(l["steps"]) if s["title"] == "Vocabulary pack"][0]
+            last = l["steps"][k]
+            # после пака может стоять только новогоднее колесо (урок 28.12)
+            self.assertTrue(all(s.get("festive") for s in l["steps"][k + 1:]), l["id"])
             self.assertTrue(last.get("extra"), "не входит в 60 минут урока")
-            self.assertTrue(l["steps"][-2].get("home"), "домашка на прежнем месте")
+            if l["id"] != "i5":
+                self.assertTrue(l["steps"][k - 1].get("home"), "домашка на прежнем месте")
             items = [x for b in last["blocks"] if b["type"] == "vocab" for x in b["items"]]
             self.assertGreaterEqual(len(items), 18, l["id"])
             self.assertEqual(len({x["e"].lower() for x in items}), len(items), "без повторов")
@@ -778,7 +781,7 @@ class VocabularyPack(unittest.TestCase):
             i, html = self.run_pack(l["id"])
             self.assertNotRegex(html, "[А-Яа-яЁё]")
             self.assertNotIn("undefined", html)
-            n = sum(len(b["items"]) for b in l["steps"][-1]["blocks"] if b["type"] == "vocab")
+            n = sum(len(b["items"]) for b in [s for s in l["steps"] if s["title"] == "Vocabulary pack"][0]["blocks"] if b["type"] == "vocab")
             self.assertEqual(html.count("data-lsvadd="), n)
             self.assertNotIn("Clear answers", html)
             self.assertNotIn("0 min", html.split('class="ls-head"')[1][:200])
@@ -844,7 +847,7 @@ class WordPacks(unittest.TestCase):
 
     def blocks(self, lesson):
         l = [x for x in data2()["lessons"] if x["id"] == lesson][0]
-        return [b for b in l["steps"][-1]["blocks"] if b["type"] == "vocab"]
+        return [b for b in [s for s in l["steps"] if s["title"] == "Vocabulary pack"][0]["blocks"] if b["type"] == "vocab"]
 
     def test_every_block_belongs_to_a_named_pack(self):
         names = set()
@@ -1220,6 +1223,251 @@ class HeadingsLesson(unittest.TestCase):
             if b["pack"] in ("IELTS: Linking words", "IELTS: Useful synonyms"):
                 for x in b["items"]:
                     self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
+
+
+class ChristmasLesson(unittest.TestCase):
+    """Урок 28.12: новогодний разговорный урок наравне с остальными IELTS-уроками (учитель 23.12): картинки, игры, conditionals из прошлой недели,
+    лексика B1–B2 для Band 6–6.5, в самом конце колесо. Reading-заданий здесь нет, домашку (Reading-тесты на каникулы) учитель задаёт сама."""
+    TITLES = ["Warm-up", "Last week, differently", "Describe the picture", "Two truths and a lie", "Awards of 2026", "Speaking Part 2 and 3", "Would you rather", "Plans for 2027"]
+
+    def setUp(self):
+        d = ielts("i5", 0, expose="window.IELTS")["exposed"]
+        self.all = d
+        self.full = [x for x in d if x["id"] == "i5"][0]
+        self.steps = [s for s in self.full["steps"] if not s.get("extra")]
+
+    def step(self, title):
+        return [s for s in self.full["steps"] if s["title"] == title][0]
+
+    def test_shape_is_one_hour_without_homework(self):
+        self.assertEqual(self.full["date"], "2026-12-28")
+        self.assertEqual([s["title"] for s in self.steps], self.TITLES)
+        self.assertEqual(sum(s["minutes"] for s in self.steps), 60)
+        self.assertEqual([s["title"] for s in self.full["steps"]][-2:], ["Vocabulary pack", "New Year wheel"])
+        self.assertFalse([s for s in self.full["steps"] if s.get("home")], "домашку (Reading-тесты) задаёт учитель сама")
+        self.assertFalse(self.full.get("snow"), "снег по экрану не идёт; он только внутри колеса")
+        self.assertTrue(self.full["aims"][0].startswith("🎯 Goal:"))
+
+    def test_no_reading_tasks_and_only_speaking_blocks(self):
+        for s in self.steps:
+            for b in s["blocks"]:
+                self.assertIn(b["type"], ("brief", "list", "talk", "speak", "timer", "reveal", "roulette", "pics"), s["title"])
+                self.assertFalse(b.get("task"))
+
+    def test_pictures_are_free_photos_not_repeated(self):
+        mine = [self.full["cover"]] + [s["image"] for s in self.steps if s.get("image")] + [x["src"] for s in self.steps for b in s["blocks"] if b["type"] == "pics" for x in b["items"]]
+        self.assertEqual(len([x for x in mine if "memes/u0" in x]), len(mine), "только бесплатные фото Unsplash")
+        others = [x for l in self.all if l["id"] != "i5" for x in [l.get("cover")] + [s.get("image") for s in l["steps"]]]
+        credits = (ROOT / "media" / "CREDITS.txt").read_text(encoding="utf-8")
+        for p in set(mine):
+            self.assertTrue((ROOT / p).is_file(), p)
+            self.assertNotIn(p, others, "уже было в другом уроке: " + p)
+            self.assertIn(p.split("/")[-1], credits, "источник фото записан")
+        pics = [b for s in self.steps for b in s["blocks"] if b["type"] == "pics"][0]["items"]
+        heroes = [s["image"] for s in self.steps if s.get("image")]
+        self.assertFalse(set(heroes) & {x["src"] for x in pics}, "та же картинка сверху и в карточке")
+        self.assertEqual(len(pics), 3)
+        self.assertEqual(len({x["src"] for x in pics}), 3)
+
+    def test_last_week_recycles_the_homework_words_and_pack(self):
+        step = self.step("Last week, differently")
+        text = json.dumps(step, ensure_ascii=False).lower()
+        for w in ("subsidise", "exacerbate", "contaminate", "diminish", "congestion", "afflicted", "depletion", "surpass"):
+            self.assertIn(w, text, "слово домашки 21.12: " + w)
+        self.assertIn("section 9", text, "пак прошлой недели — раздел 9")
+        # «Say it better» берёт фразы именно из пака 21.12 (i4, Section 9), а не из старых паков
+        i4 = [l for l in self.all if l["id"] == "i4"][0]
+        pack = [s for s in i4["steps"] if s["title"] == "Vocabulary pack"][0]
+        self.assertEqual(i4["steps"].index(pack) + 1, 9)
+        have = {x["e"] for b in pack["blocks"] if b["type"] == "vocab" for x in b["items"]}
+        ideas = [b for b in step["blocks"] if b["type"] == "reveal"][0]["text"].lower()
+        used = [e for e in have if e.lower() in ideas]
+        self.assertGreaterEqual(len(used), 5, "идеи построены на фразах пака 21.12: " + str(used))
+        self.assertEqual(step["blocks"][0]["title"], "🔁 Say it better")
+        for bad in ("octopus", "friend", "is done", "no checking"):
+            self.assertNotIn(bad, text)
+        self.assertNotIn("minitask", [b["type"] for b in step["blocks"]])
+
+    def test_conditionals_come_back_in_speaking(self):
+        text = json.dumps(self.step("Would you rather"), ensure_ascii=False)
+        for must in ("would", "If I had to choose", "If I could"):
+            self.assertIn(must, text)
+        r = [b for b in self.step("Would you rather")["blocks"] if b["type"] == "roulette"][0]
+        self.assertGreaterEqual(len(r["items"]), 8)
+        self.assertTrue(all(i.startswith("Would you rather") for i in r["items"]))
+        self.assertNotIn("mixed", text.lower())
+
+    def test_games_have_enough_content(self):
+        r = [b for b in self.step("Awards of 2026")["blocks"] if b["type"] == "roulette"][0]
+        self.assertGreaterEqual(len(r["items"]), 8)
+        self.assertEqual(len({i for i in r["items"]}), len(r["items"]))
+        self.assertIn("Two truths", self.step("Two truths and a lie")["title"])
+        p2 = [b for b in self.step("Speaking Part 2 and 3")["blocks"] if b["type"] == "speak"][0]
+        self.assertEqual(p2["title"], "Describe a celebration that you enjoyed.")
+        self.assertEqual(len(p2["plan"]), 4)
+
+    def test_every_screen_is_english_except_the_pack_translations(self):
+        for i, s in enumerate(self.full["steps"]):
+            html = ielts("i5", i, expose="window.App.routes.ielts(['ielts', 'i5'])")["exposed"]
+            if s["title"] == "Vocabulary pack":
+                continue
+            self.assertNotRegex(html, "[А-Яа-яЁё]", s["title"])
+            self.assertNotRegex(html, "undefined|NaN", s["title"])
+
+    def test_today_you_can_and_future_phrases(self):
+        text = json.dumps(self.step("Plans for 2027"), ensure_ascii=False)
+        for must in ("Today you can", "looking forward to", "planning to", "Fingers crossed", "conditionals"):
+            self.assertIn(must, text)
+
+    def test_vocabulary_pack_b1_b2_with_strong_and_weak_phrases(self):
+        blocks = [b for b in self.step("Vocabulary pack")["blocks"] if b["type"] == "vocab"]
+        self.assertEqual({b["pack"] for b in blocks}, {"IELTS: Topic phrases", "IELTS: Useful synonyms", "IELTS: Linking words", "IELTS: Idioms"})
+        earlier = " ".join(json.dumps(s, ensure_ascii=False) for l in self.all if l["id"] != "i5" for s in l["steps"])
+        seen = set()
+        for b in blocks:
+            for x in b["items"]:
+                self.assertTrue(x["m"] and x["ex"] and re.search("[а-яё]", x["tr"]), x["e"])
+                self.assertNotRegex(x["e"] + x["m"] + x["ex"], "[А-Яа-яЁё]")
+                self.assertNotIn('"e": "%s"' % x["e"], earlier, "фраза уже была в прошлых паках: " + x["e"])
+                self.assertNotIn(x["e"], seen)
+                seen.add(x["e"])
+                if b["pack"] in ("IELTS: Useful synonyms", "IELTS: Linking words"):
+                    self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
+        self.assertGreaterEqual(len(seen), 20)
+
+
+class NewYearWheel(unittest.TestCase):
+    """Учитель 21.12 (колесо вернулось в рождественский урок 28.12, PR 109/110): «колесо рандома… в конце урока… закрытые окошки… на чём остановится, то и выпадет, красиво… новогоднее оформление,
+    колокольчики»; тексты B1–B2, вперемешку пожелания и предсказания на 2027; «без звука»; «в конце просто самым», грамматику не трогать."""
+    PAGE = "window.App.routes.ielts(['ielts', 'i5'])"
+
+    def setUp(self):
+        self.lessons = ielts("i5", 0, expose="window.IELTS")["exposed"]
+        self.l = [x for x in self.lessons if x["id"] == "i5"][0]
+        self.i = len(self.l["steps"]) - 1
+        self.s = self.l["steps"][self.i]
+        self.k = [j for j, b in enumerate(self.s["blocks"]) if b["type"] == "wheel"][0]
+        self.items = self.s["blocks"][self.k]["items"]
+        self.key = "i5:%d:%d" % (self.i, self.k)
+
+    def page(self, events=(), extra=None):
+        return ielts("i5", self.i, events=list(events), expose=extra or self.PAGE)["exposed"]
+
+    def spin(self, n):
+        # «Spin» и «к колесу» по очереди: пока открыто послание, колесо под ним не крутят.
+        return ([["click", "lswheel", self.key], ["click", "lswclose", self.key]] * n)[:-1]
+
+    def test_very_last_section_and_the_lesson_is_still_an_hour(self):
+        self.assertTrue(self.s["festive"])
+        self.assertEqual([s["title"] for s in self.l["steps"]][-3:], ["Plans for 2027", "Vocabulary pack", self.s["title"]])
+        self.assertTrue(self.s["extra"], "не входит в 60 минут")
+        self.assertEqual(sum(s["minutes"] for s in self.l["steps"] if not s.get("home") and not s.get("extra")), 60)
+        for l in self.lessons:
+            if l["id"] != "i5":
+                self.assertFalse([s for s in l["steps"] if s.get("festive")])
+
+    def test_nine_different_messages_in_simple_english(self):
+        self.assertEqual(len(self.items), 9)
+        self.assertEqual(len(set(self.items)), 9)
+        for t in self.items:
+            self.assertNotRegex(t, "[А-Яа-яЁё]")
+            self.assertLessEqual(len(t.split()), 20, "прочитать с экрана за один вдох: " + t)
+        self.assertGreaterEqual(sum(t.startswith("May ") for t in self.items), 3, "пожелания")
+        self.assertGreaterEqual(sum(" will " in t for t in self.items), 3, "предсказания")
+        self.assertIn("2027", " ".join(self.items))
+
+    def test_windows_are_closed_before_the_first_spin(self):
+        html = self.page()
+        self.assertEqual(html.count('class="lw-win"'), 9)
+        self.assertNotIn("lw-win open", html)
+        self.assertFalse([t for t in self.items if t[:20] in html], "послания не подсмотреть")
+        self.assertIn('data-lswheel="%s"' % self.key, html)
+        self.assertNotRegex(html, "[А-Яа-яЁё]|undefined|NaN")
+        self.assertNotIn("Clear answers", html)
+        self.assertNotIn("0 min", html.split('class="ls-head"')[1][:200])
+
+    def test_spin_opens_one_window_with_its_message(self):
+        for _ in range(3):
+            out = self.page(self.spin(1), "{html: %s, g: JSON.parse(store['olymp-lessons']).games['%s']}" % (self.PAGE, self.key))
+            cur = out["g"]["cur"]
+            self.assertEqual(out["g"]["seen"], [cur])
+            self.assertIn(self.items[cur], out["html"])
+            self.assertEqual(out["html"].count("lw-win open"), 1)
+            # колесо стоит так, что выпавшее окошко — под стрелкой сверху
+            off = (out["g"]["rot"] + cur * 40) % 360
+            self.assertLess(min(off, 360 - off), 16, "стрелка внутри сектора")
+
+    def test_every_window_opens_once_then_all_can_be_closed(self):
+        g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
+        out = self.page(self.spin(9), "{html: %s, g: %s}" % (self.PAGE, g))
+        self.assertEqual(sorted(out["g"]["seen"]), list(range(9)))
+        out = self.page(self.spin(9) + [["click", "lswclose", self.key]], self.PAGE)
+        self.assertNotIn("data-lswheel=", out, "все открыты — крутить нечего")
+        self.assertIn("data-lswreset=", out)
+        out = self.page(self.spin(9) + [["click", "lswclose", self.key], ["click", "lswreset", self.key]], self.PAGE)
+        self.assertNotIn("lw-win open", out)
+        self.assertIn("data-lswheel=", out)
+
+    def test_broken_saved_state_does_not_break_the_wheel(self):
+        for bad in ({"seen": "x", "cur": 99, "rot": "y", "open": True}, {"seen": [1, 1, 50, None], "cur": 1, "rot": 5}):
+            out = ielts("i5", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: bad}}, expose=self.PAGE)["exposed"]
+            self.assertNotRegex(out, "undefined|NaN")
+            self.assertEqual(out.count("lw-win"), 9)
+
+    # Проверка PR 109. Здесь колесо крутится по-настоящему: кадры и таймеры — по очереди вручную.
+    def animated(self, calm=False, leave=False):
+        pre = """
+          var frames = [], timers = [];
+          window.requestAnimationFrame = function(f){ frames.push(f); };
+          var setTimeout = function(f){ timers.push(f); };
+          window.matchMedia = function(){ return {matches: CALM}; };
+          function node(){ var n = {isConnected: true, shut: 0, classList: {add: function(c){ if (c === "shut") n.shut++; }, remove: function(){}}, style: {}, setAttribute: function(){},
+              querySelectorAll: function(){ return []; }}; var kids = {}; n.querySelector = function(q){ return kids[q] || (kids[q] = node()); }; return n; }
+          var shown = node();
+          document.querySelector = function(q){ return q.indexOf("[data-wheel=") === 0 ? shown : null; };
+        """.replace("CALM", "true" if calm else "false")
+        leave_js = "var old = shown; old.isConnected = false; shown = node();" if leave else "var old = shown;"
+        expose = """(function(){ var spinning = frames.length, drawn = %s; %s var t = 0;
+            while (frames.length) { t += 7000; frames.shift()(t); } while (timers.length) timers.shift()();
+            return {spinning: spinning, drawn: drawn, shut: shown.querySelector(".lw-show").shut, g: JSON.parse(store['olymp-lessons']).games['%s'], after: %s}; })()""" % (self.PAGE, leave_js, self.key, self.PAGE)
+        return render_step("i5", self.i, pre=IELTS_SRC + pre, init={"i1rev": 3, "i2rev": 3}, events=[["click", "lswheel", self.key]], expose=expose)["exposed"]
+
+    def test_leaving_the_section_mid_spin_still_shows_the_message(self):
+        out = self.animated(leave=True)
+        self.assertRegex(out["drawn"], r'class="spin" data-lswheel="[^"]+" disabled', "пока крутится, кнопка заблокирована и после перерисовки")
+        self.assertEqual(out["shut"], 1, "послание открывается на заново нарисованном колесе")
+        self.assertTrue(out["g"]["open"])
+        self.assertIn("lw-show", out["after"])
+
+    def test_wheel_spins_even_with_reduced_motion(self):
+        out = self.animated(calm=True)
+        self.assertTrue(out["spinning"], "учитель: «покрутили колесо» — крутится и при «уменьшить движение»")
+        self.assertEqual(out["shut"], 1)
+
+    def test_angle_is_right_after_every_spin(self):
+        g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
+        for n in (2, 5, 9):
+            st = self.page(self.spin(n), g)
+            off = (st["rot"] + st["cur"] * 40) % 360
+            self.assertLess(min(off, 360 - off), 16, n)
+
+    def test_a_number_instead_of_saved_state_does_not_crash(self):
+        for bad in (5, "x", [1]):
+            out = ielts("i5", self.i, init={"i1rev": 3, "i2rev": 3, "games": {self.key: bad}}, expose=self.PAGE)["exposed"]
+            self.assertEqual(out.count("lw-win"), 9, bad)
+
+    def test_new_year_look_only_here_and_no_sound(self):
+        html = self.page()
+        self.assertEqual(html.count('class="ls-snow"'), 1)
+        self.assertIn("lw-bell", html)
+        self.assertIn("lw-lights", html)
+        for i in range(self.i):
+            other = ielts("i5", i, expose=self.PAGE)["exposed"]
+            self.assertNotIn("ls-snow", other)
+            self.assertNotIn("lw-", other)
+        src = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        self.assertNotIn("AudioContext", src, "учитель: без звука")
+
 
 
 if __name__ == "__main__":

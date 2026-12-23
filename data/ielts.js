@@ -1911,6 +1911,559 @@
           ]
         }
       ]
+    },
+    {
+      "id": "i5",
+      "date": "2026-12-28",
+      "title": "Christmas: celebrations and plans",
+      "emoji": "🎄",
+      "cover": "media/memes/u02-christmas-bows.jpg",
+      "aims": [
+        "🎯 Goal: speak about celebrations, your year and your plans — clear opinions, reasons and examples, at a Band 6–6.5 level."
+      ],
+      "steps": [
+        {
+          "stage": "warm-up",
+          "title": "Warm-up",
+          "minutes": 6,
+          "image": "media/memes/u02-christmas-bows.jpg",
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "Speaking Part 1 · Celebrations",
+              "items": [
+                "Answer each question in two or three sentences: your answer, a reason, an example."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about celebrations.",
+              "items": [
+                "Do you like celebrating holidays? (Why / Why not?)",
+                "How do people usually celebrate the New Year in your country?",
+                "Who do you usually spend the holidays with?",
+                "Is there a family tradition that you really like?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "feedback",
+          "title": "Last week, differently",
+          "minutes": 5,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "🔁 Say it better",
+              "items": [
+                "Say each sentence again, stronger, with the phrases from last week’s Vocabulary pack (Section 9).",
+                "Try first — then open the ideas."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Make these sentences stronger.",
+              "items": [
+                "“Holidays are expensive. And they can be tiring.”",
+                "“Travelling is expensive. But a lot of people travel in winter.”",
+                "“Many people travel at New Year. So the airports are very busy.”",
+                "“I am happy to cook if my family helps me.”",
+                "“I think advertising makes people buy more gifts than they need.”",
+                "“Before the holidays, the roads are full and people wait for hours.”"
+              ]
+            },
+            {
+              "type": "reveal",
+              "label": "Some ideas",
+              "text": "1. Holidays are expensive. On top of that, they can be tiring. / 2. Travelling is expensive. Even so, a lot of people travel in winter. / 3. Many people travel at New Year. For this reason, the airports are very busy. / 4. I am happy to cook as long as my family helps me. / 5. Research suggests that advertising makes people buy more gifts than they need. / 6. Before the holidays, many people are stuck in traffic for hours."
+            },
+            {
+              "type": "brief",
+              "title": "🎲 Last week’s words",
+              "items": [
+                "Spin, say one true sentence with the word, then spin again — as many times as the time allows."
+              ]
+            },
+            {
+              "type": "roulette",
+              "seconds": 30,
+              "items": [
+                "**subsidise** — Should governments subsidise public transport? Why / Why not?",
+                "**exacerbate** — What can exacerbate stress before an exam?",
+                "**contaminate** — How can big celebrations contaminate the environment? (rubbish, fireworks…)",
+                "**diminish** — Is there something that has diminished in importance in your life?",
+                "**congestion** — Where is there always congestion in your city before the holidays?",
+                "**afflicted** — Which problem afflicts big cities the most?",
+                "**depletion** — Which resources are used up during the holidays? Talk about the depletion of one of them.",
+                "**surpass** — What has surpassed your expectations this year?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "presentation",
+          "title": "Describe the picture",
+          "minutes": 9,
+          "blocks": [
+            {
+              "type": "list",
+              "title": "🖼️ How to describe a picture",
+              "items": [
+                "**What** can you see? (In the foreground… In the background… On the left / on the right…)",
+                "**Where** is it, and what time of year is it?",
+                "**How** does it feel? (It looks cosy / exciting / peaceful. It reminds me of…)",
+                "**Why** do you like it or not? Keep talking for one minute."
+              ]
+            },
+            {
+              "type": "pics",
+              "items": [
+                {
+                  "src": "media/memes/u03-tree-presents.jpg",
+                  "ask": "Picture 1 — describe it for one minute. What can you see? How does it make you feel?"
+                },
+                {
+                  "src": "media/memes/u04-festive-table.jpg",
+                  "ask": "Picture 2 — what is the occasion? Who is the table for? What would you eat there?"
+                },
+                {
+                  "src": "media/memes/u05-fireworks.jpg",
+                  "ask": "Picture 3 — imagine you are standing there. What can you hear and see? What are you thinking?"
+                }
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Talk: 1 minute"
+            },
+            {
+              "type": "talk",
+              "title": "Now compare.",
+              "items": [
+                "Which of the three pictures is closest to how you celebrate? Why?",
+                "Which one would you never choose for your own holiday? Why not?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Two truths and a lie",
+          "minutes": 7,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "🎭 The game",
+              "items": [
+                "Say three sentences about your year 2026: two are true, one is a lie.",
+                "Your teacher guesses the lie — and asks one question about each sentence.",
+                "Then change roles."
+              ]
+            },
+            {
+              "type": "list",
+              "title": "Starters",
+              "items": [
+                "This year I **visited**… / I **started**… / I **met**…",
+                "I had **never** … before this year. / I have **already** …",
+                "I **learned to** … / I **gave up** … / I **got** … for the first time."
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 2,
+              "label": "Your turn: 2 minutes"
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Awards of 2026",
+          "minutes": 7,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "🏆 And the winner is…",
+              "items": [
+                "Spin for an award, then talk for one minute: what happened, why it matters, how you felt.",
+                "Use **because**, **so** and **although**."
+              ]
+            },
+            {
+              "type": "roulette",
+              "seconds": 60,
+              "items": [
+                "**The best moment of 2026** — What happened?",
+                "**The biggest surprise** — What did you not expect?",
+                "**The best thing you learned** — Why was it useful?",
+                "**The hardest day** — What did you do to get through it?",
+                "**The person you are thankful to** — Why?",
+                "**The best thing you ate or cooked** — Describe it.",
+                "**The best place you visited** — What was special about it?",
+                "**The best thing you bought or got as a present** — Why do you like it?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "production",
+          "title": "Speaking Part 2 and 3",
+          "minutes": 11,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "Speaking Part 2",
+              "items": [
+                "Read the card. You have 1 minute to think and make notes.",
+                "Then talk for 1–2 minutes."
+              ]
+            },
+            {
+              "type": "timer",
+              "minutes": 1,
+              "label": "Think: 1 minute"
+            },
+            {
+              "type": "speak",
+              "title": "Describe a celebration that you enjoyed.",
+              "seconds": 120,
+              "plan": [
+                "You should say: when it was",
+                "where it was",
+                "who you were with",
+                "and explain why you enjoyed it."
+              ],
+              "phrases": []
+            },
+            {
+              "type": "brief",
+              "title": "Speaking Part 3 · Celebrations",
+              "items": [
+                "Answer each question: your opinion, a reason, an example."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about celebrations and traditions.",
+              "items": [
+                "Why do people like traditions?",
+                "Do you think people spend too much money on holidays and gifts? (Why / Why not?)",
+                "How have celebrations changed in the last fifty years?",
+                "Are holidays becoming too commercial?",
+                "How might people celebrate in the future?"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Would you rather",
+          "minutes": 7,
+          "blocks": [
+            {
+              "type": "brief",
+              "title": "🤔 Choose and explain",
+              "items": [
+                "Spin, choose one side and explain why — with a conditional.",
+                "“If I had to choose, I would … because …” · “If I could …, I would …” · “If I had known …, I would have …”"
+              ]
+            },
+            {
+              "type": "roulette",
+              "seconds": 45,
+              "items": [
+                "Would you rather spend New Year at home with your family or at a big party with friends?",
+                "Would you rather give a present you made yourself or a present you bought?",
+                "Would you rather travel abroad for the holidays or stay at home?",
+                "Would you rather know everything about 2027 or be surprised?",
+                "Would you rather have a month of holiday every year or one very long holiday every five years?",
+                "Would you rather celebrate with a big dinner or have an adventure outdoors?",
+                "Would you rather get one wish for yourself or one wish for the world?",
+                "Would you rather live in a very big city or a quiet village?",
+        "Would you rather have lived a hundred years ago or live a hundred years from now?"
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Your turn to ask.",
+              "items": [
+                "Make your own “If you could…, what would you…?” question for your teacher."
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "production",
+          "title": "Plans for 2027",
+          "minutes": 8,
+          "blocks": [
+            {
+              "type": "list",
+              "title": "🔮 Talking about the future",
+              "items": [
+                "I’m **planning to**… / I’m **hoping to**… / I’d **like to**…",
+                "I’m **looking forward to** + -ing: I’m looking forward to travelling.",
+                "**Fingers crossed!** (informal) — I hope it will happen."
+              ]
+            },
+            {
+              "type": "talk",
+              "title": "Let’s talk about next year.",
+              "items": [
+                "What are you looking forward to in 2027?",
+                "Do you usually make New Year resolutions? (Why / Why not?)",
+                "What is one skill you want to improve next year?",
+                "Where would you like to be in five years? (Why?)",
+                "What is the most important thing you have learned in 2026?"
+              ]
+            },
+            {
+              "type": "list",
+              "title": "🏁 Today you can",
+              "items": [
+                "describe a picture: what, where, how it feels;",
+                "choose and explain with conditionals: If I could…, I would…;",
+                "tell about a celebration and say what you remember;",
+                "say it better with linking phrases (on the other hand, as a consequence);",
+                "talk about plans and hopes: planning to, looking forward to, fingers crossed;",
+                "save new words in My words with ＋. Next: the pack and the New Year wheel 🎡."
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "vocab",
+          "extra": true,
+          "title": "Vocabulary pack",
+          "minutes": 0,
+          "blocks": [
+            {
+              "type": "vocab",
+              "title": "🎄 Celebrations and plans",
+              "pack": "IELTS: Topic phrases",
+              "items": [
+                {
+                  "e": "to get together",
+                  "m": "to meet socially, usually in a group",
+                  "ex": "Our whole family gets together on New Year’s Eve.",
+                  "tr": "собираться вместе"
+                },
+                {
+                  "e": "to catch up with someone",
+                  "m": "to talk to someone you have not seen for a long time and hear their news",
+                  "ex": "I want to catch up with my cousins during the holidays.",
+                  "tr": "наверстать общение, узнать новости"
+                },
+                {
+                  "e": "to take part in",
+                  "m": "to be involved in an activity or an event",
+                  "ex": "Everyone in our street takes part in the New Year party.",
+                  "tr": "участвовать в"
+                },
+                {
+                  "e": "a family tradition",
+                  "m": "something a family does in the same way every year",
+                  "ex": "Watching the same film is our family tradition.",
+                  "tr": "семейная традиция"
+                },
+                {
+                  "e": "to exchange gifts",
+                  "m": "to give a present and receive one in return",
+                  "ex": "We exchange gifts on the first of January.",
+                  "tr": "обмениваться подарками"
+                },
+                {
+                  "e": "to make a resolution",
+                  "m": "to promise yourself to do something better, often at New Year",
+                  "ex": "I made a resolution to read more books.",
+                  "tr": "дать новогоднее обещание"
+                },
+                {
+                  "e": "to look forward to",
+                  "m": "to feel happy about something that will happen",
+                  "ex": "I’m looking forward to the holidays.",
+                  "tr": "ждать с нетерпением"
+                },
+                {
+                  "e": "fingers crossed",
+                  "m": "an informal way to say that you hope for good luck",
+                  "ex": "I have my exam tomorrow. Fingers crossed!",
+                  "tr": "держать кулаки"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "💬 Stronger describing words",
+              "pack": "IELTS: Useful synonyms",
+              "items": [
+                {
+                  "e": "to be delighted with",
+                  "m": "to be very pleased about something",
+                  "was": "I was very happy with my present.",
+                  "ex": "I was delighted with my present.",
+                  "tr": "быть в восторге от"
+                },
+                {
+                  "e": "to be worn out",
+                  "m": "to feel extremely tired",
+                  "was": "After the party I was very tired.",
+                  "ex": "After the party I was worn out.",
+                  "tr": "быть без сил, вымотанным"
+                },
+                {
+                  "e": "a memorable occasion",
+                  "m": "an event that you remember for a long time",
+                  "was": "My birthday was a good day.",
+                  "ex": "My birthday was a memorable occasion.",
+                  "tr": "памятное событие"
+                },
+                {
+                  "e": "to burst out laughing",
+                  "m": "to suddenly start to laugh a lot",
+                  "was": "We laughed a lot when the cat jumped on the table.",
+                  "ex": "We burst out laughing when the cat jumped on the table.",
+                  "tr": "расхохотаться"
+                },
+                {
+                  "e": "a stunning view",
+                  "m": "a view so beautiful that it surprises you",
+                  "was": "From the hill there was a very beautiful view of the fireworks.",
+                  "ex": "From the hill there was a stunning view of the fireworks.",
+                  "tr": "потрясающий вид"
+                },
+                {
+                  "e": "to be generous with",
+                  "m": "to be happy to give a lot of something",
+                  "was": "My grandfather gives me a lot of his time.",
+                  "ex": "My grandfather is generous with his time.",
+                  "tr": "щедро делиться чем-то"
+                },
+                {
+                  "e": "an unforgettable experience",
+                  "m": "something you will never forget",
+                  "was": "The trip to the mountains was an experience I will never forget.",
+                  "ex": "The trip to the mountains was an unforgettable experience.",
+                  "tr": "незабываемый опыт"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "🧭 Telling a story: linking phrases",
+              "pack": "IELTS: Linking words",
+              "items": [
+                {
+                  "e": "to begin with",
+                  "m": "at the start, first of all",
+                  "was": "First, we decorated the tree.",
+                  "ex": "To begin with, we decorated the tree.",
+                  "tr": "для начала, сначала"
+                },
+                {
+                  "e": "after a while",
+                  "m": "when some time had passed",
+                  "was": "Then, the music started.",
+                  "ex": "After a while, the music started.",
+                  "tr": "через некоторое время"
+                },
+                {
+                  "e": "as soon as",
+                  "m": "immediately when",
+                  "was": "When I arrived, everybody said hello.",
+                  "ex": "As soon as I arrived, everybody said hello.",
+                  "tr": "как только"
+                },
+                {
+                  "e": "in the end",
+                  "m": "after everything, finally",
+                  "was": "Finally, we went home at two in the morning.",
+                  "ex": "In the end, we went home at two in the morning.",
+                  "tr": "в конце концов"
+                },
+                {
+                  "e": "what made it special was",
+                  "m": "the main reason why it was special",
+                  "was": "It was special because we were all together.",
+                  "ex": "What made it special was that we were all together.",
+                  "tr": "что сделало это особенным — то, что"
+                },
+                {
+                  "e": "looking back",
+                  "m": "when I think about the past",
+                  "was": "Now I think it was a great evening.",
+                  "ex": "Looking back, it was a great evening.",
+                  "tr": "оглядываясь назад"
+                }
+              ]
+            },
+            {
+              "type": "vocab",
+              "title": "🎭 Idioms: happy times and fresh starts",
+              "pack": "IELTS: Idioms",
+              "items": [
+                {
+                  "e": "to be over the moon",
+                  "m": "to be extremely happy",
+                  "ex": "She was over the moon when she heard the news.",
+                  "tr": "быть на седьмом небе"
+                },
+                {
+                  "e": "to have the time of your life",
+                  "m": "to enjoy yourself very much",
+                  "ex": "We had the time of our lives at the party.",
+                  "tr": "потрясающе провести время"
+                },
+                {
+                  "e": "a blessing in disguise",
+                  "m": "something that seems bad but has a good result",
+                  "ex": "Missing the bus was a blessing in disguise: I met my best friend.",
+                  "tr": "нет худа без добра"
+                },
+                {
+                  "e": "to turn over a new leaf",
+                  "m": "to start behaving in a better way",
+                  "ex": "In January I turned over a new leaf and started to exercise.",
+                  "tr": "начать новую жизнь"
+                },
+                {
+                  "e": "the more, the merrier",
+                  "m": "a saying: more people make an event more fun",
+                  "ex": "Come to the party — the more, the merrier!",
+                  "tr": "чем больше, тем веселее"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "new-year",
+          "extra": true,
+          "festive": true,
+          "title": "New Year wheel",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Spin the wheel and open your window. Read your message aloud. Then say: if this came true, what would you do?"
+            },
+            {
+              "type": "wheel",
+              "items": [
+                "May your biggest worries of today turn into your funniest stories of 2027.",
+                "A tiny mistake will lead you to a brilliant idea. Don’t be in a hurry to fix it!",
+                "May every exam ask you exactly what you revised the night before.",
+                "One brave decision will open a door you didn’t even know was there.",
+                "You will laugh until you cry at least once a month. Keep some tissues nearby!",
+                "May 2027 bring you more surprises than deadlines, and more snacks than surprises.",
+                "An unexpected message will turn a boring Monday into one of your favourite days.",
+                "You will visit a place you have only ever seen in photos. Start packing!",
+                "The thing you keep putting off will turn out to be surprisingly easy."
+              ]
+            }
+          ]
+        }
+      ]
     }
   ];
 })();
