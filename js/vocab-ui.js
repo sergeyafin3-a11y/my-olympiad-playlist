@@ -81,6 +81,7 @@
   var session = null; // текущая тренировка: {mode, deck, i, shown, right, done}
 
   A.routes.words = function (parts) {
+    if (parts[1] === "bank" && A.wordBankPage) return A.wordBankPage(parts);
     if (parts[1] === "cards" || parts[1] === "quiz") return practice(parts[1]);
     if (A.wordGames && Object.prototype.hasOwnProperty.call(A.wordGames, parts[1])) { session = null; return A.wordGames[parts[1]](); }
     session = null;
@@ -91,8 +92,9 @@
       '<div class="listen"><a class="bigplay" href="#/words/cards" style="text-decoration:none">▶ Flashcards</a><a class="ghost" href="#/words/quiz" style="text-decoration:none">✎ Quiz</a><button class="ghost" data-wnew="1">＋ Add word</button><button class="ghost" data-wcopy="1">⧉ Copy list</button></div>' +
       '<div class="games"><a href="#/words/match"><b>🧩 Match</b><span>Pair words and translations</span></a><a href="#/words/build"><b>🔤 Build the word</b><span>Put the letters in order</span></a>' +
       '<a href="#/words/listen"><b>🎧 Listen &amp; write</b><span>Hear the word, type it</span></a><a href="#/words/speed"><b>⚡ Speed round</b><span>60 seconds: true or false?</span></a></div>';
+    h += A.wordBankCard ? A.wordBankCard() : "";
     if (!W.length) {
-      return h + '<div class="empty">No words yet — open any task in <b>Exam</b>, <b>Lexis</b> or <b>Grammar</b> and tap a word.</div></div>';
+      return h + '<div class="empty">No saved words yet. Open the <b>IELTS word bank</b> above and press ＋ Add, or tap a word in a lesson, Lexis or Grammar.</div></div>';
     }
     var pk = Vo.packs(W), shown = cur(), groups = [], own = pk.filter(function (p) { return !p.name; })[0], menu = "";
     pk.forEach(function (p) { var g = gname(p.name); if (g && groups.indexOf(g) < 0) groups.push(g); });
