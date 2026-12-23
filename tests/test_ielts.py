@@ -1264,6 +1264,8 @@ class ChristmasLesson(unittest.TestCase):
             self.assertNotIn(p, others, "уже было в другом уроке: " + p)
             self.assertIn(p.split("/")[-1], credits, "источник фото записан")
         pics = [b for s in self.steps for b in s["blocks"] if b["type"] == "pics"][0]["items"]
+        heroes = [s["image"] for s in self.steps if s.get("image")]
+        self.assertFalse(set(heroes) & {x["src"] for x in pics}, "та же картинка сверху и в карточке")
         self.assertEqual(len(pics), 3)
         self.assertEqual(len({x["src"] for x in pics}), 3)
 
@@ -1273,6 +1275,14 @@ class ChristmasLesson(unittest.TestCase):
         for w in ("subsidise", "exacerbate", "contaminate", "diminish", "congestion", "afflicted", "depletion", "surpass"):
             self.assertIn(w, text, "слово домашки 21.12: " + w)
         self.assertIn("section 9", text, "пак прошлой недели — раздел 9")
+        # «Say it better» берёт фразы именно из пака 21.12 (i4, Section 9), а не из старых паков
+        i4 = [l for l in self.all if l["id"] == "i4"][0]
+        pack = [s for s in i4["steps"] if s["title"] == "Vocabulary pack"][0]
+        self.assertEqual(i4["steps"].index(pack) + 1, 9)
+        have = {x["e"] for b in pack["blocks"] if b["type"] == "vocab" for x in b["items"]}
+        ideas = [b for b in step["blocks"] if b["type"] == "reveal"][0]["text"].lower()
+        used = [e for e in have if e.lower() in ideas]
+        self.assertGreaterEqual(len(used), 5, "идеи построены на фразах пака 21.12: " + str(used))
         self.assertEqual(step["blocks"][0]["title"], "🔁 Say it better")
         for bad in ("octopus", "friend", "is done", "no checking"):
             self.assertNotIn(bad, text)

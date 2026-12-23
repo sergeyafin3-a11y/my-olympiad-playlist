@@ -1964,18 +1964,18 @@
               "type": "talk",
               "title": "Make these sentences stronger.",
               "items": [
-                "“I think New Year is the best holiday.”",
-                "“Holidays are fun. But they are expensive.”",
-                "“Many people buy too many presents.”",
-                "“Many people travel, so the airports are full.”",
-                "“Traditions are important in my family.”",
-                "“Spending time with family is good for you.”"
+                "“Holidays are expensive. And they can be tiring.”",
+                "“Travelling is expensive. But a lot of people travel in winter.”",
+                "“Many people travel at New Year. So the airports are very busy.”",
+                "“I am happy to cook if my family helps me.”",
+                "“I think advertising makes people buy more gifts than they need.”",
+                "“Before the holidays, the roads are full and people wait for hours.”"
               ]
             },
             {
               "type": "reveal",
               "label": "Some ideas",
-              "text": "1. From my point of view, New Year is the best holiday. / 2. Holidays are fun. On the other hand, they can be very expensive. / 3. A considerable number of people buy more presents than they need. / 4. Many people travel. As a consequence, the airports are overcrowded. / 5. Traditions play a crucial role in my family. / 6. Spending time with family is beneficial for your well-being."
+              "text": "1. Holidays are expensive. On top of that, they can be tiring. / 2. Travelling is expensive. Even so, a lot of people travel in winter. / 3. Many people travel at New Year. For this reason, the airports are very busy. / 4. I am happy to cook as long as my family helps me. / 5. Research suggests that advertising makes people buy more gifts than they need. / 6. Before the holidays, many people are stuck in traffic for hours."
             },
             {
               "type": "brief",
@@ -1994,7 +1994,7 @@
                 "**diminish** — Is there something that has diminished in importance in your life?",
                 "**congestion** — Where is there always congestion in your city before the holidays?",
                 "**afflicted** — Which problem afflicts big cities the most?",
-                "**depletion** — What do we waste during the holidays? (paper, food, energy…)",
+                "**depletion** — Which resources are used up during the holidays? Talk about the depletion of one of them.",
                 "**surpass** — What has surpassed your expectations this year?"
               ]
             }
@@ -2004,7 +2004,6 @@
           "stage": "presentation",
           "title": "Describe the picture",
           "minutes": 9,
-          "image": "media/memes/u03-tree-presents.jpg",
           "blocks": [
             {
               "type": "list",
@@ -2067,7 +2066,7 @@
               "title": "Starters",
               "items": [
                 "This year I **visited**… / I **started**… / I **met**…",
-                "I have **never** … before this year. / I have **already** …",
+                "I had **never** … before this year. / I have **already** …",
                 "I **learned to** … / I **gave up** … / I **got** … for the first time."
               ]
             },
@@ -2167,7 +2166,7 @@
               "title": "🤔 Choose and explain",
               "items": [
                 "Spin, choose one side and explain why — with a conditional.",
-                "“If I had to choose, I would … because …” · “If I could …, I would …” · “If I had … last year, I would have …”"
+                "“If I had to choose, I would … because …” · “If I could …, I would …” · “If I had known …, I would have …”"
               ]
             },
             {
@@ -2181,7 +2180,8 @@
                 "Would you rather have a month of holiday every year or one very long holiday every five years?",
                 "Would you rather celebrate with a big dinner or have an adventure outdoors?",
                 "Would you rather get one wish for yourself or one wish for the world?",
-                "Would you rather live in a very big city or a quiet village?"
+                "Would you rather live in a very big city or a quiet village?",
+        "Would you rather have lived a hundred years ago or live a hundred years from now?"
               ]
             },
             {
@@ -2233,7 +2233,7 @@
           ]
         },
         {
-          "stage": "vocabulary",
+          "stage": "vocab",
           "extra": true,
           "title": "Vocabulary pack",
           "minutes": 0,
@@ -2400,7 +2400,7 @@
             },
             {
               "type": "vocab",
-              "title": "🎭 Idioms for good (and bad) luck",
+              "title": "🎭 Idioms: happy times and fresh starts",
               "pack": "IELTS: Idioms",
               "items": [
                 {
