@@ -5,8 +5,8 @@
 (function () {
   var A = window.App, esc = A.esc;
   // Уроки IELTS (data/ielts.js) — тем же движком, но со своей вкладкой и своим списком.
-  var LS = (window.LESSONS || []).concat((window.IELTS || []).map(function (l) { l.course = "ielts"; return l; }));
-  function home(l) { return l && l.course === "ielts" ? "#/ielts" : "#/lesson"; }
+  var LS = (window.IELTS || []).map(function (l) { l.course = "ielts"; return l; });
+  function home(l) { return "#/ielts"; }
   function courseOf(l) { return l.course || "lesson"; }
   var KEY = "olymp-lessons", COLOR = "#2EC4D6";
   var st = { step: {}, from: null, timer: null };
@@ -452,10 +452,6 @@
   // Пропуск [3] в тексте задания — как на бланке: «(3) ________».
   function gaps(html) { return html.replace(/\[(\d+)\]/g, '<span class="ls-pgap">($1) ________</span>'); }
 
-  A.routes.lesson = function (parts) {
-    var l = parts[1] && byId(parts[1]);
-    return l && !l.course ? lesson(l) : list("lesson");
-  };
   A.routes.ielts = function (parts) {
     var l = parts[1] && byId(parts[1]);
     return l && l.course === "ielts" ? lesson(l) : list("ielts");
@@ -463,10 +459,7 @@
 
   function list(course) {
     var ls = LS.filter(function (l) { return courseOf(l) === course; }), cur = current(ls), t = today();
-    var h = course === "ielts"
-      ? '<div style="--c:' + COLOR + '"><div class="tabtop"></div><div class="album"><span class="sq" aria-hidden="true">🗣️</span><div><span class="eyebrow" style="color:#DADADA">Speaking practice</span><h1>IELTS</h1><p>' + ls.length + (ls.length === 1 ? ' topic' : ' topics') + ' · 60 minutes each</p></div></div>'
-      : '<div style="--c:' + COLOR + '"><div class="tabtop"></div>' +
-      '<div class="album"><span class="sq" aria-hidden="true">🎓</span><div><span class="eyebrow" style="color:#DADADA">Municipal stage · 21 November</span><h1>Lessons</h1><p>' + ls.length + ' lessons · 50 minutes each</p></div></div>';
+    var h = '<div style="--c:' + COLOR + '"><div class="tabtop"></div><div class="album"><span class="sq" aria-hidden="true">🗣️</span><div><span class="eyebrow" style="color:#DADADA">Speaking practice</span><h1>IELTS</h1><p>' + ls.length + (ls.length === 1 ? ' topic' : ' topics') + ' · 60 minutes each</p></div></div>';
     ls.forEach(function (l) {
       var dp = dateParts(l.date), isCur = l === cur, past = l.date < t && !isCur;
       var badge = isCur ? '<span class="ls-badge now">' + (l.date === t ? 'Today' : 'Next') + '</span>' : past ? '<span class="ls-badge done">✓ done</span>' : '<span class="ls-badge soon">soon</span>';

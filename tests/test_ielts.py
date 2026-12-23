@@ -10,7 +10,7 @@ import re
 import subprocess
 import unittest
 
-from test_lessons import ROOT, render_step
+from helpers import ROOT, render_step
 
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 IELTS_SRC = (ROOT / "data" / "ielts.js").read_text(encoding="utf-8") if (ROOT / "data" / "ielts.js").exists() else ""
@@ -31,21 +31,18 @@ SAMPLE = re.sub(r"\s+", " ", (ROOT.parent / "source-ielts" / "ielts-speaking-sam
 
 
 class IeltsTab(unittest.TestCase):
-    def test_tab_after_lesson_and_script_before_engine(self):
+    def test_ielts_is_the_first_tab_and_script_before_engine(self):
         tabs = re.findall(r'\{ href: "(#/[a-z]*)", icon: "[^"]+", label: "([^"]+)"', HTML)
-        self.assertEqual(tabs[:2], [("#/lesson", "Lesson"), ("#/ielts", "IELTS")])
+        self.assertEqual(tabs[:1], [("#/ielts", "IELTS")])
         self.assertIn('src="data/ielts.js?v=', HTML)
         self.assertLess(HTML.index('src="data/ielts.js?v='), HTML.index('src="js/lesson-ui.js?v='))
 
-    def test_lists_are_separate(self):
-        out = ielts("l7", 0, expose="{ielts: window.App.routes.ielts(['ielts']), lesson: window.App.routes.lesson(['lesson'])}")["exposed"]
+    def test_only_the_ielts_list_exists(self):
+        # Учитель 23.12: олимпиадные Lesson и Exam убраны (архив — git-тег olympiad-archive-2026-12-23).
+        out = ielts("i1", 0, expose="{ielts: window.App.routes.ielts(['ielts']), lesson: typeof window.App.routes.lesson}")["exposed"]
         self.assertIn('href="#/ielts/i1"', out["ielts"])
-        self.assertNotIn("#/lesson/", out["ielts"])
-        self.assertNotIn("i1", re.findall(r'href="#/lesson/([^"]+)"', out["lesson"]))
-        self.assertIn('href="#/lesson/l7"', out["lesson"])
-        # Проверка PR 87: урок IELTS открывается только во вкладке IELTS, а не под подсвеченной вкладкой Lesson.
-        typed = ielts("i1", 0, expose="window.App.routes.lesson(['lesson', 'i1'])")["exposed"]
-        self.assertNotIn("Talk about anything</h1>", typed)
+        self.assertNotIn("#/lesson", out["ielts"])
+        self.assertEqual(out["lesson"], "undefined")
 
     def test_lesson_page_leads_back_to_ielts(self):
         out = ielts("i1", 0, expose="window.App.routes.ielts(['ielts', 'i1'])")["exposed"]
