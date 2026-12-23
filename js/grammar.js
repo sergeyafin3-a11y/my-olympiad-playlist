@@ -50,25 +50,5 @@
     return ids.filter(function (id) { return all.indexOf(id) >= 0; });
   }
 
-  // Темы, которые встречаются в заданиях финала и регионального этапа ВсОШ 2021/22–2025/26
-  // (10 вариантов): там грамматика проверяется через нужную форму слова в пропусках
-  // и через задание «найди лишнее слово». Причина — для подсказки в приложении.
-  var OLYMPIAD = {
-    "a1-articles": "an extra article in the \"find the extra word\" task",
-    "a1-plurals-this-these": "plural forms in gap-fill tasks",
-    "a2-past-simple": "irregular verb forms in gaps",
-    "a2-comparatives": "the \"most largest\" trap in the \"find the extra word\" task",
-    "a2-quantifiers": "much / any and the \"no any\" trap in the \"find the extra word\" task",
-    "b1-passive-basic": "the past participle (V3) in gaps",
-    "b1-gerund-infinitive": "the -ing form in gaps",
-    "b2-passive-advanced": "the passive and participles in gaps",
-    "b2-participle-clauses": "participle clauses (having sold…) in the \"find the extra word\" task"
-  };
-
-  // Внутри уровня отмеченные темы идут первыми, остальные — в прежнем порядке.
-  function olympiadFirst(topics) {
-    return topics.filter(function (t) { return OLYMPIAD[t.id]; }).concat(topics.filter(function (t) { return !OLYMPIAD[t.id]; }));
-  }
-
-  window.Grammar = { OLYMPIAD: OLYMPIAD, olympiadFirst: olympiadFirst, check: check, score: score, topicsByLevel: topicsByLevel, mixed: mixed, prune: prune, knownIds: knownIds };
+  window.Grammar = { check: check, score: score, topicsByLevel: topicsByLevel, mixed: mixed, prune: prune, knownIds: knownIds };
 })();

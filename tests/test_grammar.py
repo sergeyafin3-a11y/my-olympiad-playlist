@@ -131,26 +131,16 @@ class Scope(unittest.TestCase):
         self.assertEqual(r["third"], ["Third conditional"])
 
 
-class OlympiadMarks(unittest.TestCase):
-    def test_marked_topics_exist_and_have_a_reason(self):
-        r = run_js("""
-          var ids = T.map(function(t){ return t.id; });
-          return Object.keys(G.OLYMPIAD).map(function(k){ return [k, ids.indexOf(k) >= 0, !!G.OLYMPIAD[k]]; });
-        """)
-        self.assertGreaterEqual(len(r), 6)
-        for tid, exists, reason in r:
-            self.assertTrue(exists, tid)
-            self.assertTrue(reason, tid)
+class NoOlympiad(unittest.TestCase):
+    """Учитель 23.12: в олимпиаде дальше не прошла — про неё в грамматике больше ничего."""
+    def test_no_olympiad_marks_filters_or_wording(self):
+        for f in [ROOT / "js" / "grammar.js", ROOT / "js" / "grammar-ui.js"] + sorted((ROOT / "data" / "grammar").glob("*.js")):
+            src = f.read_text(encoding="utf-8").replace("olymp-grammar", "")
+            self.assertNotRegex(src, r"(?i)olymp", f.name)
 
-    def test_marked_topics_go_first_inside_their_level(self):
-        r = run_js("""
-          var ordered = G.olympiadFirst(T.filter(function(t){ return t.level === "A2"; }));
-          return ordered.map(function(t){ return !!G.OLYMPIAD[t.id]; });
-        """)
-        flags = r
-        self.assertIn(True, flags)
-        # сначала все отмеченные, потом остальные
-        self.assertEqual(flags, sorted(flags, reverse=True))
+    def test_levels_filter_has_no_olympiad_button(self):
+        r = run_js("return typeof G.OLYMPIAD + ' ' + typeof G.olympiadFirst;")
+        self.assertEqual(r, "undefined undefined")
 
 
 class Page(unittest.TestCase):

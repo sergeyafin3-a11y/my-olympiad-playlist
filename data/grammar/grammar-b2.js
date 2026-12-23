@@ -19,7 +19,7 @@ window.GRAMMAR.push(
       tips: [
         "Don't put would in the if part. Not \"If I would have known\" but \"If I had known, I would have told you\".",
         "The third conditional often sounds like blame or regret: \"If you had told me, I would have helped\" = it's a pity you didn't tell me.",
-        "In inversion, don't use the short form hadn't at the start: \"Had I not seen it…\", not \"Hadn't I seen it…\". This is a common olympiad trap."
+        "In inversion, don't use the short form hadn't at the start: \"Had I not seen it…\", not \"Hadn't I seen it…\". This is a common mistake."
       ]
     },
     items: [
@@ -102,7 +102,7 @@ window.GRAMMAR.push(
     },
     items: [
       { type: "choice", q: "The new stadium ___ at the moment.", opts: ["is building", "is being built", "has been building"], a: 1, why: "A process happening now, in the passive: is being + V3." },
-      { type: "text", q: "The results of the olympiad ___ (announce) tomorrow.", accept: ["will be announced", "are going to be announced", "are being announced", "are to be announced"], why: "Future passive: will be + V3 (or be going to be + V3)." },
+      { type: "text", q: "The results of the exam ___ (announce) tomorrow.", accept: ["will be announced", "are going to be announced", "are being announced", "are to be announced"], why: "Future passive: will be + V3 (or be going to be + V3)." },
       { type: "text", q: "By the time we arrived, all the pizza ___ (eat).", accept: ["had been eaten"], why: "Before a moment in the past: Past Perfect Passive, had been + V3." },
       { type: "choice", q: "I ___ at the salon yesterday.", opts: ["had my hair cut", "had cut my hair", "have my hair cut"], a: 0, why: "Another person did a service for you in the past: had + object + V3." },
       { type: "choice", q: "This song ___ by millions of people since it came out last month.", opts: ["has been streamed", "was streamed", "is streamed", "had been streamed"], a: 0, why: "since + a result up to now: Present Perfect Passive." },
@@ -230,7 +230,7 @@ window.GRAMMAR.push(
   {
     id: "b2-inversion", level: "B2", title: "Inversion: Never have I…, Not only…, Hardly…",
     rule: {
-      intro: "Inversion means question word order in a statement. It comes after negative or limiting adverbs at the start of a sentence. It makes speech formal and expressive, and olympiads love this topic.",
+      intro: "Inversion means question word order in a statement. It comes after negative or limiting adverbs at the start of a sentence. It makes speech formal and expressive, and it is a good way to show range in IELTS Writing.",
       blocks: [
         { h: "Negative adverbs", rows: [
           ["Never / Rarely / Seldom + aux + S + V", "Never have I seen such a sunset."],
@@ -302,7 +302,7 @@ window.GRAMMAR.push(
       { type: "text", q: "The book ___ (write) by a 16-year-old became a bestseller.", accept: ["written"], why: "Someone wrote the book, so the meaning is passive: V3 (= which was written)." },
       { type: "choice", q: "Which sentence is correct?", opts: ["Walking down the street, a dog bit me.", "Walking down the street, I was bitten by a dog.", "Walked down the street, I was bitten by a dog."], a: 1, why: "The clause and the main part have the same subject (I). The action is active, so use V-ing." },
       { type: "text", q: "___ (wait) for the bus for an hour, we decided to walk.", accept: ["having waited", "having been waiting"], why: "A long action before another one: Having + V3 (or Having been + V-ing)." },
-      { type: "choice", q: "Students ___ to take part in the olympiad must register by Friday.", opts: ["wishing", "wished", "wish"], a: 0, why: "V-ing replaces who wish: active meaning." },
+      { type: "choice", q: "Students ___ to take part in the competition must register by Friday.", opts: ["wishing", "wished", "wish"], a: 0, why: "V-ing replaces who wish: active meaning." },
       { type: "text", q: "The photos ___ (take) on our trip are amazing.", accept: ["taken"], why: "Someone took the photos, so it's passive: V3 (= which were taken)." }
     ]
   },

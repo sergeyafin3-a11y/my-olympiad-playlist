@@ -14,9 +14,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CYR = re.compile(r"[А-Яа-яЁё]")
-DATA = ["data/variant-mun-msk-25-26.js", "data/variant-mun-msk-23-24.js", "data/variant-mun-msk-22-23.js", "data/variant-reg-25-26.js", "data/variant.js", "data/howto.js", "data/howto-mun.js",
-        "data/howto-reg.js", "data/explain.js", "data/explain-mun.js", "data/explain-reg.js", "data/videos.js",
-        "data/grammar/grammar-a1.js", "data/grammar/grammar-a2.js", "data/grammar/grammar-b1.js", "data/grammar/grammar-b2.js",
+DATA = ["data/grammar/grammar-a1.js", "data/grammar/grammar-a2.js", "data/grammar/grammar-b1.js", "data/grammar/grammar-b2.js",
         "data/lexis/lexis-wf.js", "data/lexis/lexis-pv.js", "data/lexis/lexis-wp.js"]
 
 
@@ -55,12 +53,6 @@ class English(unittest.TestCase):
                 if CYR.search(line):
                     bad.append("%s:%d %s" % (f.name, n, line.strip()[:100]))
         self.assertEqual(bad, [])
-
-    def test_official_fact_file_stays_as_in_the_exam(self):
-        # Официальная карточка финала: факт-файл на русском. Не «исправлять».
-        src = (ROOT / "data" / "variant.js").read_text(encoding="utf-8")
-        self.assertIn("Происхождение и история праздника", src)
-        self.assertIn("Масленица", src)
 
 
 if __name__ == "__main__":
