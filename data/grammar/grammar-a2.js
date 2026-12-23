@@ -136,7 +136,7 @@ window.GRAMMAR.push(
         ] }
       ],
       tips: [
-        "Olympiad trap \"most largest\": the ending -est already means \"the most\", so don't add most. Say the largest city (not the most largest) and better (not more better).",
+        "Common mistake \"most largest\": the ending -est already means \"the most\", so don't add most. Say the largest city (not the most largest) and better (not more better).",
         "Don't mix the two ways: not \"more easier\" but \"easier\".",
         "After a comparative use than, not that or as: \"She is older than me.\"",
         "You need the before a superlative: not \"most beautiful city\" but \"the most beautiful city\"."
@@ -211,7 +211,7 @@ window.GRAMMAR.push(
         ] }
       ],
       tips: [
-        "Olympiad trap \"no any\": after no you don't need a second negative word. Say There is no milk (not no any milk). Also, a few is not the same as few: a few friends means some friends (enough), few friends means not many (almost none).",
+        "Common mistake \"no any\": after no you don't need a second negative word. Say There is no milk (not no any milk). Also, a few is not the same as few: a few friends means some friends (enough), few friends means not many (almost none).",
         "Money, time, water and information are uncountable: not \"many money\" but \"much money\".",
         "In positive sentences a lot of is better than much: not \"I have much homework\" but \"I have a lot of homework\".",
         "In polite requests and offers use some, even though it is a question: \"Would you like some cake?\""

@@ -1222,6 +1222,81 @@ class HeadingsLesson(unittest.TestCase):
                     self.assertTrue(x.get("was"), "слабая фраза рядом с сильной: " + x["e"])
 
 
+class EngineKept(unittest.TestCase):
+    """Общий движок уроков (js/lesson-ui.js) после удаления олимпиадных уроков: проверки перенесены на уроки IELTS."""
+    def lessons(self):
+        return ielts("i5", 0, expose="window.IELTS")["exposed"]
+
+    def test_every_step_renders_while_its_timer_runs(self):
+        # Ревью PR 32: var left в игре «sort» затенял функцию таймера left(end) — шаг с идущим таймером падал.
+        stub = """
+          var window = this, store = {};
+          var el = function(){ return {textContent: "", appendChild: function(){}, classList: {add: function(){}, remove: function(){}}}; };
+          var document = {createElement: el, head: {appendChild: function(){}}, body: {appendChild: function(){}},
+                          addEventListener: function(){}, querySelectorAll: function(){ return []; }, querySelector: function(){ return null; }};
+          var localStorage = {getItem: function(k){ return store[k] || null; }, setItem: function(k, v){ store[k] = v; }};
+          var location = {hash: "#/ielts/i1"};
+          window.addEventListener = function(){}; var setInterval = function(){};
+          window.App = {esc: function(s){ return String(s); }, render: function(){}, keepScroll: function(f){ f(); }, routes: {}, words: {}};
+        """
+        ui = (ROOT / "js" / "lesson-ui.js").read_text(encoding="utf-8")
+        js = stub + IELTS_SRC + """
+          var errs = [], n = 0;
+          window.IELTS.forEach(function(l){ l.steps.forEach(function(s, i){
+            var keys = [null];
+            s.blocks.forEach(function(b, k){ if (b.type === "timer") keys.push(l.id + ":" + i + ":" + k); if (b.type === "speak") keys.push(l.id + ":" + i + ":" + k + "s"); });
+            keys.forEach(function(key){
+              var o = {}; o[l.id] = i; n++;
+              store["olymp-lessons"] = JSON.stringify({i1rev: 3, i2rev: 3, step: o, timer: key ? {key: key, end: Date.now() + 60000} : null});
+              window.App.routes = {};
+              (function(){ """ + ui + """ })();
+              try { var html = window.App.routes.ielts(["ielts", l.id]); if (key && html.indexOf("ls-clock") < 0) errs.push(l.id + ":" + i + " no clock"); }
+              catch (e) { errs.push(l.id + ":" + i + " timer " + key + ": " + e.message); }
+            });
+          }); });
+          JSON.stringify({errs: errs, n: n});
+        """
+        out = subprocess.run(["osascript", "-l", "JavaScript", "-e", js], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr[-500:])
+        res = json.loads(out.stdout)
+        self.assertEqual(res["errs"], [])
+        self.assertGreater(res["n"], 40)
+
+    def spin_target(self):
+        l = [x for x in self.lessons() if x["id"] == "i5"][0]
+        i = [j for j, s in enumerate(l["steps"]) if s["title"] == "Awards of 2026"][0]
+        k = [j for j, b in enumerate(l["steps"][i]["blocks"]) if b["type"] == "roulette"][0]
+        return i, k
+
+    def test_every_working_section_has_both_clear_buttons(self):
+        l = [x for x in self.lessons() if x["id"] == "i5"][0]
+        for i, s in enumerate(l["steps"]):
+            html = ielts("i5", i, expose="window.App.routes.ielts(['ielts', 'i5'])")["exposed"]
+            if s.get("extra"):
+                self.assertNotIn("data-lsclear", html, s["title"])
+            else:
+                self.assertIn('data-lsclear="i5:%d:"' % i, html, s["title"])
+                self.assertIn('data-lsclear="i5:"', html, s["title"])
+
+    def test_clear_this_section_asks_twice_and_keeps_other_sections(self):
+        i, k = self.spin_target()
+        key = "i5:%d:%d" % (i, k)
+        spin = ["click", "lsspin", key]
+        g = "JSON.parse(store['olymp-lessons']).games"
+        once = ielts("i5", i, events=[spin, ["click", "lsclear", "i5:%d:" % i]], expose=g)["exposed"]
+        self.assertIn(key, once, "одно касание — ещё не стёрто")
+        twice = ielts("i5", i, events=[spin, ["click", "lsclear", "i5:%d:" % i], ["click", "lsclear", "i5:%d:" % i]], expose=g)["exposed"]
+        self.assertEqual([x for x in (twice or {}) if x.startswith("i5:%d:" % i)], [])
+
+    def test_clear_the_whole_lesson_keeps_other_lessons(self):
+        i, k = self.spin_target()
+        ev = [["click", "lsspin", "i5:%d:%d" % (i, k)], ["click", "lsclear", "i5:"], ["click", "lsclear", "i5:"]]
+        out = ielts("i5", i, events=ev, init={"i1rev": 3, "i2rev": 3, "games": {"i4:1:1": {"seen": [0]}}}, expose="JSON.parse(store['olymp-lessons']).games")["exposed"]
+        self.assertEqual([x for x in out if x.startswith("i5:")], [])
+        self.assertEqual(out["i4:1:1"], {"seen": [0]}, "другие уроки не трогаем")
+
+
+
 class ChristmasLesson(unittest.TestCase):
     """Урок 28.12: новогодний разговорный урок наравне с остальными IELTS-уроками (учитель 23.12): картинки, игры, conditionals из прошлой недели,
     лексика B1–B2 для Band 6–6.5, в самом конце колесо. Reading-заданий здесь нет, домашку (Reading-тесты на каникулы) учитель задаёт сама."""
