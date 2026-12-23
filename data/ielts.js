@@ -1915,11 +1915,11 @@
     {
       "id": "i5",
       "date": "2026-12-28",
-      "title": "Christmas: celebrations and plans",
+      "title": "Christmas: games, stories and plans",
       "emoji": "🎄",
       "cover": "media/memes/u02-christmas-bows.jpg",
       "aims": [
-        "🎯 Goal: speak about celebrations, your year and your plans — clear opinions, reasons and examples, at a Band 6–6.5 level."
+        "🎯 Goal: have fun and talk a lot: play games, tell stories and look into your 2027."
       ],
       "steps": [
         {
@@ -1930,58 +1930,33 @@
           "blocks": [
             {
               "type": "brief",
-              "title": "Speaking Part 1 · Celebrations",
+              "title": "☕ Let’s chat",
               "items": [
-                "Answer each question in two or three sentences: your answer, a reason, an example."
+                "No right or wrong answers. Just chat and have fun."
               ]
             },
             {
               "type": "talk",
-              "title": "Let’s talk about celebrations.",
+              "title": "Tell me…",
               "items": [
-                "Do you like celebrating holidays? (Why / Why not?)",
-                "How do people usually celebrate the New Year in your country?",
-                "Who do you usually spend the holidays with?",
-                "Is there a family tradition that you really like?"
+                "What is your favourite thing about the winter holidays?",
+                "If you could eat only one food during the whole holiday, what would it be?",
+                "What is the best present you have ever got?",
+                "How are you going to spend the New Year?"
               ]
             }
           ]
         },
         {
           "stage": "feedback",
-          "title": "Last week, differently",
+          "title": "Last week’s words",
           "minutes": 5,
           "blocks": [
             {
               "type": "brief",
-              "title": "🔁 Say it better",
+              "title": "🎲 Spin and talk",
               "items": [
-                "Say each sentence again, stronger, with the phrases from last week’s Vocabulary pack (Section 9).",
-                "Try first — then open the ideas."
-              ]
-            },
-            {
-              "type": "talk",
-              "title": "Make these sentences stronger.",
-              "items": [
-                "“Holidays are expensive. And they can be tiring.”",
-                "“Travelling is expensive. But a lot of people travel in winter.”",
-                "“Many people travel at New Year. So the airports are very busy.”",
-                "“I am happy to cook if my family helps me.”",
-                "“I think advertising makes people buy more gifts than they need.”",
-                "“Before the holidays, the roads are full and people wait for hours.”"
-              ]
-            },
-            {
-              "type": "reveal",
-              "label": "Some ideas",
-              "text": "1. Holidays are expensive. On top of that, they can be tiring. / 2. Travelling is expensive. Even so, a lot of people travel in winter. / 3. Many people travel at New Year. For this reason, the airports are very busy. / 4. I am happy to cook as long as my family helps me. / 5. Research suggests that advertising makes people buy more gifts than they need. / 6. Before the holidays, many people are stuck in traffic for hours."
-            },
-            {
-              "type": "brief",
-              "title": "🎲 Last week’s words",
-              "items": [
-                "Spin, say one true sentence with the word, then spin again — as many times as the time allows."
+                "Spin, say one true sentence with the word, then spin again, as many times as the time allows."
               ]
             },
             {
@@ -2001,79 +1976,66 @@
           ]
         },
         {
-          "stage": "presentation",
-          "title": "Describe the picture",
-          "minutes": 9,
-          "blocks": [
-            {
-              "type": "list",
-              "title": "🖼️ How to describe a picture",
-              "items": [
-                "**What** can you see? (In the foreground… In the background… On the left / on the right…)",
-                "**Where** is it, and what time of year is it?",
-                "**How** does it feel? (It looks cosy / exciting / peaceful. It reminds me of…)",
-                "**Why** do you like it or not? Keep talking for one minute."
-              ]
-            },
-            {
-              "type": "pics",
-              "items": [
-                {
-                  "src": "media/memes/u03-tree-presents.jpg",
-                  "ask": "Picture 1 — describe it for one minute. What can you see? How does it make you feel?"
-                },
-                {
-                  "src": "media/memes/u04-festive-table.jpg",
-                  "ask": "Picture 2 — what is the occasion? Who is the table for? What would you eat there?"
-                },
-                {
-                  "src": "media/memes/u05-fireworks.jpg",
-                  "ask": "Picture 3 — imagine you are standing there. What can you hear and see? What are you thinking?"
-                }
-              ]
-            },
-            {
-              "type": "timer",
-              "minutes": 1,
-              "label": "Talk: 1 minute"
-            },
-            {
-              "type": "talk",
-              "title": "Now compare.",
-              "items": [
-                "Which of the three pictures is closest to how you celebrate? Why?",
-                "Which one would you never choose for your own holiday? Why not?"
-              ]
-            }
-          ]
-        },
-        {
           "stage": "practice",
           "title": "Two truths and a lie",
-          "minutes": 7,
+          "minutes": 10,
           "blocks": [
             {
               "type": "brief",
-              "title": "🎭 The game",
+              "title": "🎭 How to play",
               "items": [
-                "Say three sentences about your year 2026: two are true, one is a lie.",
-                "Your teacher guesses the lie — and asks one question about each sentence.",
-                "Then change roles."
+                "Say three sentences about yourself: two are true, one is a lie.",
+                "The other player asks one question about each sentence, then guesses the lie.",
+                "Then change roles. Make the lie sound as true as you can!"
               ]
             },
             {
               "type": "list",
               "title": "Starters",
               "items": [
-                "This year I **visited**… / I **started**… / I **met**…",
-                "I had **never** … before this year. / I have **already** …",
-                "I **learned to** … / I **gave up** … / I **got** … for the first time."
+                "I **once** … / I **have never** … / I **can** …",
+                "**Last year** I … / **This year** I … for the first time.",
+                "My **favourite** … is … / I am **afraid of** …"
+              ]
+            },
+            {
+              "type": "brief",
+              "title": "🎲 No ideas? Spin for a topic",
+              "items": [
+                "Spin once for each of your three sentences. Use the topic for a true story or a clever lie."
+              ]
+            },
+            {
+              "type": "roulette",
+              "seconds": 20,
+              "items": [
+                "Something you ate",
+                "A place you visited",
+                "An animal",
+                "A skill you have",
+                "Something you broke or lost",
+                "A person you met",
+                "A film, a song or a game",
+                "Something scary",
+                "Something you won",
+                "Something you have never done",
+                "Something from your childhood",
+                "A strange thing in your bag or room"
               ]
             },
             {
               "type": "timer",
               "minutes": 2,
               "label": "Your turn: 2 minutes"
+            },
+            {
+              "type": "list",
+              "title": "🎮 More games of this kind",
+              "items": [
+                "**Never have I ever…** Say something you have never done. If the other player has done it, they say “I have!”",
+                "**Fact or fib?** Tell a short story for 30 seconds. The other player says: true story or fib?",
+                "**Lie detector.** Tell a story from your holidays with one invented detail. The other player asks three questions and finds it."
+              ]
             }
           ]
         },
@@ -2086,8 +2048,7 @@
               "type": "brief",
               "title": "🏆 And the winner is…",
               "items": [
-                "Spin for an award, then talk for one minute: what happened, why it matters, how you felt.",
-                "Use **because**, **so** and **although**."
+                "Spin for an award, then talk for one minute: what happened, why it was special, how you felt."
               ]
             },
             {
@@ -2096,62 +2057,71 @@
               "items": [
                 "**The best moment of 2026** — What happened?",
                 "**The biggest surprise** — What did you not expect?",
-                "**The best thing you learned** — Why was it useful?",
-                "**The hardest day** — What did you do to get through it?",
-                "**The person you are thankful to** — Why?",
-                "**The best thing you ate or cooked** — Describe it.",
+                "**The best thing you ate or cooked** — Describe it. Would you eat it again?",
+                "**The funniest moment** — What made you laugh?",
+                "**The best song, video or show** — Why is it so good?",
                 "**The best place you visited** — What was special about it?",
-                "**The best thing you bought or got as a present** — Why do you like it?"
+                "**The best gift you gave or got** — Tell the story.",
+                "**The person you are thankful to** — Why?"
               ]
             }
           ]
         },
         {
-          "stage": "production",
-          "title": "Speaking Part 2 and 3",
-          "minutes": 11,
+          "stage": "practice",
+          "title": "Explain without saying",
+          "minutes": 8,
           "blocks": [
             {
               "type": "brief",
-              "title": "Speaking Part 2",
+              "title": "🙊 Don’t say the word!",
               "items": [
-                "Read the card. You have 1 minute to think and make notes.",
-                "Then talk for 1–2 minutes."
+                "Spin a card. Explain the word without saying it, and without the three forbidden words.",
+                "Your partner guesses. Fastest guess wins a point!"
               ]
             },
             {
-              "type": "timer",
-              "minutes": 1,
-              "label": "Think: 1 minute"
-            },
-            {
-              "type": "speak",
-              "title": "Describe a celebration that you enjoyed.",
-              "seconds": 120,
-              "plan": [
-                "You should say: when it was",
-                "where it was",
-                "who you were with",
-                "and explain why you enjoyed it."
-              ],
-              "phrases": []
-            },
+              "type": "roulette",
+              "seconds": 45,
+              "items": [
+                "**a present** — don’t say: gift, wrap, box",
+                "**fireworks** — don’t say: sky, bang, night",
+                "**a snowman** — don’t say: snow, carrot, hat",
+                "**a countdown** — don’t say: numbers, ten, midnight",
+                "**hot chocolate** — don’t say: drink, cocoa, sweet",
+                "**a Christmas jumper** — don’t say: sweater, wear, warm",
+                "**a candle** — don’t say: fire, light, wax",
+                "**a New Year’s resolution** — don’t say: promise, year, change",
+                "**a gingerbread man** — don’t say: biscuit, cookie, ginger",
+                "**a sleigh** — don’t say: Santa, snow, horse"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "practice",
+          "title": "Emoji stories",
+          "minutes": 6,
+          "blocks": [
             {
               "type": "brief",
-              "title": "Speaking Part 3 · Celebrations",
+              "title": "😎 Tell the story",
               "items": [
-                "Answer each question: your opinion, a reason, an example."
+                "Spin to get three emojis. Make up a short, funny story that uses all three, in the right order."
               ]
             },
             {
-              "type": "talk",
-              "title": "Let’s talk about celebrations and traditions.",
+              "type": "roulette",
+              "seconds": 45,
               "items": [
-                "Why do people like traditions?",
-                "Do you think people spend too much money on holidays and gifts? (Why / Why not?)",
-                "How have celebrations changed in the last fifty years?",
-                "Are holidays becoming too commercial?",
-                "How might people celebrate in the future?"
+                "🎁 → 😱 → 🐶",
+                "✈️ → 🏖️ → 🦀",
+                "🍕 → 🌧️ → 🚲",
+                "🎄 → 🐱 → 💥",
+                "🕰️ → 🎆 → 🏃",
+                "📱 → 🔍 → 😂",
+                "🎂 → 🕯️ → 🌬️",
+                "🐙 → 🎩 → ✨"
               ]
             }
           ]
@@ -2159,36 +2129,52 @@
         {
           "stage": "practice",
           "title": "Would you rather",
-          "minutes": 7,
+          "minutes": 9,
           "blocks": [
             {
               "type": "brief",
-              "title": "🤔 Choose and explain",
+              "title": "🤔 Choose and explain why",
               "items": [
-                "Spin, choose one side and explain why — with a conditional.",
-                "“If I had to choose, I would … because …” · “If I could …, I would …” · “If I had known …, I would have …”"
+                "Look, choose, and say why. Make it funny if you can.",
+                "“If I had to choose, I would … because …”"
+              ]
+            },
+            {
+              "type": "pics",
+              "items": [
+                {
+                  "src": "media/memes/u03-tree-presents.jpg",
+                  "ask": "Would you rather spend New Year in a cosy evening at home like this, or at a big noisy party?"
+                },
+                {
+                  "src": "media/memes/u04-festive-table.jpg",
+                  "ask": "Would you rather cook a dinner like this for ten guests, or just eat it without doing anything (but wash up for ever)?"
+                },
+                {
+                  "src": "media/memes/u05-fireworks.jpg",
+                  "ask": "Would you rather watch fireworks from a boat on the river, or from your warm window with hot chocolate?"
+                }
               ]
             },
             {
               "type": "roulette",
               "seconds": 45,
               "items": [
-                "Would you rather spend New Year at home with your family or at a big party with friends?",
                 "Would you rather give a present you made yourself or a present you bought?",
                 "Would you rather travel abroad for the holidays or stay at home?",
                 "Would you rather know everything about 2027 or be surprised?",
                 "Would you rather have a month of holiday every year or one very long holiday every five years?",
-                "Would you rather celebrate with a big dinner or have an adventure outdoors?",
                 "Would you rather get one wish for yourself or one wish for the world?",
                 "Would you rather live in a very big city or a quiet village?",
-        "Would you rather have lived a hundred years ago or live a hundred years from now?"
+                "Would you rather have lived a hundred years ago or live a hundred years from now?",
+                "Would you rather have a pet dragon or a pet unicorn?"
               ]
             },
             {
               "type": "talk",
               "title": "Your turn to ask.",
               "items": [
-                "Make your own “If you could…, what would you…?” question for your teacher."
+                "Make your own “Would you rather…?” question for your teacher."
               ]
             }
           ]
@@ -2196,38 +2182,37 @@
         {
           "stage": "production",
           "title": "Plans for 2027",
-          "minutes": 8,
+          "minutes": 9,
           "blocks": [
             {
               "type": "list",
-              "title": "🔮 Talking about the future",
+              "title": "🔮 Let’s look into 2027",
               "items": [
                 "I’m **planning to**… / I’m **hoping to**… / I’d **like to**…",
                 "I’m **looking forward to** + -ing: I’m looking forward to travelling.",
-                "**Fingers crossed!** (informal) — I hope it will happen."
+                "**Fingers crossed!** (informal) means: I hope it will happen."
               ]
             },
             {
               "type": "talk",
               "title": "Let’s talk about next year.",
               "items": [
-                "What are you looking forward to in 2027?",
-                "Do you usually make New Year resolutions? (Why / Why not?)",
-                "What is one skill you want to improve next year?",
-                "Where would you like to be in five years? (Why?)",
-                "What is the most important thing you have learned in 2026?"
+                "Imagine it is 31 December 2027. What is the best thing that happened to you this year?",
+                "Say three newspaper headlines about your year. (“Varya wins…”, “Varya finally finds…”)",
+                "What is one small new habit you want to start?",
+                "Where would you go if all the tickets in the world were free?",
+                "What would you like to learn just for fun?"
               ]
             },
             {
               "type": "list",
-              "title": "🏁 Today you can",
+              "title": "🏁 Today you",
               "items": [
-                "describe a picture: what, where, how it feels;",
-                "choose and explain with conditionals: If I could…, I would…;",
-                "tell about a celebration and say what you remember;",
-                "say it better with linking phrases (on the other hand, as a consequence);",
-                "talk about plans and hopes: planning to, looking forward to, fingers crossed;",
-                "save new words in My words with ＋. Next: the pack and the New Year wheel 🎡."
+                "told true stories and clever lies;",
+                "explained words without saying them;",
+                "made up stories from emojis;",
+                "chose between crazy options and said why;",
+                "looked into your 2027. Next: the pack, and the New Year wheel 🎡."
               ]
             }
           ]
@@ -2445,20 +2430,21 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Spin the wheel and open your window. Read your message aloud. Then say: if this came true, what would you do?"
+              "text": "2027 is the Year of the Goat 🐐. Spin the wheel three times and get your three predictions. After each one, say how you feel about it!"
             },
             {
               "type": "wheel",
+              "limit": 3,
               "items": [
-                "May the day you open your IELTS result be one of the happiest days of 2027.",
-                "You will speak English so naturally that a stranger will ask, “Did you study abroad?”",
-                "An animal will make you laugh on a gloomy day. Take a photo!",
-                "You will visit a city you have only ever seen in photos. Start packing!",
-                "May every exam ask you exactly what you revised the night before.",
-                "A brilliant idea will come to you when you least expect it. Keep a notebook nearby!",
-                "May you find exactly the right word at exactly the right moment.",
-                "May 2027 bring you more surprises than deadlines, and more snacks than surprises.",
-                "One brave decision will open a door you didn’t even know was there."
+                "In 2027 you will do something so brave that you will tell the story for the rest of your life.",
+                "A trip you have dreamed about for years will finally happen. Your suitcase is already waiting!",
+                "May your English take you somewhere you never expected: a new friend, a big stage or a dream university.",
+                "You will get exactly the IELTS score you wanted, and you will scream with joy. In a good way!",
+                "An animal with four legs will steal your heart and half of your sofa. Start saving snacks!",
+                "One ordinary Tuesday will turn into the best day of the year. Keep your phone charged for the photos!",
+                "You will finish something big that you started in 2026, and everyone will say: “We knew you could!”",
+                "May the Year of the Goat bring you luck, calm and great food. Climb high, like a goat on a mountain!",
+                "The biggest worry of today will become a funny story that you tell at a party in 2027."
               ]
             }
           ]

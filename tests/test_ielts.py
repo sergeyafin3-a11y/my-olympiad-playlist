@@ -1298,9 +1298,10 @@ class EngineKept(unittest.TestCase):
 
 
 class ChristmasLesson(unittest.TestCase):
-    """Урок 28.12: новогодний разговорный урок наравне с остальными IELTS-уроками (учитель 23.12): картинки, игры, conditionals из прошлой недели,
-    лексика B1–B2 для Band 6–6.5, в самом конце колесо. Reading-заданий здесь нет, домашку (Reading-тесты на каникулы) учитель задаёт сама."""
-    TITLES = ["Warm-up", "Last week, differently", "Describe the picture", "Two truths and a lie", "Awards of 2026", "Speaking Part 2 and 3", "Would you rather", "Plans for 2027"]
+    """Урок 28.12 (учитель 23.12 и 24.12): рождественский урок — лёгкий, игровой, весёлый, «минимум IELTS»: без Describe the picture и Part 2/3.
+    Игры: Two truths and a lie (с рулеткой тем для учителя), Awards of 2026, Explain without saying, Emoji stories, Would you rather с картинками.
+    В конце — колесо на три предсказания. Reading-заданий нет; домашку (Reading-тесты на каникулы) учитель задаёт сама."""
+    TITLES = ["Warm-up", "Last week’s words", "Two truths and a lie", "Awards of 2026", "Explain without saying", "Emoji stories", "Would you rather", "Plans for 2027"]
 
     def setUp(self):
         d = ielts("i5", 0, expose="window.IELTS")["exposed"]
@@ -1311,20 +1312,69 @@ class ChristmasLesson(unittest.TestCase):
     def step(self, title):
         return [s for s in self.full["steps"] if s["title"] == title][0]
 
+    def roulette(self, title):
+        return [b for b in self.step(title)["blocks"] if b["type"] == "roulette"][0]
+
     def test_shape_is_one_hour_without_homework(self):
         self.assertEqual(self.full["date"], "2026-12-28")
         self.assertEqual([s["title"] for s in self.steps], self.TITLES)
+        self.assertEqual([s["minutes"] for s in self.steps], [6, 5, 10, 7, 8, 6, 9, 9])
         self.assertEqual(sum(s["minutes"] for s in self.steps), 60)
         self.assertEqual([s["title"] for s in self.full["steps"]][-2:], ["Vocabulary pack", "New Year wheel"])
         self.assertFalse([s for s in self.full["steps"] if s.get("home")], "домашку (Reading-тесты) задаёт учитель сама")
         self.assertFalse(self.full.get("snow"), "снег по экрану не идёт; он только внутри колеса")
         self.assertTrue(self.full["aims"][0].startswith("🎯 Goal:"))
+        self.assertIn("have fun", self.full["aims"][0])
 
-    def test_no_reading_tasks_and_only_speaking_blocks(self):
+    def test_it_is_a_game_lesson_not_an_exam_lesson(self):
+        text = json.dumps(self.steps, ensure_ascii=False).lower()
+        for bad in ("speaking part", "describe the picture", "describe a ", "band ", "examiner", "ielts", "part 2", "part 3", "in the foreground"):
+            self.assertNotIn(bad, text, bad)
         for s in self.steps:
             for b in s["blocks"]:
-                self.assertIn(b["type"], ("brief", "list", "talk", "speak", "timer", "reveal", "roulette", "pics"), s["title"])
+                self.assertIn(b["type"], ("brief", "list", "talk", "timer", "roulette", "pics"), s["title"])
                 self.assertFalse(b.get("task"))
+        games = sum(1 for s in self.steps for b in s["blocks"] if b["type"] == "roulette")
+        self.assertGreaterEqual(games, 6, "много игр с рулеткой")
+
+    def test_two_truths_and_a_lie_has_ideas_for_the_teacher_too(self):
+        st = self.step("Two truths and a lie")
+        text = json.dumps(st, ensure_ascii=False)
+        for must in ("two are true, one is a lie", "Never have I ever", "Fact or fib", "Lie detector"):
+            self.assertIn(must, text)
+        r = self.roulette("Two truths and a lie")
+        self.assertGreaterEqual(len(r["items"]), 10, "темы для трёх предложений: подсказки, чтобы не придумывать на ходу")
+        self.assertEqual(len(set(r["items"])), len(r["items"]))
+        self.assertIn("timer", [b["type"] for b in st["blocks"]])
+
+    def test_awards_include_what_you_ate_or_cooked(self):
+        r = self.roulette("Awards of 2026")
+        self.assertGreaterEqual(len(r["items"]), 8)
+        self.assertTrue(any("ate or cooked" in i for i in r["items"]))
+        self.assertTrue(any("funniest" in i for i in r["items"]))
+        self.assertEqual(len(set(r["items"])), len(r["items"]))
+
+    def test_explain_without_saying_cards_have_forbidden_words(self):
+        r = self.roulette("Explain without saying")
+        self.assertGreaterEqual(len(r["items"]), 10)
+        for i in r["items"]:
+            self.assertRegex(i, r"^\*\*[^*]+\*\* — don’t say: \w+, \w+, \w+$", i)
+
+    def test_emoji_stories_are_three_emojis_each(self):
+        r = self.roulette("Emoji stories")
+        self.assertGreaterEqual(len(r["items"]), 8)
+        for i in r["items"]:
+            self.assertEqual(i.count("→"), 2, i)
+            self.assertNotRegex(i, "[A-Za-z]", i)
+
+    def test_would_you_rather_has_pictures_and_cards(self):
+        st = self.step("Would you rather")
+        pics = [b for b in st["blocks"] if b["type"] == "pics"][0]["items"]
+        self.assertEqual(len(pics), 3)
+        self.assertTrue(all(x["ask"].startswith("Would you rather") for x in pics))
+        r = self.roulette("Would you rather")
+        self.assertGreaterEqual(len(r["items"]), 8)
+        self.assertTrue(all(i.startswith("Would you rather") for i in r["items"]))
 
     def test_pictures_are_free_photos_not_repeated(self):
         mine = [self.full["cover"]] + [s["image"] for s in self.steps if s.get("image")] + [x["src"] for s in self.steps for b in s["blocks"] if b["type"] == "pics" for x in b["items"]]
@@ -1336,47 +1386,19 @@ class ChristmasLesson(unittest.TestCase):
             self.assertNotIn(p, others, "уже было в другом уроке: " + p)
             self.assertIn(p.split("/")[-1], credits, "источник фото записан")
         pics = [b for s in self.steps for b in s["blocks"] if b["type"] == "pics"][0]["items"]
-        heroes = [s["image"] for s in self.steps if s.get("image")]
-        self.assertFalse(set(heroes) & {x["src"] for x in pics}, "та же картинка сверху и в карточке")
-        self.assertEqual(len(pics), 3)
-        self.assertEqual(len({x["src"] for x in pics}), 3)
+        self.assertFalse(set(s["image"] for s in self.steps if s.get("image")) & {x["src"] for x in pics}, "та же картинка сверху и в карточке")
 
-    def test_last_week_recycles_the_homework_words_and_pack(self):
-        step = self.step("Last week, differently")
-        text = json.dumps(step, ensure_ascii=False).lower()
+    def test_last_week_words_come_back_as_a_game(self):
+        r = self.roulette("Last week’s words")
+        text = json.dumps(r, ensure_ascii=False).lower()
         for w in ("subsidise", "exacerbate", "contaminate", "diminish", "congestion", "afflicted", "depletion", "surpass"):
             self.assertIn(w, text, "слово домашки 21.12: " + w)
-        self.assertIn("section 9", text, "пак прошлой недели — раздел 9")
-        # «Say it better» берёт фразы именно из пака 21.12 (i4, Section 9), а не из старых паков
-        i4 = [l for l in self.all if l["id"] == "i4"][0]
-        pack = [s for s in i4["steps"] if s["title"] == "Vocabulary pack"][0]
-        self.assertEqual(i4["steps"].index(pack) + 1, 9)
-        have = {x["e"] for b in pack["blocks"] if b["type"] == "vocab" for x in b["items"]}
-        ideas = [b for b in step["blocks"] if b["type"] == "reveal"][0]["text"].lower()
-        used = [e for e in have if e.lower() in ideas]
-        self.assertGreaterEqual(len(used), 5, "идеи построены на фразах пака 21.12: " + str(used))
-        self.assertEqual(step["blocks"][0]["title"], "🔁 Say it better")
-        for bad in ("octopus", "friend", "is done", "no checking"):
-            self.assertNotIn(bad, text)
-        self.assertNotIn("minitask", [b["type"] for b in step["blocks"]])
+        self.assertNotIn("minitask", [b["type"] for b in self.step("Last week’s words")["blocks"]])
 
-    def test_conditionals_come_back_in_speaking(self):
-        text = json.dumps(self.step("Would you rather"), ensure_ascii=False)
-        for must in ("would", "If I had to choose", "If I could"):
+    def test_plans_are_light_and_end_with_what_we_did_today(self):
+        text = json.dumps(self.step("Plans for 2027"), ensure_ascii=False)
+        for must in ("Today you", "headlines", "looking forward to", "Fingers crossed", "31 December 2027"):
             self.assertIn(must, text)
-        r = [b for b in self.step("Would you rather")["blocks"] if b["type"] == "roulette"][0]
-        self.assertGreaterEqual(len(r["items"]), 8)
-        self.assertTrue(all(i.startswith("Would you rather") for i in r["items"]))
-        self.assertNotIn("mixed", text.lower())
-
-    def test_games_have_enough_content(self):
-        r = [b for b in self.step("Awards of 2026")["blocks"] if b["type"] == "roulette"][0]
-        self.assertGreaterEqual(len(r["items"]), 8)
-        self.assertEqual(len({i for i in r["items"]}), len(r["items"]))
-        self.assertIn("Two truths", self.step("Two truths and a lie")["title"])
-        p2 = [b for b in self.step("Speaking Part 2 and 3")["blocks"] if b["type"] == "speak"][0]
-        self.assertEqual(p2["title"], "Describe a celebration that you enjoyed.")
-        self.assertEqual(len(p2["plan"]), 4)
 
     def test_every_screen_is_english_except_the_pack_translations(self):
         for i, s in enumerate(self.full["steps"]):
@@ -1385,11 +1407,6 @@ class ChristmasLesson(unittest.TestCase):
                 continue
             self.assertNotRegex(html, "[А-Яа-яЁё]", s["title"])
             self.assertNotRegex(html, "undefined|NaN", s["title"])
-
-    def test_today_you_can_and_future_phrases(self):
-        text = json.dumps(self.step("Plans for 2027"), ensure_ascii=False)
-        for must in ("Today you can", "looking forward to", "planning to", "Fingers crossed", "conditionals"):
-            self.assertIn(must, text)
 
     def test_vocabulary_pack_b1_b2_with_strong_and_weak_phrases(self):
         blocks = [b for b in self.step("Vocabulary pack")["blocks"] if b["type"] == "vocab"]
@@ -1438,23 +1455,33 @@ class NewYearWheel(unittest.TestCase):
             if l["id"] != "i5":
                 self.assertFalse([s for s in l["steps"] if s.get("festive")])
 
-    def test_nine_different_messages_in_simple_english(self):
+    def test_nine_different_grand_messages_in_simple_english(self):
+        # Учитель 24.12: «что-то побольше, грандиознее»; на экране открываются три из девяти.
         self.assertEqual(len(self.items), 9)
         self.assertEqual(len(set(self.items)), 9)
         for t in self.items:
             self.assertNotRegex(t, "[А-Яа-яЁё]")
-            self.assertLessEqual(len(t.split()), 20, "прочитать с экрана за один вдох: " + t)
-        self.assertGreaterEqual(sum(t.startswith("May ") for t in self.items), 3, "пожелания")
-        self.assertGreaterEqual(sum(" will " in t for t in self.items), 3, "предсказания")
+            self.assertLessEqual(len(t.split()), 30, "прочитать с экрана за один вдох: " + t)
+            self.assertGreaterEqual(len(t.split()), 14, "послание должно быть крупным, а не в одну строку: " + t)
+        self.assertGreaterEqual(sum(t.startswith("May ") or " May " in t for t in self.items), 2, "пожелания")
+        self.assertGreaterEqual(sum(" will " in t for t in self.items), 5, "предсказания")
         self.assertIn("2027", " ".join(self.items))
 
     def test_messages_are_for_varya_not_random(self):
         # Учитель 23.12: «не просто рандомные предсказания, а то, что она реально любит»; художку она уже закончила, олимпиада — не вспоминаем.
         text = " ".join(self.items).lower()
-        for theme in ("ielts", "english", "animal", "city", "exam", "word", "snacks"):
+        for theme in ("ielts", "english", "animal", "trip", "goat", "snacks", "story"):
             self.assertIn(theme, text, theme)
         for bad in ("olympiad", "drawing", "painting", "art school"):
             self.assertNotIn(bad, text)
+
+    def test_wheel_gives_three_predictions_and_a_goat_is_drawn(self):
+        block = self.s["blocks"][self.k]
+        self.assertEqual(block["limit"], 3)
+        self.assertIn("Year of the Goat", json.dumps(self.s, ensure_ascii=False))
+        html = self.page()
+        self.assertIn('class="lw-goat"', html, "коза в центре колеса")
+        self.assertEqual(html.count('class="lw-win"'), 9)
 
     def test_windows_are_closed_before_the_first_spin(self):
         html = self.page()
@@ -1477,16 +1504,25 @@ class NewYearWheel(unittest.TestCase):
             off = (out["g"]["rot"] + cur * 40) % 360
             self.assertLess(min(off, 360 - off), 16, "стрелка внутри сектора")
 
-    def test_every_window_opens_once_then_all_can_be_closed(self):
+    def test_three_spins_then_the_three_predictions_are_listed(self):
         g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
-        out = self.page(self.spin(9), "{html: %s, g: %s}" % (self.PAGE, g))
-        self.assertEqual(sorted(out["g"]["seen"]), list(range(9)))
-        out = self.page(self.spin(9) + [["click", "lswclose", self.key]], self.PAGE)
-        self.assertNotIn("data-lswheel=", out, "все открыты — крутить нечего")
-        self.assertIn("data-lswreset=", out)
-        out = self.page(self.spin(9) + [["click", "lswclose", self.key], ["click", "lswreset", self.key]], self.PAGE)
-        self.assertNotIn("lw-win open", out)
-        self.assertIn("data-lswheel=", out)
+        out = self.page(self.spin(3), "{html: %s, g: %s}" % (self.PAGE, g))
+        self.assertEqual(len(set(out["g"]["seen"])), 3)
+        # четвёртое и пятое нажатия ничего не открывают
+        more = self.page(self.spin(5), "{g: %s}" % g)
+        self.assertEqual(len(more["g"]["seen"]), 3, "после трёх предсказаний колесо больше не крутится")
+        both = self.page(self.spin(3) + [["click", "lswclose", self.key]], "{html: %s, g: %s}" % (self.PAGE, g))
+        done = both["html"]
+        self.assertNotIn("data-lswheel=", done)
+        self.assertIn("data-lswreset=", done)
+        self.assertIn("Your 3 predictions for 2027", done)
+        for j in both["g"]["seen"]:
+            self.assertTrue(self.items[j][:30] in done, "все три послания перечислены в конце: " + self.items[j][:30])
+        self.assertEqual(done.count("lw-win open"), 3)
+        again = self.page(self.spin(3) + [["click", "lswclose", self.key], ["click", "lswreset", self.key]], self.PAGE)
+        self.assertNotIn("lw-win open", again)
+        self.assertNotIn("Your 3 predictions", again)
+        self.assertIn("data-lswheel=", again)
 
     def test_broken_saved_state_does_not_break_the_wheel(self):
         for bad in ({"seen": "x", "cur": 99, "rot": "y", "open": True}, {"seen": [1, 1, 50, None], "cur": 1, "rot": 5}):
@@ -1526,7 +1562,7 @@ class NewYearWheel(unittest.TestCase):
 
     def test_angle_is_right_after_every_spin(self):
         g = "JSON.parse(store['olymp-lessons']).games['%s']" % self.key
-        for n in (2, 5, 9):
+        for n in (1, 2, 3):
             st = self.page(self.spin(n), g)
             off = (st["rot"] + st["cur"] * 40) % 360
             self.assertLess(min(off, 360 - off), 16, n)

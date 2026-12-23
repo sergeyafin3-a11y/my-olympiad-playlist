@@ -165,6 +165,7 @@
     ".lw-drift{position:absolute;left:0;bottom:0;width:100%;height:64px;pointer-events:none}",
     ".lw-disc{position:relative;width:min(470px,100%,max(280px,calc(100vh - 350px)));margin:0 auto}.lw-disc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}.lw-disc .lw-ptr{position:absolute;z-index:1;top:-6%;left:50%;width:15%;margin-left:-7.5%;transform-origin:50% 8%}",
     ".lw-num{font:800 15px var(--head);text-anchor:middle}",
+    ".lw-sumbox{position:relative;z-index:1;margin:18px auto 0;max-width:520px;padding:16px 20px;border-radius:18px;background:#FFF6E0;color:#43170C;text-align:left}.lw-sumbox h3{font-family:var(--head);font-size:20px;margin:0 0 8px;text-align:center}.lw-sumbox ol{margin:0;padding-left:22px}.lw-sumbox li{margin-top:8px;font-size:17px;line-height:1.4}",
     ".lw-go{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:20px}.lw-go .spin{border:0;border-radius:99px;padding:15px 34px;font:800 20px var(--head);color:#4A1206;background:linear-gradient(#FFE79A,#F2B632);box-shadow:0 6px 0 #A86E10,0 14px 24px rgba(0,0,0,.35);cursor:pointer}.lw-go .spin:active{transform:translateY(4px);box-shadow:0 2px 0 #A86E10}.lw-go .spin:disabled{opacity:.6;cursor:default}.lw-go .ghost{color:#FFF6E0;border-color:rgba(255,246,224,.5)}.lw-go small{flex-basis:100%;font-size:15px;color:#FFF6E0}",
     ".lw-show{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px;background:rgba(8,15,38,.93);perspective:1400px}",
     ".lw-card{position:relative;box-sizing:border-box;width:min(520px,82%);min-height:340px;border:10px solid #FFF6E0;border-radius:50% 50% 10px 10px/34% 34% 3% 3%;box-shadow:0 0 90px rgba(255,205,96,.55);background:radial-gradient(ellipse at 50% 60%,#FFF9E6 0,#FFE6A6 70%,#FFCF6B 100%);transform-style:preserve-3d}",
@@ -329,6 +330,16 @@
     return g;
   }
   var BELL = '<path d="M0-20C-13-20-14-5-16 7-17 13-22 15-22 19H22C22 15 17 13 16 7 14-5 13-20 0-20Z" fill="url(#lwGold)"/><path d="M-9-9C-11-3-11 3-12 10" fill="none" stroke="#FFF7D6" stroke-width="3" stroke-linecap="round"/><circle cy="22" r="5" fill="#A86E10"/>';
+  // limit — сколько посланий можно открыть (учитель 23.12: «три предсказания на 2027 год»); без limit открываются все окошки.
+  function wheelLimit(b, n) { var l = Math.floor(+b.limit); return l > 0 && l < n ? l : n; }
+  // Коза в центре колеса: 2027-й — год козы.
+  var GOAT = '<g class="lw-goat"><path d="M-8-22C-9-35-23-42-31-34-24-35-19-28-14-20Z" fill="#C98B1B"/><path d="M8-22C9-35 23-42 31-34 24-35 19-28 14-20Z" fill="#C98B1B"/>' +
+    '<path d="M-14-30-20-33M-17-25-24-27" stroke="#8A5A0E" stroke-width="1.5" stroke-linecap="round"/><path d="M14-30 20-33M17-25 24-27" stroke="#8A5A0E" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<ellipse cx="-22" cy="-9" rx="11" ry="4.2" transform="rotate(18 -22 -9)" fill="#EBD5BC"/><ellipse cx="22" cy="-9" rx="11" ry="4.2" transform="rotate(-18 22 -9)" fill="#EBD5BC"/>' +
+    '<path d="M-13-20C-13-28 13-28 13-20L10 10C9 19 4 22 0 22S-9 19-10 10Z" fill="#fff" stroke="#E4D6BC" stroke-width="1"/>' +
+    '<ellipse cx="-6" cy="-9" rx="3.4" ry="2.6" fill="#F2B632"/><ellipse cx="6" cy="-9" rx="3.4" ry="2.6" fill="#F2B632"/><ellipse cx="-6" cy="-9" rx="2.2" ry=".9" fill="#2B1208"/><ellipse cx="6" cy="-9" rx="2.2" ry=".9" fill="#2B1208"/>' +
+    '<path d="M-2.5 11.5h0M2.5 11.5h0" stroke="#43170C" stroke-width="2.4" stroke-linecap="round"/><path d="M-4 16Q0 18.5 4 16" fill="none" stroke="#43170C" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<path d="M-4.5 21Q0 40 4.5 21Z" fill="#fff" stroke="#CDBB95" stroke-width="1.3"/><path d="M-13 14Q0 22 13 14" fill="none" stroke="#D8333F" stroke-width="4" stroke-linecap="round"/></g>';
   function wheelBells(side) {
     return '<svg class="lw-bell ' + side + '" viewBox="-46 -12 92 104" aria-hidden="true"><path d="M0-12V20" stroke="#A3212B" stroke-width="4"/><g transform="translate(-15 47) rotate(20)">' + BELL + '</g><g transform="translate(15 47) rotate(-20)">' + BELL + '</g>' +
       '<path d="M0 20C-12 4-34 4-32 18-30 32-10 30 0 20 12 4 34 4 32 18 30 32 10 30 0 20ZM-2 22-16 46-8 44-4 50 2 24ZM2 22 16 46 8 44 4 50-2 24Z" fill="#D8333F"/><circle cy="20" r="6" fill="#A3212B"/></svg>';
@@ -343,7 +354,7 @@
     return h + '</svg>';
   }
   function wheelBlock(key, b) {
-    var n = b.items.length, a = 360 / n, g = wheelState(key, n), r = Math.PI * a / 360, X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), done = g.seen.length >= n;
+    var n = b.items.length, a = 360 / n, g = wheelState(key, n), r = Math.PI * a / 360, X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), lim = wheelLimit(b, n), done = g.seen.length >= lim;
     var sect = ["#B3262E", "#F6E9CF", "#1F6048"], shut = ["#F6E9CF", "#B3262E", "#F2B632"], slat = ["#D9C7A2", "#8E1A22", "#B97F14"];
     var h = '<div class="ls-wheel" data-wheel="' + key + '">' + wheelLights() + wheelBells("l") + wheelBells("r") +
       '<svg class="lw-drift" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C130 4 250 18 380 36S640 8 760 22 860 34 900 26V64H0Z" fill="#C9DAF5"/><path d="M0 50C160 28 300 34 450 48S720 34 900 46V64H0Z" fill="#fff"/></svg>' +
@@ -360,10 +371,11 @@
           '<path d="M-19-9H-4M4-9H19M-19-1H-4M4-1H19M-19 16H-4M4 16H19M-19 23H-4M4 23H19M0-31V29" stroke="' + slat[c] + '" stroke-width="2.5"/><circle cy="7" r="12.5" fill="#fff"/><text class="lw-num" y="12.5" fill="#43170C" data-a="' + j * a + '" transform="rotate(' + (-(g.rot + j * a)).toFixed(2) + ' 0 7)">' + (j + 1) + '</text>') +
         '<path d="M-33 34C-33 28-20 31-12 30S8 31 16 29 33 28 33 34V39H-33Z" fill="#fff"/></g></g>';
     });
-    h += '</g><circle r="34" fill="url(#lwGold)"/><path d="M0-25 6-9 23-8 10 3 15 20 0 10-15 20-10 3-23-8-6-9Z" fill="#fff"/></svg></div>' +
-      '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">↺ Close all the windows</button>' : '<button class="spin" data-lswheel="' + key + '"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
+    h += '</g><circle r="34" fill="url(#lwGold)"/>' + GOAT + '</svg></div>' +
+      '<div class="lw-go">' + (done ? '<button class="ghost" data-lswreset="' + key + '">' + (lim < n ? '↺ Spin again from the start' : '↺ Close all the windows') + '</button>' : '<button class="spin" data-lswheel="' + key + '"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
       (g.cur != null ? '<button class="ghost" data-lswopen="' + key + '">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
     if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + '</b><p>' + rich(b.items[g.cur]) + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="ghost" data-lswclose="' + key + '">Back to the wheel</button></div>';
+    if (done && !g.open && lim < n) h += '<div class="lw-sumbox"><h3>🐐 Your ' + lim + ' predictions for 2027</h3><ol>' + g.seen.map(function (j) { return '<li>' + rich(b.items[j]) + '</li>'; }).join("") + '</ol></div>';
     return h + '</div>';
   }
   var SPIN = false;   // колесо крутится: второе нажатие не считается
@@ -377,9 +389,9 @@
     setTimeout(function () { w.classList.remove("ring"); }, 3000);
   }
   function wheelSpin(key) {
-    var n = blockOf(key).items.length, a = 360 / n, g = wheelState(key, n), pool = [];
+    var wb = blockOf(key), n = wb.items.length, a = 360 / n, g = wheelState(key, n), pool = [];
     for (var j = 0; j < n; j++) if (g.seen.indexOf(j) < 0) pool.push(j);
-    if (SPIN || g.open || !pool.length) return;
+    if (SPIN || g.open || !pool.length || g.seen.length >= wheelLimit(wb, n)) return;
     var win = pool[Math.floor(Math.random() * pool.length)], from = g.rot;
     // Останавливается не ровно посередине сектора, но и не у границы: спорить, что выпало, не придётся.
     var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
