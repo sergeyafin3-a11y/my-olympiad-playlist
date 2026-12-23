@@ -3,7 +3,7 @@ window.LEXIS.push(
   {
     id: "lx-pv-core", group: "Phrasal verbs", title: "Essentials: put off, take up, give up, turn down…",
     rule: {
-      intro: "A phrasal verb is a verb + a particle, and you often cannot guess the meaning from the parts. At the olympiad you must choose the particle and also put the verb in the right form.",
+      intro: "A phrasal verb is a verb + a particle, and you often cannot guess the meaning from the parts. In IELTS you need the right particle and also the right form of the verb.",
       blocks: [
         { h: "Saying no, cancelling, stopping", rows: [
           ["put off", "move to a later time (= postpone): The meeting was put off until Friday."],
@@ -44,9 +44,9 @@ window.LEXIS.push(
     ]
   },
   {
-    id: "lx-pv-advanced", group: "Phrasal verbs", title: "Olympiad level: come up with, put up with, live up to…",
+    id: "lx-pv-advanced", group: "Phrasal verbs", title: "Advanced: come up with, put up with, live up to…",
     rule: {
-      intro: "The olympiad loves three-part verbs (verb + adverb + preposition) and verbs with several meanings. Learn them as single words: you cannot move the particles.",
+      intro: "Three-part verbs (verb + adverb + preposition) and verbs with several meanings are common in Reading texts and in Speaking. Learn them as single words: you cannot move the particles.",
       blocks: [
         { h: "Three-part verbs: the particles stay together", rows: [
           ["come up with", "think of (an idea or plan): She came up with a brilliant plan."],
@@ -129,7 +129,7 @@ window.LEXIS.push(
   {
     id: "lx-prep-none", group: "Prepositions", title: "Verbs with NO preposition: await, discuss, enter, marry, resemble…",
     rule: {
-      intro: "Because of Russian, you may want to add an extra preposition: “discuss about”, “marry with”, “answer to”. At the final of the All-Russian Olympiad this is a classic “find the extra word” task.",
+      intro: "Because of Russian, you may want to add an extra preposition: “discuss about”, “marry with”, “answer to”. This is a very common mistake in Writing and Speaking.",
       blocks: [
         { h: "Verbs with no preposition", rows: [
           ["await sth", "wait for: We await your reply. But: We wait for your reply."],

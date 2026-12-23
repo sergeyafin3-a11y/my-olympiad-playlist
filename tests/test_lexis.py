@@ -1,12 +1,13 @@
-"""Olympiad lexis: словообразование, фразовые глаголы, предлоги, идиомы, игра слов, поиск лишнего слова."""
+"""IELTS lexis: синонимы и пересказ, связки и Writing, лексика по темам, Speaking, словообразование, фразовые глаголы, предлоги, идиомы.
+Учитель 23.12: олимпиады больше нет, лексики мало — добавить IELTS-темы."""
 import json
 import pathlib
 import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["lexis-wf", "lexis-pv", "lexis-wp"]
-GROUPS = {"Word formation", "Phrasal verbs", "Prepositions", "Collocations & idioms", "Word play", "Error hunt"}
+FILES = ["lexis-ielts", "lexis-wf", "lexis-pv", "lexis-wp"]
+GROUPS = {"Synonyms & paraphrase", "Linking & Writing", "Topic vocabulary", "Speaking", "Word formation", "Phrasal verbs", "Prepositions", "Collocations & idioms"}
 
 
 def run_js(body):
@@ -24,7 +25,7 @@ class Content(unittest.TestCase):
         info = run_js("return L.map(function(t){ return [t.id, t.group, t.items.length]; });")
         ids = [t[0] for t in info]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(info), 13)
+        self.assertEqual(len(info), 20)
         self.assertEqual({t[1] for t in info}, GROUPS)
         for tid, _, n in info:
             self.assertEqual(n, 10, tid)
@@ -62,6 +63,54 @@ class Content(unittest.TestCase):
           return bad;
         """)
         self.assertEqual(r, [])
+
+
+class IeltsTopics(unittest.TestCase):
+    def test_ten_new_ielts_topics_with_a_rule_and_enough_typing(self):
+        r = run_js("""return L.filter(function(t){ return /^lx-ielts-/.test(t.id); }).map(function(t){
+          return [t.id, t.group, t.items.length, t.items.filter(function(i){ return i.type === "text"; }).length,
+                  t.rule.blocks.length, (t.rule.tips || []).length]; });""")
+        self.assertEqual(len(r), 10)
+        for tid, group, n, texts, blocks, tips in r:
+            self.assertEqual(n, 10, tid)
+            self.assertGreaterEqual(texts, 2, tid)
+            self.assertGreaterEqual(blocks, 2, tid)
+            self.assertGreaterEqual(tips, 2, tid)
+        self.assertEqual({x[1] for x in r}, {"Synonyms & paraphrase", "Linking & Writing", "Topic vocabulary", "Speaking"})
+
+    def test_letter_hints_match_the_answers(self):
+        r = run_js("""
+          var bad = [];
+          L.forEach(function(t){ t.items.forEach(function(it, i){
+            if (it.type !== "text") return;
+            var m = it.q.match(/\\b([A-Za-z])(_+)\\b/), n = it.q.match(/(\\d+) letters/);
+            if (m && n && (1 + m[2].length !== +n[1] || it.accept[0].length !== +n[1])) bad.push(t.id + "#" + (i + 1)); }); });
+          return bad;""")
+        self.assertEqual(r, [])
+
+    def test_choice_options_are_unique_and_answers_are_spread(self):
+        r = run_js("""
+          var bad = [], pos = [0, 0, 0, 0];
+          L.forEach(function(t){ if (!/^lx-ielts-/.test(t.id)) return;
+            t.items.forEach(function(it, i){ if (it.type !== "choice") return;
+              if (it.opts.filter(function(o, k, a){ return a.indexOf(o) === k; }).length !== it.opts.length) bad.push(t.id + "#" + (i + 1)); pos[it.a]++; }); });
+          return {bad: bad, pos: pos};""")
+        self.assertEqual(r["bad"], [])
+        total = sum(r["pos"])
+        self.assertGreater(total, 50)
+        for k in range(4):
+            self.assertGreaterEqual(r["pos"][k], total * 0.15, "правильный ответ не должен чаще всего стоять на одном месте: %s" % r["pos"])
+            self.assertLessEqual(r["pos"][k], total * 0.40, "правильный ответ не должен чаще всего стоять на одном месте: %s" % r["pos"])
+
+    def test_no_olympiad_left_in_lexis(self):
+        import re
+        for f in [ROOT / "js" / "lexis-ui.js"] + sorted((ROOT / "data" / "lexis").glob("*.js")):
+            src = f.read_text(encoding="utf-8").replace("olymp-lexis", "")
+            self.assertNotRegex(src, r"(?i)olymp", f.name)
+
+    def test_page_loads_the_ielts_file_first(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertLess(html.index("lexis-ielts.js?v="), html.index("lexis-wf.js?v="))
 
 
 class Titles(unittest.TestCase):

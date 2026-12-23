@@ -1,6 +1,5 @@
-// Olympiad lexis: то, что реально спрашивают на финале и региональном этапе ВсОШ —
-// словообразование, фразовые глаголы, предлоги, идиомы, игра слов, «найди лишнее слово».
-// Устроено как грамматика: подсказка + 10 вопросов, плюс смешанный тест «как на олимпиаде».
+// IELTS lexis: слова и выражения для Reading, Writing и Speaking (Band 6–7) — словообразование, фразовые глаголы, предлоги,
+// синонимы и пересказ, связки, лексика по темам. Устроено как грамматика: подсказка + 10 вопросов, плюс смешанный тест из всех тем.
 // Проверка ответов — общая, из js/grammar.js; оформление правил — из стилей грамматики.
 (function () {
   var A = window.App, G = window.Grammar, L = window.LEXIS || [], esc = A.esc;
@@ -11,8 +10,10 @@
     "Phrasal verbs": { icon: "🧗", color: "#5B7CFF" },
     "Prepositions": { icon: "📍", color: "#2EC4D6" },
     "Collocations & idioms": { icon: "💬", color: "#C77DFF" },
-    "Word play": { icon: "🎲", color: "#FF7AB6" },
-    "Error hunt": { icon: "🔍", color: "#FF6B6B" }
+    "Synonyms & paraphrase": { icon: "⭐", color: "#FFD23F" },
+    "Linking & Writing": { icon: "✍️", color: "#3DDC97" },
+    "Topic vocabulary": { icon: "🌍", color: "#FF7AB6" },
+    "Speaking": { icon: "🗣️", color: "#FF6B6B" }
   };
   function gs(g) { return GROUP_STYLE[g] || { icon: "🔥", color: COLOR }; }
   // «Nouns: -ment, -ness…» → крупно «Nouns», мелко «-ment, -ness…»
@@ -53,8 +54,8 @@
 
   function overview() {
     var h = '<div style="--c:' + COLOR + '"><div class="tabtop"></div>' +
-      '<div class="album"><span class="sq" aria-hidden="true">🔥</span><div><span class="eyebrow" style="color:#DADADA">Vocabulary for the olympiad</span><h1>Olympiad lexis</h1><p>' + L.length + ' topics · tip + 10 questions each</p></div></div>' +
-      '<p class="howto">What the olympiad asks most often. Open a topic: read the tip, then answer <b>10 questions</b>. Or take a <b>mixed test</b> from all topics.</p>' +
+      '<div class="album"><span class="sq" aria-hidden="true">🔥</span><div><span class="eyebrow" style="color:#DADADA">Vocabulary for IELTS</span><h1>IELTS lexis</h1><p>' + L.length + ' topics · tip + 10 questions each</p></div></div>' +
+      '<p class="howto">Words and phrases for IELTS Reading, Writing and Speaking. Open a topic: read the tip, then answer <b>10 questions</b>. Or take a <b>mixed test</b> from all topics.</p>' +
       '<h2 class="list-h" style="font-size:16px">Mixed test</h2><div class="listen" style="align-items:center"><span class="muted" style="font-size:14px">Questions:</span>' + [10, 20, 30].map(function (n) { return '<button class="opt' + (S.mixN === n ? ' sel' : '') + '" data-ln="' + n + '">' + n + '</button>'; }).join("") + '<button class="bigplay" data-lstart="1">▶ Start</button></div>' +
       (S.mix && S.mix.qs.length ? '<p class="note"><a href="#/lexis/mix">Continue the last mixed test →</a></p>' : '');
     GROUPS.forEach(function (g) {
@@ -100,7 +101,7 @@
 
   function topic(t) {
     var ans = S.ans[t.id] || {}, checked = !!S.checked[t.id], r = G.score(t.items, ans);
-    var h = '<div style="--c:' + COLOR + '"><a class="back" href="#/lexis">← Olympiad lexis</a>' +
+    var h = '<div style="--c:' + COLOR + '"><a class="back" href="#/lexis">← Lexis</a>' +
       '<div class="taskhead" style="--g:' + gs(t.group).color + '"><span class="sq" aria-hidden="true" style="background:var(--g)">' + gs(t.group).icon + '</span><div><span class="lx-pill">' + esc(t.group) + '</span><h1 style="margin-top:4px">' + esc(titleParts(t)[0]) + '</h1>' + (titleParts(t)[1] ? '<span class="lx-detail">' + esc(titleParts(t)[1]) + '</span>' : '') + '</div></div>' +
       '<div class="rule"><p class="ri">' + esc(t.rule.intro) + '</p>' +
       t.rule.blocks.map(function (b) { return '<h3>' + esc(b.h) + '</h3><div class="rtab">' + b.rows.map(function (row) { return '<div>' + esc(row[0]) + '</div><div>' + esc(row[1]) + '</div>'; }).join("") + '</div>'; }).join("") +
@@ -115,7 +116,7 @@
   function mixItems() { return S.mix.qs.map(function (q) { var t = byId(q.topic); return t && t.items[q.i]; }); }
   function mixRun() {
     var M = S.mix, items = mixItems(), checked = !!M.checked, r = G.score(items, M.ans);
-    var h = '<div style="--c:' + COLOR + '"><a class="back" href="#/lexis">← Olympiad lexis</a><h1 style="margin-top:14px;font-size:28px;font-weight:800">Mixed test · ' + items.length + '</h1><div class="items">' +
+    var h = '<div style="--c:' + COLOR + '"><a class="back" href="#/lexis">← Lexis</a><h1 style="margin-top:14px;font-size:28px;font-weight:800">Mixed test · ' + items.length + '</h1><div class="items">' +
       items.map(function (it, i) { var t = byId(M.qs[i].topic); return itemHTML("mix", it, i, M.ans, checked, t.group + " · " + t.title); }).join("") + '</div>';
     if (checked) {
       var weak = {};
