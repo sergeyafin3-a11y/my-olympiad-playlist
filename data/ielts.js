@@ -2450,15 +2450,15 @@
             {
               "type": "wheel",
               "items": [
-                "May your biggest worries of today turn into your funniest stories of 2027.",
-                "A tiny mistake will lead you to a brilliant idea. Don’t be in a hurry to fix it!",
+                "May the day you open your IELTS result be one of the happiest days of 2027.",
+                "You will speak English so naturally that a stranger will ask, “Did you study abroad?”",
+                "An animal will make you laugh on a gloomy day. Take a photo!",
+                "You will visit a city you have only ever seen in photos. Start packing!",
                 "May every exam ask you exactly what you revised the night before.",
-                "One brave decision will open a door you didn’t even know was there.",
-                "You will laugh until you cry at least once a month. Keep some tissues nearby!",
+                "A brilliant idea will come to you when you least expect it. Keep a notebook nearby!",
+                "May you find exactly the right word at exactly the right moment.",
                 "May 2027 bring you more surprises than deadlines, and more snacks than surprises.",
-                "An unexpected message will turn a boring Monday into one of your favourite days.",
-                "You will visit a place you have only ever seen in photos. Start packing!",
-                "The thing you keep putting off will turn out to be surprisingly easy."
+                "One brave decision will open a door you didn’t even know was there."
               ]
             }
           ]

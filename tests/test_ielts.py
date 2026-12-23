@@ -1448,6 +1448,14 @@ class NewYearWheel(unittest.TestCase):
         self.assertGreaterEqual(sum(" will " in t for t in self.items), 3, "предсказания")
         self.assertIn("2027", " ".join(self.items))
 
+    def test_messages_are_for_varya_not_random(self):
+        # Учитель 23.12: «не просто рандомные предсказания, а то, что она реально любит»; художку она уже закончила, олимпиада — не вспоминаем.
+        text = " ".join(self.items).lower()
+        for theme in ("ielts", "english", "animal", "city", "exam", "word", "snacks"):
+            self.assertIn(theme, text, theme)
+        for bad in ("olympiad", "drawing", "painting", "art school"):
+            self.assertNotIn(bad, text)
+
     def test_windows_are_closed_before_the_first_spin(self):
         html = self.page()
         self.assertEqual(html.count('class="lw-win"'), 9)
