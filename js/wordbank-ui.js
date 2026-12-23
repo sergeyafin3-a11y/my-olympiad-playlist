@@ -56,7 +56,7 @@
     var h = '<div style="--c:' + COLOR + '"><a class="back" href="#/words/bank">← IELTS word bank</a><div class="album"><span class="sq" aria-hidden="true">' + (s.icon || '📚') + '</span><div><span class="eyebrow" style="color:#DADADA">' + esc(s.group) + '</span><h1>' + esc(s.title) + '</h1><p>' +
       s.items.length + ' items · ' + n + ' saved</p></div></div><div class="wb-top">' +
       (left ? '<button class="bigplay" data-wball="' + esc(s.id) + '">＋ Add all ' + left + '</button>' : '<span class="in">✓ All saved in My words</span>') +
-      '<button class="ghost" data-wblearn="' + esc(s.id) + '">▶ Learn this list with flashcards</button></div>';
+      '<button class="ghost" data-wblearn="' + esc(s.id) + '">▶ Add all and practise the “' + esc(s.group) + '” pack</button></div>';
     s.items.forEach(function (x, i) {
       var has = A.words.has(x.e);
       h += '<div class="wb-item"><div><span class="e">' + esc(x.e) + '</span><span class="wtr">' + esc(x.tr) + '</span></div><p class="m">' + esc(x.m) + '</p>' +

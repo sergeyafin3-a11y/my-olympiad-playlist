@@ -6,7 +6,7 @@
   var P = "IELTS: Useful synonyms";
   window.IELTS_BANK.push(
     { id: "syn-important", pack: P, icon: "⭐", title: "Instead of “important”", items: [
-      ["significant", "important enough to have a clear effect", "There has been a significant change in the way people shop.", "значительный, существенный", "important"],
+      ["significant", "important enough to have a clear effect", "There has been a significant change in the way people shop.", "значительный, заметный", "important"],
       ["essential", "absolutely necessary", "It is essential to sleep well before an exam.", "необходимый, крайне важный", "important"],
       ["crucial", "extremely important, because everything depends on it", "Good communication is crucial in any team.", "решающий, критически важный", "important"],
       ["vital", "necessary for life or for success", "Vitamins are vital for a child’s growth.", "жизненно важный", "important"],
@@ -20,24 +20,24 @@
       ["valuable", "very useful or important", "Working abroad gave me valuable experience.", "ценный", "good"],
       ["advantageous", "giving you a better position than other people", "Speaking two languages is advantageous in many jobs.", "выгодный, благоприятный", "good"],
       ["outstanding", "extremely good, much better than normal", "She gave an outstanding performance.", "выдающийся", "very good"],
-      ["satisfactory", "good enough, but not excellent", "The results were satisfactory.", "удовлетворительный", "OK"]
+      ["rewarding", "giving you a feeling of satisfaction", "Teaching can be a very rewarding job.", "приносящий удовлетворение", "good"]
     ] },
     { id: "syn-bad", pack: P, icon: "👎", title: "Instead of “bad”", items: [
       ["harmful", "causing damage or injury", "Too much sugar is harmful to teeth.", "вредный", "bad"],
       ["negative", "bad or unwelcome", "Noise has a negative effect on concentration.", "отрицательный, негативный", "bad"],
       ["detrimental", "causing harm or damage (formal)", "Stress is detrimental to your health.", "пагубный, вредный", "bad"],
-      ["damaging", "causing harm to something’s reputation or health", "The scandal was damaging for the company.", "наносящий вред", "bad"],
+      ["damaging", "causing harm to something’s reputation or health", "The scandal was damaging to the company.", "наносящий вред", "bad"],
       ["disastrous", "very bad, causing great damage", "The decision had disastrous results.", "катастрофический", "very bad"],
       ["unacceptable", "so bad that you cannot allow it", "Such rude behaviour is unacceptable.", "недопустимый", "very bad"],
       ["poor", "of low quality", "Poor air quality affects millions of people.", "плохой, низкого качества", "bad"]
     ] },
     { id: "syn-big", pack: P, icon: "📏", title: "Instead of “big”", items: [
       ["considerable", "large in amount or size", "The company spent a considerable amount of money on advertising.", "значительный", "big"],
-      ["substantial", "large and important", "There was a substantial increase in prices.", "существенный", "big"],
-      ["enormous", "extremely large", "The city has an enormous park in the centre.", "огромный", "very big"],
-      ["vast", "extremely large in area or amount", "A vast number of people use social media every day.", "обширный, огромный", "very big"],
+      ["substantial", "large and important", "There was a substantial increase in prices.", "существенный, весомый", "big"],
+      ["enormous", "extremely large", "The city has an enormous park in the centre.", "огромный, громадный", "very big"],
+      ["vast", "extremely large in area or amount", "A vast number of people use social media every day.", "обширный, необъятный", "very big"],
       ["major", "bigger or more important than others", "Traffic is a major problem in big cities.", "крупный, основной", "big"],
-      ["massive", "very big and heavy, or very large in effect", "The film was a massive success.", "массовый, огромный", "very big"]
+      ["massive", "very big and heavy, or very large in effect", "The film was a massive success.", "массивный, огромный", "very big"]
     ] },
     { id: "syn-small", pack: P, icon: "🔹", title: "Instead of “small”", items: [
       ["minor", "small and not very important", "I had a minor problem with my phone.", "незначительный, второстепенный", "small"],
@@ -45,20 +45,20 @@
       ["modest", "not very large", "She earns a modest salary.", "скромный, умеренный", "small"],
       ["limited", "not large; restricted", "Students have limited time for hobbies.", "ограниченный", "small"],
       ["negligible", "so small that it does not matter", "The difference in price is negligible.", "ничтожный, незначительный", "very small"],
-      ["tiny", "extremely small", "A tiny number of people disagree.", "крошечный", "very small"]
+      ["marginal", "very small and of little importance", "There was only a marginal improvement.", "незначительный, минимальный", "very small"]
     ] },
     { id: "syn-increase", pack: P, icon: "📈", title: "Instead of “increase”", items: [
-      ["to rise", "to go up", "Prices rose by ten per cent last year.", "расти, повышаться", "to go up"],
-      ["to grow", "to become bigger or more", "The number of cyclists has grown steadily.", "расти, увеличиваться", "to go up"],
+      ["to rise", "to go up (the verb has no object)", "Prices rose by ten per cent last year.", "подниматься, повышаться", "to go up"],
+      ["to grow", "to become bigger or more over time", "The number of cyclists has grown steadily.", "расти, увеличиваться", "to get bigger"],
       ["to climb", "to go up gradually", "Sales climbed during the summer.", "подниматься", "to go up"],
       ["to soar", "to rise very quickly and a lot", "House prices soared in the city centre.", "резко взлетать", "to go up a lot"],
       ["to surge", "to increase suddenly and strongly", "Online shopping surged during the holidays.", "резко возрастать", "to go up quickly"],
-      ["to escalate", "to become much worse or bigger quickly", "The argument escalated into a fight.", "обостряться, нарастать", "to get worse"]
+      ["to shoot up", "to increase very quickly and suddenly (informal)", "Prices shot up last winter.", "резко подскочить", "to go up quickly"]
     ] },
     { id: "syn-decrease", pack: P, icon: "📉", title: "Instead of “decrease”", items: [
-      ["to fall", "to go down", "The number of visitors fell in winter.", "падать, снижаться", "to go down"],
-      ["to drop", "to fall suddenly or by a large amount", "Temperatures dropped below zero.", "падать, резко снижаться", "to go down"],
-      ["to decline", "to become less in number or quality, usually slowly", "Interest in the club has declined.", "снижаться, ухудшаться", "to go down"],
+      ["to fall", "to go down", "The number of visitors fell in winter.", "снижаться, уменьшаться", "to go down"],
+      ["to drop", "to fall suddenly or by a large amount", "Temperatures dropped below zero.", "резко падать", "to go down"],
+      ["to decline", "to become less in number or quality, usually slowly", "Interest in the club has declined.", "идти на спад, ухудшаться", "to go down"],
       ["to plummet", "to fall very fast and a long way", "Prices plummeted after the news.", "резко падать, обваливаться", "to go down a lot"],
       ["to dip", "to go down a little, usually for a short time", "Sales dipped slightly in March.", "слегка снижаться", "to go down a bit"],
       ["to diminish", "to become smaller or less important", "Her fear diminished with time.", "уменьшаться, ослабевать", "to go down"]
@@ -69,28 +69,28 @@
       ["to reveal", "to make something known that was secret", "The survey revealed a surprising answer.", "раскрывать, показывать", "to show"],
       ["to illustrate", "to explain or show by using an example", "This graph illustrates the changes since 2010.", "иллюстрировать, пояснять", "to show"],
       ["to highlight", "to make people notice something important", "The report highlights the need for better schools.", "подчёркивать, выделять", "to show"],
-      ["to confirm", "to say or show that something is true", "The test confirmed our idea.", "подтверждать", "to show"]
+      ["to confirm", "to say or show that something is true", "The test confirmed our suspicion.", "подтверждать", "to show"]
     ] },
     { id: "syn-think", pack: P, icon: "💭", title: "Instead of “think”", items: [
       ["to believe", "to feel sure that something is true", "I believe that everyone should learn a second language.", "полагать, верить", "to think"],
       ["to consider", "to think carefully about something", "Many people consider travel an important part of education.", "считать, рассматривать", "to think"],
-      ["to argue", "to give reasons to support an opinion", "Some experts argue that homework should be banned.", "утверждать, доказывать", "to think"],
-      ["to claim", "to say that something is true, often without proof", "Some people claim that money brings happiness.", "заявлять, утверждать", "to say"],
-      ["to maintain", "to keep saying that something is true", "She maintained that she was right.", "настаивать, утверждать", "to say"],
+      ["to argue", "to give reasons to support an opinion", "Some experts argue that homework should be banned.", "доказывать, приводить доводы", "to say"],
+      ["to claim", "to say that something is true, often without proof", "Some people claim that money brings happiness.", "заявлять", "to say"],
+      ["to maintain", "to keep saying that something is true", "She maintained that she was right.", "настаивать на своём", "to say"],
       ["to assume", "to think that something is true without checking", "Many people assume that older people dislike technology.", "предполагать", "to think"]
     ] },
     { id: "syn-help", pack: P, icon: "🤝", title: "Instead of “help”", items: [
       ["to assist", "to help someone do something (formal)", "Volunteers assist the elderly with shopping.", "помогать, содействовать", "to help"],
       ["to support", "to help or encourage someone or something", "Parents should support their children’s choices.", "поддерживать", "to help"],
       ["to benefit", "to be useful to someone", "Cheaper bus tickets would benefit students.", "приносить пользу", "to help"],
-      ["to contribute to", "to help to make something happen", "Cars contribute to air pollution.", "способствовать, вносить вклад", "to help"],
+      ["to contribute to", "to help to make something happen", "Cars contribute to air pollution.", "способствовать, вносить вклад", "to cause"],
       ["to promote", "to help something to develop or become popular", "Sport promotes teamwork.", "способствовать, продвигать", "to help"],
-      ["to facilitate", "to make something easier (formal)", "Technology facilitates learning.", "облегчать, способствовать", "to make easy"]
+      ["to facilitate", "to make something easier (formal)", "Technology facilitates learning.", "облегчать, способствовать", "to make easier"]
     ] },
     { id: "syn-problem", pack: P, icon: "🧩", title: "Instead of “problem”", items: [
       ["an issue", "a topic or problem that people discuss", "Climate change is a serious issue.", "вопрос, проблема", "a problem"],
       ["a challenge", "something difficult that tests your ability", "Learning a language is a challenge.", "вызов, сложная задача", "a problem"],
-      ["a difficulty", "a problem that makes something hard", "Many students have difficulty with spelling.", "трудность", "a problem"],
+      ["a difficulty", "a problem that makes something hard to do", "The biggest difficulty for new students is finding friends.", "трудность", "a problem"],
       ["a drawback", "a disadvantage of something that is otherwise good", "The main drawback of the flat is the noise.", "недостаток", "a problem"],
       ["an obstacle", "something that stops you from doing something", "Lack of money is a major obstacle to studying abroad.", "препятствие", "a problem"],
       ["a concern", "something that worries many people", "Safety is a growing concern.", "забота, беспокойство", "a problem"]
@@ -110,24 +110,24 @@
       ["to acquire", "to get a skill or an object", "Children acquire language very quickly.", "приобретать, усваивать", "to get"],
       ["to gain", "to get something useful, such as experience", "Students gain experience from part-time work.", "получать, приобретать", "to get"],
       ["to require", "to need something (formal)", "This job requires good communication skills.", "требовать, нуждаться", "to need"],
-      ["to be essential for", "to be absolutely needed for", "Sleep is essential for good health.", "быть необходимым для", "to need"]
+      ["to be essential for", "to be absolutely needed for something", "Practice is essential for progress.", "быть необходимым для", "to need"]
     ] },
     { id: "syn-change", pack: P, icon: "🔄", title: "Instead of “change”, “different”, “many”", items: [
       ["to alter", "to make something different, often a little", "They altered the plan at the last minute.", "изменять, менять", "to change"],
       ["to transform", "to change something completely", "The internet has transformed the way we study.", "преображать, полностью менять", "to change"],
       ["to shift", "to move or change from one position to another", "Public opinion has shifted in recent years.", "смещаться, меняться", "to change"],
       ["diverse", "including many different kinds", "London is a culturally diverse city.", "разнообразный", "different"],
-      ["distinct", "clearly different", "The two cultures are quite distinct.", "отчётливо отличающийся", "different"],
+      ["distinct", "clearly different", "The two cultures are quite distinct.", "отчётливый, явно отличающийся", "different"],
       ["various", "several different", "Students choose from various courses.", "различные, разные", "different"],
       ["numerous", "very many", "Numerous studies have shown the same result.", "многочисленные", "many"]
     ] },
     { id: "syn-feelings", pack: P, icon: "😊", title: "Instead of “happy”, “sad”, “tired”…", items: [
-      ["delighted", "very pleased and happy", "I was delighted with my exam results.", "в восторге", "very happy"],
-      ["thrilled", "extremely excited and pleased", "She was thrilled to get the job.", "в восторге, взволнован", "very happy"],
+      ["delighted", "very pleased and happy", "I was delighted with my exam results.", "очень рад, доволен", "very happy"],
+      ["thrilled", "extremely excited and pleased about something", "She was thrilled to get the job.", "в полном восторге, взволнован", "very happy"],
       ["content", "quietly happy and satisfied", "He is content with a simple life.", "довольный, удовлетворённый", "happy"],
       ["miserable", "very unhappy", "I felt miserable after the argument.", "несчастный, подавленный", "sad"],
       ["furious", "extremely angry", "My dad was furious when he saw the mess.", "в ярости", "very angry"],
-      ["annoyed", "a little angry", "I was annoyed that the bus was late.", "раздражённый", "angry"],
+      ["irritated", "annoyed, often by something small that keeps happening", "I was irritated by the noise next door.", "раздражённый", "angry"],
       ["exhausted", "extremely tired", "After the trip we were exhausted.", "измотанный", "very tired"],
       ["anxious", "worried and nervous", "Many students feel anxious before exams.", "тревожный, обеспокоенный", "worried"],
       ["astonished", "very surprised", "I was astonished by how cheap it was.", "поражённый", "very surprised"]
@@ -148,7 +148,7 @@
   window.IELTS_BANK.push(
     // ---------- темы ----------
     { id: "top-education", pack: T, icon: "🎓", title: "Education", items: [
-      ["to take an exam", "to do a test of your knowledge", "She takes her last exam on Friday.", "сдавать экзамен"],
+      ["to resit an exam", "to take an exam again after failing it", "She had to resit the maths exam in August.", "пересдавать экзамен"],
       ["to drop out of school", "to leave school before finishing", "He dropped out of school at sixteen.", "бросить школу"],
       ["distance learning", "studying from home using the internet", "Distance learning suits people who work full-time.", "дистанционное обучение"],
       ["a gap year", "a year between school and university, often used for travel", "She spent her gap year volunteering in Peru.", "«год перерыва» перед университетом"],
@@ -166,7 +166,7 @@
       ["a digital detox", "a time when you do not use phones or computers", "I did a digital detox at the weekend.", "цифровой детокс"],
       ["online privacy", "keeping your personal information safe on the internet", "Online privacy is a growing worry.", "конфиденциальность в сети"],
       ["to be glued to a screen", "to look at a screen all the time (informal)", "My brother is glued to his phone.", "не отрываться от экрана"],
-      ["a technological breakthrough", "an important new discovery in technology", "The vaccine was a major breakthrough.", "технологический прорыв"],
+      ["a technological breakthrough", "an important new discovery in technology", "The invention of the smartphone was a technological breakthrough.", "технологический прорыв"],
       ["to spread misinformation", "to share false information", "Social media can spread misinformation quickly.", "распространять ложную информацию"]
     ] },
     { id: "top-environment", pack: T, icon: "🌍", title: "Environment", items: [
@@ -194,7 +194,7 @@
     { id: "top-work", pack: T, icon: "💼", title: "Work and money", items: [
       ["to earn a living", "to get money by working", "He earns a living as a translator.", "зарабатывать на жизнь"],
       ["a well-paid job", "a job that gives a lot of money", "She found a well-paid job in a bank.", "хорошо оплачиваемая работа"],
-      ["work-life balance", "the right amount of time for work and for free time", "Good work-life balance makes people happier.", "баланс работы и личной жизни"],
+      ["work-life balance", "the right amount of time for work and for free time", "A good work-life balance makes people happier.", "баланс работы и личной жизни"],
       ["to work from home", "to do your job at home, not in an office", "Many people now work from home.", "работать из дома"],
       ["job satisfaction", "the feeling of enjoying your work", "Salary is not the only part of job satisfaction.", "удовлетворённость работой"],
       ["to be promoted", "to get a better position at work", "He was promoted after two years.", "получить повышение"],
@@ -215,13 +215,13 @@
     ] },
     { id: "top-travel", pack: T, icon: "✈️", title: "Travel and tourism", items: [
       ["to book in advance", "to reserve a place early", "Book in advance to get cheaper tickets.", "бронировать заранее"],
-      ["a package holiday", "a holiday where travel and hotel are sold together", "A package holiday is easy to organise.", "тур «всё включено»"],
+      ["a package holiday", "a holiday where travel and hotel are sold together", "A package holiday is easy to organise.", "готовый (пакетный) тур"],
       ["a tourist attraction", "a place that tourists want to visit", "The castle is a famous tourist attraction.", "туристическая достопримечательность"],
       ["culture shock", "the feeling of confusion in a very different country", "I had culture shock in my first week abroad.", "культурный шок"],
       ["to travel on a budget", "to travel without spending much money", "They travelled on a budget by staying in hostels.", "путешествовать экономно"],
       ["a popular destination", "a place that many travellers choose", "Spain is a popular destination for families.", "популярное направление"],
       ["jet lag", "tiredness after a long flight across time zones", "I still have jet lag from the flight.", "джетлаг"],
-      ["off the tourist track", "away from the usual tourist places", "We found a lovely village off the tourist track.", "вдали от туристических троп"],
+      ["a hidden gem", "a lovely place that few people know about", "The little café is a real hidden gem.", "скрытая жемчужина, малоизвестное чудесное место"],
       ["a sightseeing tour", "a trip to see the famous places of a city", "We took a sightseeing tour of Rome.", "экскурсия по достопримечательностям"]
     ] },
     { id: "top-media", pack: T, icon: "📰", title: "Media and advertising", items: [
@@ -248,7 +248,7 @@
       ["to unwind", "to relax after work or study", "I unwind by listening to music.", "расслабляться"],
       ["to be keen on", "to like something very much", "She is keen on photography.", "увлекаться"],
       ["to take up a hobby", "to start a new activity for pleasure", "He took up a hobby after he retired.", "увлечься хобби"],
-      ["to spend quality time", "to spend time together in a good, meaningful way", "We try to spend quality time as a family.", "проводить время вместе"],
+      ["to spend quality time", "to spend time together in a good, meaningful way", "We try to spend quality time as a family.", "проводить время с близкими с пользой"],
       ["to get on well with someone", "to have a good relationship with someone", "I get on well with my classmates.", "хорошо ладить с кем-то"],
       ["to grow apart", "to become less close over time", "Friends sometimes grow apart.", "отдалиться друг от друга"],
       ["to keep in touch", "to stay in contact", "We keep in touch by video calls.", "поддерживать связь"],
@@ -276,7 +276,7 @@
       ["to pay attention to", "to listen or look carefully", "Pay attention to the instructions.", "обращать внимание на"],
       ["to play a role in", "to be part of something and affect it", "Parents play a role in their children’s education.", "играть роль в"],
       ["to reach a conclusion", "to decide after thinking", "The researchers reached a conclusion.", "прийти к выводу"],
-      ["to run a risk", "to do something that could have a bad result", "You run a risk if you do not save your work.", "рисковать"],
+      ["to run the risk of", "to do something that could have a bad result", "You run the risk of losing your work if you do not save it.", "рисковать (чем-то)"],
       ["to draw attention to", "to make people notice", "The campaign draws attention to the problem.", "привлекать внимание к"],
       ["to set an example", "to behave in a way others can follow", "Teachers should set a good example.", "подавать пример"],
       ["to put pressure on", "to make someone feel they must do something", "Exams put pressure on students.", "оказывать давление на"],
@@ -295,26 +295,29 @@
       ["to rise sharply", "to go up quickly by a large amount", "Sales rose sharply in December.", "резко вырасти"],
       ["to fall dramatically", "to go down very much and very fast", "Prices fell dramatically after 2008.", "резко упасть"],
       ["to remain stable", "to stay about the same", "The figure remained stable at 20 per cent.", "оставаться стабильным"],
-      ["to level off", "to stop rising or falling and become flat", "The curve levelled off in 2015.", "стабилизироваться"],
+      ["to level off", "to stop rising or falling and become flat", "The curve levelled off in 2015.", "выходить на плато, выравниваться"],
       ["to fluctuate", "to go up and down", "The temperature fluctuated between 5 and 12 degrees.", "колебаться"],
       ["to reach a peak of", "to get to the highest point", "Sales reached a peak of 90 thousand in July.", "достичь пика"],
       ["to hit a low of", "to get to the lowest point", "The figure hit a low of 10 per cent in 2012.", "опуститься до минимума"],
       ["a slight decline", "a small fall", "There was a slight decline in the second half.", "небольшое снижение"],
       ["a gradual increase", "a slow rise", "The chart shows a gradual increase in car ownership.", "постепенный рост"],
-      ["a sudden spike", "a quick high point", "There was a sudden spike in January.", "резкий скачок"]
+      ["a sudden spike", "a sudden, short rise to a high level", "There was a sudden spike in January.", "резкий скачок"]
     ] },
     { id: "w1-compare", pack: W1, icon: "⚖️", title: "Comparing and giving numbers", items: [
       ["to account for", "to be a certain part of a total", "Rent accounts for 40 per cent of the budget.", "составлять (долю)"],
-      ["to make up", "to form a part of something", "Women make up 60 per cent of students.", "составлять"],
+      ["to make up", "to form the parts of a whole", "Women make up 60 per cent of students.", "образовывать, составлять часть"],
       ["the proportion of", "the part of a total", "The proportion of older people is growing.", "доля"],
       ["the figure for", "the number for something", "The figure for 2020 was higher.", "показатель для"],
       ["twice as many as", "two times the number of", "Twice as many people use buses as trains.", "вдвое больше, чем"],
-      ["just under / just over", "a little less / a little more than", "Just over half of the students walk to school.", "чуть меньше / чуть больше"],
+      ["just over", "a little more than", "Just over half of the students walk to school.", "чуть больше чем"],
+      ["just under", "a little less than", "Just under ten per cent of people agreed.", "чуть меньше чем"],
       ["approximately", "about; not exactly", "Approximately 30 per cent of people agreed.", "приблизительно"],
-      ["a quarter / a third / a fifth", "25% / 33% / 20% of the total", "A third of the respondents were teenagers.", "четверть / треть / одна пятая"],
+      ["a quarter", "25 per cent of the total", "A quarter of the students walk to school.", "четверть"],
+      ["a third", "about 33 per cent of the total", "A third of the respondents were teenagers.", "треть"],
+      ["a fifth", "20 per cent of the total", "A fifth of the people disagreed.", "одна пятая"],
       ["by contrast", "used to compare two different things", "By contrast, the figure for men fell.", "напротив, в отличие от этого"],
       ["over the period shown", "during the years on the graph", "Over the period shown, prices doubled.", "за показанный период"],
-      ["the highest / the lowest", "the biggest / the smallest number", "Spain had the highest figure.", "наибольший / наименьший"]
+      ["a marked difference", "a clear difference that is easy to notice", "There was a marked difference between boys and girls.", "заметная разница"]
     ] },
 
     // ---------- фразовые глаголы ----------
@@ -325,15 +328,15 @@
       ["to carry out", "to do a plan or a piece of work", "Scientists carried out the experiment.", "проводить, выполнять"],
       ["to bring about", "to make something happen", "The internet brought about huge changes.", "вызвать, привести к"],
       ["to point out", "to tell someone something they did not notice", "My teacher pointed out a mistake.", "указать на"],
-      ["to turn out", "to be in the end", "The day turned out to be great.", "оказаться"],
+      ["to turn out", "to prove to be, after all", "The day turned out to be great.", "оказаться"],
       ["to set off", "to start a journey", "We set off at six o’clock.", "отправиться в путь"],
       ["to fall behind", "to do worse than others", "He fell behind in maths.", "отставать"],
-      ["to catch up with", "to reach the same level or place as someone", "I need to catch up with my homework.", "догнать, наверстать"],
+      ["to catch up on", "to do something you did not have time to do earlier", "I need to catch up on my homework.", "наверстать (упущенное)"],
       ["to make up your mind", "to decide", "I can’t make up my mind between the two.", "принять решение"],
       ["to cheer someone up", "to make a sad person happier", "A funny film cheered me up.", "поднять настроение"],
-      ["to calm down", "to become less angry or excited", "Take a deep breath and calm down.", "успокоиться"],
+      ["to bear in mind", "to remember something important when you decide", "Bear in mind that prices are high in summer.", "иметь в виду, помнить"],
       ["to count on", "to trust someone to help you", "You can count on me.", "рассчитывать на"],
-      ["to deal with", "to handle a problem", "How do you deal with stress?", "справляться с, иметь дело с"],
+      ["to deal with", "to handle a problem", "How do you deal with stress?", "иметь дело с, заниматься, иметь дело с"],
       ["to cope with", "to manage a difficult situation", "She copes well with pressure.", "справляться с"]
     ] }
   );
@@ -343,20 +346,21 @@
   var LK = "IELTS: Linking words", ID = "IELTS: Idioms", OP = "IELTS: Opinion phrases";
   window.IELTS_BANK.push(
     { id: "link-more", pack: LK, icon: "🔗", title: "Linking ideas in Writing and Speaking", items: [
-      ["furthermore", "also; used to add a stronger point (formal)", "Furthermore, public transport is cheaper.", "более того, кроме того", "and"],
-      ["moreover", "also; used to add a related point (formal)", "The course is cheap. Moreover, it is online.", "более того", "and"],
+      ["furthermore", "also; used to add a stronger point at the start of a sentence (formal)", "Furthermore, public transport is cheaper.", "более того", "and"],
+      ["besides", "also; used to add a point in speech (informal)", "Besides, it is too expensive.", "кроме того (в разговоре)", "and"],
+      ["moreover", "also; used to add a related point (formal)", "The course is cheap. Moreover, it is online.", "к тому же, помимо этого", "and"],
       ["nevertheless", "in spite of what was just said", "It was raining. Nevertheless, we went out.", "тем не менее", "but"],
       ["whereas", "used to compare two different things", "Some people prefer cities, whereas others like villages.", "тогда как", "but"],
-      ["in spite of", "although something is true", "In spite of the cost, many people buy new phones.", "несмотря на", "although"],
+      ["in spite of", "despite; used before a noun or -ing", "In spite of the cost, many people buy new phones.", "несмотря на", "despite"],
       ["as a result of", "because of something", "As a result of the rain, the match was cancelled.", "в результате", "because of"],
       ["thanks to", "because of something good", "Thanks to the internet, we can study anywhere.", "благодаря", "because of"],
-      ["that is why", "used to give a result", "I love animals. That is why I volunteer.", "вот почему", "so"],
-      ["in conclusion", "used to start the last part of an essay", "In conclusion, the benefits outweigh the risks.", "в заключение", "so"],
+      ["hence", "for this reason (formal)", "Costs are rising; hence the higher prices.", "следовательно, отсюда", "so"],
+      ["in conclusion", "used to start the last part of an essay", "In conclusion, the benefits outweigh the risks.", "в заключение", "finally"],
       ["on the whole", "in general, thinking about everything", "On the whole, I enjoyed the trip.", "в целом", "mostly"],
-      ["to a large extent", "mostly; to a big degree", "To a large extent, success depends on practice.", "в значительной степени", "mostly"],
-      ["all things considered", "after thinking about all the points", "All things considered, I would choose the train.", "учитывая всё", "so"],
+      ["to a large extent", "mostly; to a big degree", "To a large extent, success depends on practice.", "в значительной степени", "very much"],
+      ["all things considered", "after thinking about all the points", "All things considered, I would choose the train.", "учитывая всё", "in the end"],
       ["otherwise", "if not; if that does not happen", "Leave now. Otherwise, you will miss the bus.", "иначе", "or"],
-      ["in the first place", "at the beginning; as the first reason", "In the first place, it is too expensive.", "во-первых", "first"]
+      ["to start with", "as the first point; at the beginning", "To start with, it is too expensive.", "для начала", "first"]
     ] },
     { id: "id-speaking", pack: ID, icon: "🎭", title: "Idioms that sound natural (Speaking)", items: [
       ["a piece of cake", "something very easy", "The exam was a piece of cake.", "проще простого"],
@@ -371,13 +375,13 @@
       ["in the same boat", "in the same difficult situation", "We are all in the same boat before exams.", "в одной лодке"],
       ["out of the blue", "suddenly and unexpectedly", "She called me out of the blue.", "как гром среди ясного неба"],
       ["easier said than done", "difficult to do, although it sounds easy", "Quitting sugar is easier said than done.", "легко сказать, трудно сделать"],
-      ["to beat around the bush", "to avoid saying what you really mean", "Stop beating around the bush and tell me.", "ходить вокруг да около"],
+      ["to beat about the bush", "to avoid saying what you really mean (US: beat around)", "Stop beating about the bush and tell me.", "ходить вокруг да около"],
       ["to be a night owl", "to prefer to stay awake late", "I’m a night owl, so I study in the evening.", "«сова»"],
       ["to have a sweet tooth", "to love sweet food", "I have a sweet tooth, especially for chocolate.", "сладкоежка"]
     ] },
     { id: "op-views", pack: OP, icon: "💬", title: "Giving your opinion", items: [
       ["in my view", "I think (a bit more formal)", "In my view, homework should be shorter.", "на мой взгляд"],
-      ["if you ask me", "I think (informal)", "If you ask me, cities are too noisy.", "по-моему, если спросите меня"],
+      ["if you ask me", "I think (informal)", "If you ask me, cities are too noisy.", "по-моему; если хотите знать моё мнение"],
       ["the way I see it", "my opinion is", "The way I see it, both sides are right.", "как я это вижу"],
       ["I strongly believe that", "I am very sure that", "I strongly believe that everyone needs sport.", "я твёрдо убеждён, что"],
       ["there is no doubt that", "it is completely certain that", "There is no doubt that exercise helps.", "нет сомнений, что"],
@@ -387,7 +391,9 @@
       ["I’m in two minds about", "I can’t decide", "I’m in two minds about moving abroad.", "я в раздумьях, колеблюсь"],
       ["I couldn’t agree more", "I completely agree", "I couldn’t agree more with that.", "полностью согласен"],
       ["I see your point, but", "I understand, but I think differently", "I see your point, but I disagree.", "понимаю вашу мысль, но"],
-      ["frankly speaking", "to be honest", "Frankly speaking, I don’t like fast food.", "честно говоря"]
+      ["to be frank", "to say honestly, even if it is unpleasant", "To be frank, I did not enjoy the film.", "откровенно говоря"],
+      ["to be honest", "to say what you really think", "To be honest, I’ve never tried it.", "честно говоря"],
+      ["it depends on", "the answer changes with the situation", "It depends on the weather.", "зависит от"]
     ] },
     { id: "op-time", pack: OP, icon: "⏳", title: "Buying time when you speak", items: [
       ["that’s an interesting question", "a phrase to give yourself time to think", "That’s an interesting question. Let me think.", "интересный вопрос"],
@@ -396,8 +402,8 @@
       ["what I mean is", "a phrase to explain your idea again", "What I mean is that people need more time.", "я имею в виду"],
       ["to put it simply", "to say it in an easy way", "To put it simply, the plan is too expensive.", "проще говоря"],
       ["as far as I know", "from what I know, but I may be wrong", "As far as I know, the shop is closed.", "насколько я знаю"],
-      ["to be honest", "to say what you really think", "To be honest, I’ve never tried it.", "честно говоря"],
-      ["it depends on", "the answer changes with the situation", "It depends on the weather.", "зависит от"]
+      ["let me see", "a phrase you say while you think", "Let me see… I’d say about six.", "дайте посмотреть; так…"],
+      ["well, it’s hard to say", "a phrase that shows the question is difficult", "Well, it’s hard to say, because it depends on the situation.", "ну, трудно сказать"]
     ] }
   );
 })();

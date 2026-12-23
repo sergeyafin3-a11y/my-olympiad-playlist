@@ -61,6 +61,21 @@ class Content(unittest.TestCase):
             self.assertTrue(p.startswith("IELTS: "), p)
 
 
+class Quality(unittest.TestCase):
+    """Замечания ревью PR 117: примеры, слабые слова, переводы."""
+    def test_weak_word_differs_and_no_slash_entries(self):
+        r = run_js("""var bad = []; B.forEach(function(s){ s.items.forEach(function(r){ if (r[4] && r[4].toLowerCase() === r[0].toLowerCase()) bad.push("same " + r[0]); if (/ \\/ /.test(r[0])) bad.push("slash " + r[0]); }); }); return bad;""")
+        self.assertEqual(r, [], "каждое выражение — отдельная карточка, без «a / b»")
+
+    def test_same_russian_translation_is_not_used_for_two_bank_entries(self):
+        r = run_js("""var by = {}, dup = []; B.forEach(function(s){ s.items.forEach(function(r){ var k = r[3].toLowerCase(); if (by[k]) dup.push(r[3] + ": " + by[k] + " / " + r[0]); by[k] = r[0]; }); }); return dup;""")
+        self.assertEqual(r, [], "в тесте с переводом нельзя отличить два слова")
+
+    def test_flashcards_start_from_a_fresh_deck_after_learn(self):
+        ui = (ROOT / "js" / "vocab-ui.js").read_text(encoding="utf-8")
+        self.assertRegex(ui, r"pack: function \(name\) \{[^}]*session = null")
+
+
 class Logic(unittest.TestCase):
     def test_lesson_packs_flow_into_the_bank_and_repeats_are_dropped(self):
         r = run_js("""
@@ -87,6 +102,10 @@ class Logic(unittest.TestCase):
         self.assertEqual(set(e), {"term", "tr", "ctx", "src", "pack"})
         self.assertTrue(e["term"] and e["tr"] and e["ctx"])
         self.assertTrue(e["pack"].startswith("IELTS: "))
+
+    def test_vocab_block_without_title_does_not_break_the_page(self):
+        r = run_js("""return WB.sections([{id: "x", title: "T", steps: [{blocks: [{type: "vocab", pack: "IELTS: Topic phrases", items: [{e: "a b", m: "m", ex: "ex", tr: "п"}]}]}]}], []).length;""")
+        self.assertEqual(r, 1)
 
     def test_broken_input_does_not_crash(self):
         r = run_js("""return [WB.sections(null, null).length, WB.sections([{id: "x", title: "t", steps: [{blocks: [{type: "vocab"}]}]}], []).length, WB.groups([]).length];""")

@@ -28,7 +28,7 @@
   A.words = {
     all: function () { return cur(); },
     packs: function () { return Vo.packs(W); },
-    pack: function (name) { PK = name == null || name === "" ? "*" : name; MENU = ""; },
+    pack: function (name) { PK = name == null || name === "" ? "*" : name; MENU = ""; session = null; }, // новая колода: старую сессию карточек не показываем
     grade: function (id, ok) {
       var w = W.filter(function (x) { return x.id === id; })[0]; if (!w) return;
       var g = Vo.grade(w, ok, Date.now()); W = Vo.update(W, id, { level: g.level, seen: g.seen }); save();

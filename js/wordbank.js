@@ -25,7 +25,7 @@
       (l.steps || []).forEach(function (st, i) {
         (st.blocks || []).forEach(function (b, k) {
           if (b.type !== "vocab" || !b.pack || !Array.isArray(b.items)) return;
-          fromLessons.push({ id: "L-" + l.id + "-" + i + "-" + k, pack: b.pack, icon: ICON[shortName(b.pack)] || "📘", title: b.title.replace(/^\S+\s/, "") + " · " + l.title,
+          fromLessons.push({ id: "L-" + l.id + "-" + i + "-" + k, pack: b.pack, icon: ICON[shortName(b.pack)] || "📘", title: String(b.title || "Words").replace(/^\S+\s/, "") + " · " + (l.title || l.id),
             items: b.items.map(function (x) { return { e: x.e, m: x.m, ex: x.ex, tr: x.tr, was: x.was || "", pack: b.pack }; }) });
         });
       });
