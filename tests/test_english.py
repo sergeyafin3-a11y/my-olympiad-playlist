@@ -15,7 +15,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CYR = re.compile(r"[А-Яа-яЁё]")
 DATA = ["data/grammar/grammar-a1.js", "data/grammar/grammar-a2.js", "data/grammar/grammar-b1.js", "data/grammar/grammar-b2.js",
-        "data/lexis/lexis-wf.js", "data/lexis/lexis-pv.js", "data/lexis/lexis-wp.js"]
+        "data/lexis/lexis-ielts.js", "data/lexis/lexis-wf.js", "data/lexis/lexis-pv.js", "data/lexis/lexis-wp.js"]
 
 
 def russian_in_data():

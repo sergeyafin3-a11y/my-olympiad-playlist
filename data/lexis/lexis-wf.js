@@ -63,7 +63,7 @@ window.LEXIS.push(
         ] }
       ],
       tips: [
-        "Pairs with different meanings are a favourite olympiad trap: economic (about the economy) vs economical (saving money), historic (very important in history) vs historical (about history).",
+        "Pairs with different meanings are a common mistake: economic (about the economy) vs economical (saving money), historic (very important in history) vs historical (about history).",
         "Sometimes you need two steps: LUCK → lucky → luckily; REMARK → remarkable → remarkably. Do not stop after the first one.",
         "-ful and -less give opposite meanings: the map was useless (no help at all), not useful. Read the whole context."
       ]
@@ -121,9 +121,9 @@ window.LEXIS.push(
   {
     id: "lx-wf-context",
     group: "Word formation",
-    title: "In a text: olympiad-style gaps",
+    title: "In a text: gaps with the right word form",
     rule: {
-      intro: "Like at the All-Russian Olympiad: a full text, and in each gap you write a word from the given root IN THE RIGHT GRAMMAR FORM. First find the part of speech, then the form: number, tense, participle, comparison.",
+      intro: "A full text, as in gap-fill tasks in IELTS Reading, and in each gap you write a word from the given root IN THE RIGHT GRAMMAR FORM. First find the part of speech, then the form: number, tense, participle, comparison.",
       blocks: [
         { h: "Steps for every gap", rows: [
           ["1. Part of speech", "article/adjective → noun; before a noun → adjective; with a verb → adverb"],
