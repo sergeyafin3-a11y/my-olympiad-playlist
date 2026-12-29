@@ -745,7 +745,8 @@ class VocabularyPack(unittest.TestCase):
     """
 
     def lessons(self):
-        return data2()["lessons"]
+        # i6 — каникулярный урок для самостоятельной работы: пака нет, слова даны упражнениями
+        return [l for l in data2()["lessons"] if not l.get("span")]
 
     def run_pack(self, lesson, events=(), expose=None):
         l = [x for x in self.lessons() if x["id"] == lesson][0]
@@ -848,7 +849,7 @@ class WordPacks(unittest.TestCase):
 
     def test_every_block_belongs_to_a_named_pack(self):
         names = set()
-        for l in data2()["lessons"]:
+        for l in [x for x in data2()["lessons"] if not x.get("span")]:
             for b in self.blocks(l["id"]):
                 self.assertRegex(b.get("pack", ""), r"^IELTS: [A-Z]", l["id"] + " " + b["title"])
                 names.add(b["pack"])

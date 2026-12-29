@@ -318,7 +318,7 @@
   ];
   var HELP_ROB4 = {
     "27": [
-        "Official clue words for Paragraph A: “…journalists working on the upper floors and printing presses going on the ground floor.” … “…a totally different building or maybe even a different city.” … “…compiled in the heart of the city but printed far away in the suburbs…”",
+        "Official clue words for Paragraph A: “…journalists working on the upper floors and the printing presses going on the ground floor.” … “…a totally different building or maybe even in a different city.” … “…compiled at the editorial headquarters, known as the pre-press centre, in the heart of the city, but printed far away in the suburbs…”",
         "Heading v: Split location for newspaper production."
     ],
     "28": [
@@ -326,11 +326,11 @@
         "Heading vii: Getting the newspaper to the printing centre."
     ],
     "29": [
-        "Official clue words for Paragraph D: “…the LGVs are programmed to go about their work…” … “The LGVs collect…and take them…” … “…fulfilling their two key functions – to collect …”",
+        "Official clue words for Paragraph D: “…the LGVs are programmed to go about their work…” … “The LGVs collect…and take them…” … “…fulfilling their two key functions - to collect …”",
         "Heading iv: The LGVs’ main functions."
     ],
     "30": [
-        "Official clue words for Paragraph E: “Then one of four…robots moves in.” … “An LGV…another LGV…”",
+        "Official clue words for Paragraph E: “Then one of the four…robots moves in.” … “An LGV…another LGV…”",
         "Heading i: Robots working together."
     ],
     "31": [
@@ -2452,4 +2452,277 @@
       ]
     }
   ];
+
+  // Каникулярный урок i6 (учитель 29.12.2026): две недели дома, без учителя. Все Reading-задания уроков 7, 14 и 21 декабря подряд
+  // с двумя попытками и объяснением, потом тесты по conditionals и слова из уроков. Reading берём из уже готовых заданий как есть
+  // (тексты и вопросы не трогаем): блок клонируется из урока, добавлены только подсказки (help). Грамматика и слова — наши.
+  var HELP_HOL = {
+    "i2-tfng": {
+      1: ["Look at the first paragraph, second sentence: what do researchers regard noise as?", "“researchers increasingly regard noise as a pollutant in its own right” — treat as pollution = regard as a pollutant."],
+      2: ["Find the sentence about blood pressure. Does the text say the reason is known?", "“the precise mechanism remains unclear” — so it is not fully understood."],
+      3: ["Find “stress hormones”. When, according to these scientists, are they released?", "“triggering the release of stress hormones even during sleep” — so not only while a person is awake."],
+      4: ["Look at the survey of primary schools near an airport (second paragraph).", "“pupils in the noisiest classrooms were, on average, several months behind in reading” — the statement says the same."],
+      5: ["Find “electric buses” in the last paragraph. What does the text say about them?", "Electric buses are only mentioned as one reason why noise “levels on some streets” went down. Nothing is said about what they cost to run."],
+      6: ["Find “most complaints”. Who do they concern?", "“most complaints from residents concern neighbours rather than traffic” — the statement says the opposite."],
+      7: ["Find the smartphone project. Is a reason given for why it stopped?", "The text says only that the council “later withdrew funding”. It does not say that residents stopped using the app."],
+      8: ["Read the last sentence. What do some architects do instead of removing noise?", "“instead of removing noise altogether” they use pleasant sounds that “mask the sound of traffic” — mask = cover."]
+    },
+    "i2-endings": {
+      9: ["Go to the end of the first paragraph. How does the body interpret unwanted sound?", "“the body interprets unwanted sound as a threat” = it is treated as a possible danger."],
+      10: ["Look for the critics’ point in the second paragraph.", "“the schools in the noisiest areas also tended to serve poorer communities, which makes it difficult to isolate the effect of noise”."],
+      11: ["Find both words in the last paragraph. What have they done to the noise?", "“Quieter road surfaces and electric buses have lowered levels on some streets” — levels = noise levels."],
+      12: ["Find “most complaints” in the last paragraph. Who do they concern?", "“most complaints from residents concern neighbours rather than traffic”."],
+      13: ["Find the experiment in the northern city. What happened to the complaints, and then to the money?", "“a significant fall in complaints, yet the council later withdrew funding for the project”."],
+      14: ["Read the last sentence. What do the architects’ parks and courtyards have?", "“pleasant natural sounds, such as running water, mask the sound of traffic” — mask = cover."]
+    },
+    "i3-notes": {
+      1: ["First paragraph: where on the comb does the dancing usually happen? Look for “close to the …”.", "“usually close to the entrance” of the hive."],
+      2: ["Second paragraph, round dance: what clings to the bee’s body and helps the followers recognise the flowers?", "“the scent of the flowers clinging to her body helps them to recognise it”."],
+      3: ["Find the waggle dance in the second paragraph. Which part of her body does she shake while she runs in a straight line?", "“She runs in a straight line while shaking her abdomen”."],
+      4: ["Second paragraph: the angle of the run matches the angle between the food and … what?", "“matches the angle between the food and the sun”."],
+      5: ["Find “duration” in the second paragraph. What does it indicate?", "“The duration of the run indicates distance”: the longer the bee waggles, the farther her sisters must fly."],
+      6: ["Third paragraph: it is dark, so how do the followers detect the dancer? Touch, air currents and … in the comb.", "“detect her movements through touch, vibrations in the comb and tiny currents of air”."],
+      7: ["End of the third paragraph: when cloud hides the sun, what kind of light can the bees read?", "“reading patterns of polarised light in any patch of blue sky”. (Both spellings, polarised and polarized, are accepted.)"]
+    },
+    "i3-tfng1": {
+      8: ["Look at the end of the first paragraph. What did von Frisch’s research earn him?", "“earned him a share of a Nobel Prize” — a share means he did not receive it alone."],
+      9: ["Go to the start of the third paragraph. What are the conditions in the hive?", "“All of this takes place in darkness, so the audience cannot simply watch.”"],
+      10: ["Read the first sentence of the fourth paragraph. What did some researchers suggest about new foragers?", "“new foragers simply followed the smell of flowers” — odour = smell."],
+      11: ["Find the radar study. Does the text say what these scientists had thought before?", "The text says only what the radar study showed. It does not say that those researchers had doubted the dance themselves."],
+      12: ["Fourth paragraph: what happened when the bees reached the area?", "“they spent some time searching and few found the feeder itself” — so not always, and not immediately."],
+      13: ["Read the last paragraph. What did the young bees never learn to signal?", "“they never learned to signal distance correctly” — practice improved the angle, but not the distance."]
+    },
+    "i3-sent": {
+      14: ["First paragraph, last sentence: for biologists the city has become an unplanned … what?", "“the city has become an unplanned laboratory”."],
+      15: ["Second paragraph, first sentence: what produces a low rumble?", "“Traffic produces a low rumble that can drown out the deeper notes of birdsong.”"],
+      16: ["Second paragraph: the males in noisy neighbourhoods sing at a higher … what?", "“sing at a higher pitch”."],
+      17: ["Third paragraph: where do cliff swallows in Nebraska often build their nests?", "“build their nests under road bridges”."],
+      18: ["Third paragraph: what had become shorter in the surviving birds?", "“the wings of the surviving population had become shorter”."],
+      19: ["Fourth paragraph, first sentence: what do buildings and pavements store? ‘Retain’ is a synonym of ‘store’.", "“buildings and pavements store heat” — retain = store."]
+    },
+    "i3-tfng2": {
+      20: ["Third paragraph: what happened to the number of birds killed by traffic?", "“the number killed by traffic fell sharply”."],
+      21: ["Find the swallows. Does the text mention how many young they raise?", "The text speaks about deaths on the road and about wing length. It never says how many young the swallows raise."],
+      22: ["Fourth paragraph: where can a whole acorn ant colony live?", "“whose whole colony can live inside a single acorn”."],
+      23: ["Fourth paragraph: what happened to the difference in young ants raised in the laboratory?", "“the difference remained in young raised in the laboratory” — so they still differed."],
+      24: ["Fifth paragraph: how were the moths from lit and dark places compared — by size or by something else?", "The moths were compared by how strongly a lamp attracted them. The text says nothing about their size."],
+      25: ["Read the last paragraph. How can a new habit spread?", "“Such behaviour can spread through a population by imitation without any change in its genes.”"],
+      26: ["Last paragraph: is it easy to tell learned habits from inherited changes?", "“Telling the two apart is difficult”."]
+    },
+    "i4-head1": {
+      1: ["Read the first sentence of Section A. Which two big ideas does it join?", "“The role of governments in environmental management is difficult but inescapable.” → v: Governments and management of the environment."],
+      2: ["Section B begins with farming and then gives numbers. What has risen?", "“No activity affects more of the earth's surface than farming”, then “World food output per head has risen” → vii: Farming and food output."],
+      3: ["Section C lists many damaging effects of farming. Is one of the headings too narrow for it?", "“All these activities may have damaging environmental impacts.” Soil erosion is only one example, so iii is too narrow → ii: The environmental impact of modern farming."],
+      4: ["Which countries does Section D talk about in its second sentence?", "“In the rich countries, subsidies for growing crops and price supports for farm output drive up the price of land.” → iv: The effects of government policy in rich countries."],
+      5: ["What international event does the first sentence of Section F mention?", "“A result of the Uruguay Round of world trade negotiations is likely to be a reduction” → i: The probable effects of the new international trade agreement (probable = likely)."]
+    },
+    "i4-info": {
+      14: ["Look for a paragraph that talks about horses and then about motor vehicles.", "Paragraph C: “Until a hundred years ago, most journeys were in the 20km range, the distance conveniently accessible by horse.” Then the motor vehicle brought “personal mobility to the masses”."],
+      15: ["Look for the paragraph about which cars people choose and how they drive them.", "Paragraph F: “Many people buy larger cars than they need for daily purposes or waste fuel by driving aggressively.”"],
+      16: ["Look for the paragraph that compares cars with trains and buses.", "Paragraph E: “cars easily surpass trains or buses as a flexible and convenient mode of personal transport”, but car transport is “seven times as costly as rail travel”."],
+      17: ["Look for words that show a prediction.", "Paragraph H: “A more likely scenario seems to be a combination of mass transit systems”."],
+      18: ["Look for numbers: how many vehicles there are and how fast the number grows.", "Paragraph A: “over 700 million motor vehicles in the world - and the number is rising by more than 40 million each year”."],
+      19: ["Look for the paragraph about how cities were changed for the car.", "Paragraph D: “Adaptation to the motor car has involved adding ring roads, one-way systems and parking lots.”"]
+    }
+  };
+
+  function opt3(a, b, c) { return [{ k: "A", t: a }, { k: "B", t: b }, { k: "C", t: c }]; }
+  var COND_OPTS = [{ k: "A", t: "zero conditional (always true)" }, { k: "B", t: "first conditional (real possibility)" }, { k: "C", t: "second conditional (imaginary now)" }, { k: "D", t: "third conditional (imaginary past)" }];
+  window.PRACTICE["ielts-6"] = { all: [
+    { id: "i6-gram1", type: "choice", title: "Which conditional?", intro: "Which conditional is it? Choose A–D.", opts: COND_OPTS, items: [
+      { n: 1, q: "If you mix blue and yellow, you get green.", a: ["A"] },
+      { n: 2, q: "If I won the lottery, I would travel round the world.", a: ["C"] },
+      { n: 3, q: "If the weather is good tomorrow, we will have a picnic.", a: ["B"] },
+      { n: 4, q: "If she had studied harder, she would have passed the exam.", a: ["D"] },
+      { n: 5, q: "If people don’t drink enough water, they get headaches.", a: ["A"] },
+      { n: 6, q: "If I were you, I would speak to the teacher.", a: ["C"] },
+      { n: 7, q: "Unless you leave now, you will miss the bus.", a: ["B"] },
+      { n: 8, q: "If the bridge had not collapsed, the journey would have been shorter.", a: ["D"] }
+    ] },
+    { id: "i6-gram2", type: "choice", title: "Choose the correct form", intro: "Choose the correct form, A–C. Mixed conditionals are not tested.", items: [
+      { n: 1, q: "If it ______ tomorrow, we will stay at home.", opts: opt3("rained", "will rain", "rains"), a: ["C"] },
+      { n: 2, q: "If I ______ a bigger flat, I would invite more friends.", opts: opt3("had", "have", "will have"), a: ["A"] },
+      { n: 3, q: "If you ______ ice, it melts.", opts: opt3("heat", "will heat", "heated"), a: ["A"] },
+      { n: 4, q: "If she had caught the train, she ______ on time.", opts: opt3("would arrive", "will arrive", "would have arrived"), a: ["C"] },
+      { n: 5, q: "I would call him if I ______ his number.", opts: opt3("know", "knew", "had known"), a: ["B"] },
+      { n: 6, q: "As long as you ______ the rules, you will be fine.", opts: opt3("follow", "followed", "will follow"), a: ["A"] },
+      { n: 7, q: "If the museum ______ free, more tourists would visit it.", opts: opt3("is", "were", "will be"), a: ["B"] },
+      { n: 8, q: "If he had left earlier, he ______ the meeting.", opts: opt3("wouldn’t miss", "won’t miss", "wouldn’t have missed"), a: ["C"] },
+      { n: 9, q: "If I ______ you, I wouldn’t buy that coat.", opts: opt3("was", "am", "were"), a: ["C"] },
+      { n: 10, q: "Unless it ______ raining soon, the match will be cancelled.", opts: opt3("doesn’t stop", "stops", "won’t stop"), a: ["B"] }
+    ] },
+    { id: "i6-gram3", type: "text", title: "Put the verb in the correct form", intro: "Write the correct form of the verb in brackets. Write only the missing words.", items: [
+      { n: 1, q: "If I ______ (see) him tomorrow, I will tell him.", accept: ["see"] },
+      { n: 2, q: "If we ______ (have) more time, we would visit the old town.", accept: ["had"] },
+      { n: 3, q: "If the road ______ (be) quieter, the journey would have been faster.", accept: ["had been"] },
+      { n: 4, q: "She ______ (be) happy if you came to her party.", accept: ["would be"] },
+      { n: 5, q: "If you ______ (cool) water to 0 °C, it freezes.", accept: ["cool"] },
+      { n: 6, q: "If I ______ (be) you, I would take the job.", accept: ["were", "was"] },
+      { n: 7, q: "We ______ (miss) the plane if we had left later.", accept: ["would have missed"] },
+      { n: 8, q: "If I have time this evening, I ______ (call) you.", accept: ["will call"] }
+    ] },
+    { id: "i6-words1", type: "choice", title: "Words from Passages 6 and 7", intro: "Choose the word or phrase for each gap, A–J. There are two extra words.", opts: [
+      { k: "A", t: "diversify" }, { k: "B", t: "drive up" }, { k: "C", t: "excessive" }, { k: "D", t: "give rise to" }, { k: "E", t: "go hand in hand" },
+      { k: "F", t: "in terms of" }, { k: "G", t: "scrap" }, { k: "H", t: "sustainable" }, { k: "I", t: "vested interest" }, { k: "J", t: "be locked into" }], items: [
+      { n: 1, q: "Fast growth in car use can ______ serious pollution in cities.", a: ["D"] },
+      { n: 2, q: "Many farmers decided to ______ and began to offer holidays on their farms as well.", a: ["A"] },
+      { n: 3, q: "The company has a ______ in keeping oil cheap, because it earns money from it.", a: ["I"] },
+      { n: 4, q: "The city decided to ______ its plan for a new motorway because of the cost.", a: ["G"] },
+      { n: 5, q: "Cheap loans can ______ the price of land and houses.", a: ["B"] },
+      { n: 6, q: "Growth and a clean environment can ______ if governments make the right choices.", a: ["E"] },
+      { n: 7, q: "Many old cities seem to ______ car-based planning, so change is slow.", a: ["J"] },
+      { n: 8, q: "Some old buses produce ______ levels of smoke.", a: ["C"] }
+    ] },
+    { id: "i6-words2", type: "choice", title: "Linking words", intro: "Choose the best linking word or phrase for each gap, A–C.", items: [
+      { n: 1, q: "Cities are exciting. ______, they are very noisy.", opts: opt3("On the other hand", "As a result", "For instance"), a: ["A"] },
+      { n: 2, q: "Prices went up. ______, fewer people can afford a pet.", opts: opt3("In contrast", "For instance", "As a result"), a: ["C"] },
+      { n: 3, q: "Walking is fun. ______, it is good for your health.", opts: opt3("Having said that", "What is more", "Owing to"), a: ["B"] },
+      { n: 4, q: "______ habitat loss, many species are in danger.", opts: opt3("Even so", "On top of that", "Owing to"), a: ["C"] },
+      { n: 5, q: "Electric cars are expensive. ______, more people are buying them.", opts: opt3("Even so", "For this reason", "In the same way"), a: ["A"] },
+      { n: 6, q: "Public transport will attract passengers, ______ it is cheap and frequent.", opts: opt3("in other words", "provided that", "as a consequence"), a: ["B"] },
+      { n: 7, q: "Many cities are greener now. ______, they have green roofs.", opts: opt3("For instance", "In contrast", "To sum up"), a: ["A"] },
+      { n: 8, q: "Cities need fewer cars. ______, people should walk, cycle or use public transport more.", opts: opt3("On top of that", "Despite this", "In other words"), a: ["C"] }
+    ] },
+    { id: "i6-words3", type: "text", title: "Idioms", intro: "Type the missing word to complete the idiom.", items: [
+      { n: 1, q: "I was lost for weeks, and then it suddenly ______.", accept: ["clicked"] },
+      { n: 2, q: "It takes a while to learn the ______ in a new job.", accept: ["ropes"] },
+      { n: 3, q: "I was terrible at first, but practice makes ______.", accept: ["perfect"] },
+      { n: 4, q: "A flat in the city centre costs an arm and a ______.", accept: ["leg"] },
+      { n: 5, q: "I go shopping once in a blue ______.", accept: ["moon"] },
+      { n: 6, q: "Nobody mentioned money, although it was the elephant in the ______.", accept: ["room"] },
+      { n: 7, q: "The plan failed, so we were back to square ______.", accept: ["one", "1"] },
+      { n: 8, q: "He always goes the extra ______ to help us.", accept: ["mile"] }
+    ] }
+  ] };
+
+  var HELP_NEW = {
+    "i6-gram1": {
+      1: ["Is this always true, like a rule of science?", "A fact that is always true → zero conditional: if + present, present."],
+      2: ["Look at the verbs: won, would. Is it likely or imaginary?", "if + past simple, would + verb → second conditional: an imaginary situation now."],
+      3: ["Is it a real possibility in the future?", "if + present, will + verb → first conditional: a real possibility."],
+      4: ["Look at “had studied” and “would have passed”: is it about now or about the past?", "if + past perfect, would have + past participle → third conditional: an imaginary past that cannot change."],
+      5: ["Is it a general truth about people, not a plan for the future?", "A general truth → zero conditional: if + present, present."],
+      6: ["“Were” after if, and “would”: advice in an imaginary situation.", "if + were, would + verb → second conditional. We use it to give advice: imagine being the other person."],
+      7: ["“Unless” means “if … not”. Look at “will miss”.", "unless + present, will + verb → first conditional: a real possibility in the future."],
+      8: ["Look at “had not collapsed”: it is about the past.", "if + past perfect, would have + past participle → third conditional."]
+    },
+    "i6-gram2": {
+      1: ["“We will stay” is a first conditional. What tense goes after if?", "First conditional: if + present simple (rains), will + verb. We never use will after if."],
+      2: ["“I would invite”: an imaginary situation now. Which form goes after if?", "Second conditional: if + past simple (had), would + verb."],
+      3: ["Is it always true? Then both parts are in the present.", "Zero conditional: if + present, present. “Heat”, not “will heat”."],
+      4: ["“Had caught” is the past perfect. What do we need in the other part?", "Third conditional: if + past perfect, would have + past participle (would have arrived)."],
+      5: ["“Would call”: look at the first part. Which tense goes after if?", "Second conditional: would + verb, if + past simple (knew). He doesn’t know the number now."],
+      6: ["“As long as” works like if. “You will be fine” is a real future.", "As long as + present simple, will + verb (first conditional). No will after as long as."],
+      7: ["“Would visit”: unlikely or imaginary. Which form of be is used with every person after if?", "Second conditional: if + were (even for it / he / she), would + verb."],
+      8: ["“Had left”: a past that cannot change. What do we need in the other part?", "Third conditional: if + past perfect, would have + past participle (wouldn’t have missed)."],
+      9: ["Advice: “I wouldn’t buy”. Which form of be is the standard one in writing?", "“If I were you…” is the standard form for advice. (“If I was you” is only heard in speech.)"],
+      10: ["“Unless” already means “if … not”. Do not add another negative.", "Unless + present simple (stops) means “if it does not stop”. “Unless it doesn’t stop” is a mistake."]
+    },
+    "i6-gram3": {
+      1: ["“I will tell” is the first conditional. Which form goes after if?", "First conditional: if + present simple (see)."],
+      2: ["“Would visit”: second conditional. Use the past simple.", "Second conditional: if + past simple (had), would + verb."],
+      3: ["“Would have been” is the third conditional. Use the past perfect.", "Third conditional: if + past perfect (had been), would have + past participle."],
+      4: ["“You came” is the past simple, so the other part needs “would” + verb.", "Second conditional: would + base verb (would be)."],
+      5: ["A scientific fact: the present tense in both parts.", "Zero conditional: if + present simple (cool), present simple (freezes)."],
+      6: ["Advice with “I would”: which form of be is used after if?", "if + were: “If I were you…” (was is also heard in speech, but were is the form for writing)."],
+      7: ["“Had left” is the past perfect: the third conditional needs would have + past participle.", "Third conditional: would have + past participle (would have missed)."],
+      8: ["“If I have”: first conditional. Which future form comes in the other part?", "First conditional: if + present, will + verb (will call)."]
+    },
+    "i6-words1": {
+      1: ["Which phrase means “cause”?", "To give rise to something = to cause it to happen or to exist."],
+      2: ["Which word means “start doing several different things instead of only one”?", "To diversify = to do several different things instead of only one."],
+      3: ["It means a strong personal reason to want things to stay the same, because you gain from it.", "A vested interest: “Many companies have a vested interest in keeping fuel cheap.”"],
+      4: ["Which word means “cancel a plan”?", "To scrap a plan or a policy = to stop or cancel it."],
+      5: ["Which phrase means “make prices higher”?", "To drive up prices = to make prices go higher."],
+      6: ["Which phrase means “to be closely connected and happen together”?", "To go hand in hand: “Economic growth and a clean environment can go hand in hand.”"],
+      7: ["Which phrase means “unable to change a way of doing something”?", "To be locked into something = unable to change a way of doing it."],
+      8: ["Which word means “much more than is acceptable”?", "Excessive levels of smoke = much more than is necessary or acceptable."]
+    },
+    "i6-words2": {
+      1: ["The second sentence shows a different side.", "On the other hand = to show a different side."],
+      2: ["The second sentence is the result of the first.", "As a result = to show the result."],
+      3: ["The second sentence adds a stronger point.", "What is more = to add a stronger point."],
+      4: ["Which phrase means “because of” and goes before a noun?", "Owing to = because of (formal)."],
+      5: ["The second sentence goes against what you expect.", "Even so = but, although that is true."],
+      6: ["Which phrase means “only if”?", "Provided that = only if. It is followed by a full clause."],
+      7: ["The second sentence gives an example of the first.", "For instance = to give an example."],
+      8: ["The second sentence says the same thing in simpler words.", "In other words = to explain something again, more simply."]
+    },
+    "i6-words3": {
+      1: ["It means: I suddenly understood.", "“It suddenly clicked” = I suddenly understood."],
+      2: ["It means: to learn how a job or an activity works.", "To learn the ropes = to learn how a job or an activity works."],
+      3: ["It means: you get better by doing something often.", "Practice makes perfect."],
+      4: ["It means: to be very expensive. Two parts of the body.", "To cost an arm and a leg = to be very expensive."],
+      5: ["It means: very rarely. Something in the sky.", "Once in a blue moon = very rarely."],
+      6: ["It means: an obvious problem that nobody wants to mention. A part of a house.", "The elephant in the room = an obvious problem nobody wants to mention."],
+      7: ["It means: back at the beginning after a failure.", "Back to square one = back at the beginning after a failure."],
+      8: ["It means: to make more effort than necessary. A unit of distance.", "To go the extra mile = to make more effort than necessary."]
+    }
+  };
+
+  function holBlock(id) {
+    var found = null;
+    window.IELTS.forEach(function (l) { if (/^i[234]$/.test(l.id)) l.steps.forEach(function (s) { s.blocks.forEach(function (b) { if (b.type === "minitask" && b.task === id) found = b; }); }); });
+    var c = JSON.parse(JSON.stringify(found));
+    if (!c.help) c.help = HELP_HOL[id];
+    return c;
+  }
+  function holNew(id, label, title, source) {
+    var t = window.PRACTICE["ielts-6"].all.filter(function (x) { return x.id === id; })[0];
+    return { type: "minitask", label: label, title: title, task: id, help: HELP_NEW[id], items: t.items.map(function (x) { return x.n; }), source: source };
+  }
+  var GRAM4 = window.IELTS.filter(function (l) { return l.id === "i4"; })[0].steps.filter(function (s) { return s.title === "Grammar"; })[0].blocks;
+  var REM_TFNG = { type: "list", title: "📌 Remember", items: ["**True** — the text says the same thing.", "**False** — the text says the opposite.", "**Not Given** — the text says nothing about it. Do not guess from what you know: only the text counts."] };
+
+  window.IELTS.push({
+    "id": "i6",
+    "date": "2026-12-29",
+    "span": "2 weeks at home",
+    "title": "Holiday practice: Reading, grammar, words",
+    "emoji": "📚",
+    "cover": "media/memes/u06-book-and-tea.jpg",
+    "aims": ["🎯 Goal: repeat our Reading tasks, the conditionals and the new words — alone, at your own pace, in two weeks."],
+    "steps": [
+      { "stage": "presentation", "title": "Your two weeks", "minutes": 5, "home": true, "blocks": [
+        { "type": "list", "title": "🗓 Your plan", "items": [
+          "This lesson is for you, at home, with no teacher. Do one section a day: about 20–30 minutes.",
+          "**Week 1 · Reading** — Sections 2–6: five texts from our lessons of 7 and 14 December.",
+          "**Week 2 · Reading, grammar, words** — Sections 7–10: matching tasks, conditionals and words from our lessons.",
+          "A day off between sections is fine. Do not do everything in one evening."] },
+        TRIES,
+        { "type": "list", "title": "✍️ While you work", "items": ["Read every 💡 hint, then look at the text again.", "Read every “why” after the second try: this is where you learn.", "Write down new words and say them aloud."] }
+      ] },
+      { "stage": "practice", "title": "The sound of the city", "minutes": 25, "home": true, "tries": 2, "blocks": [
+        REM_TFNG, holBlock("i2-tfng"), holBlock("i2-endings")
+      ] },
+      { "stage": "practice", "title": "Pen or keyboard?", "minutes": 12, "home": true, "tries": 2, "blocks": [holBlock("i2-tfng2")] },
+      { "stage": "practice", "title": "The language of the honeybee", "minutes": 25, "home": true, "tries": 2, "blocks": [
+        { "type": "list", "title": "📌 Remember", "items": ["Note completion: write ONE WORD ONLY, copied exactly from the passage.", "Check the spelling: the answer must be a word from the text."] },
+        holBlock("i3-notes"), holBlock("i3-tfng1")
+      ] },
+      { "stage": "practice", "title": "Wild in the city", "minutes": 25, "home": true, "tries": 2, "blocks": [holBlock("i3-sent"), holBlock("i3-tfng2")] },
+      { "stage": "practice", "title": "The octopus", "minutes": 12, "home": true, "tries": 2, "blocks": [holBlock("i3-home")] },
+      { "stage": "practice", "title": "Matching headings", "minutes": 25, "home": true, "tries": 2, "blocks": [
+        { "type": "list", "title": "📌 Remember", "items": ["Read the first sentence of each section: it often holds the main idea.", "Cross out each heading you use. There are more headings than sections.", "If a heading is true for only one example in the section, it is too narrow."] },
+        holBlock("i4-head1"), holBlock("i4-headhome")
+      ] },
+      { "stage": "practice", "title": "Matching information", "minutes": 15, "home": true, "tries": 2, "blocks": [
+        { "type": "list", "title": "📌 Remember", "items": ["First read the statements, then scan the paragraphs for the same idea in other words.", "A letter can be used more than once."] },
+        holBlock("i4-info")
+      ] },
+      { "stage": "practice", "title": "Grammar: conditionals", "minutes": 25, "home": true, "tries": 2, "blocks": [
+        JSON.parse(JSON.stringify(GRAM4[0])), JSON.parse(JSON.stringify(GRAM4[1])),
+        holNew("i6-gram1", "Test 1 · Which conditional?", "Which conditional?", "Grammar"),
+        holNew("i6-gram2", "Test 2 · Choose the correct form", "Choose the correct form", "Grammar"),
+        holNew("i6-gram3", "Test 3 · Put the verb in the correct form", "Put the verb in the correct form", "Grammar"),
+        JSON.parse(JSON.stringify(GRAM4[4]))
+      ] },
+      { "stage": "practice", "title": "Words", "minutes": 20, "home": true, "tries": 2, "blocks": [
+        { "type": "list", "title": "📌 Remember", "items": ["These words and phrases come from our lessons.", "After you check a sentence, read it aloud once: it stays in your head better."] },
+        holNew("i6-words1", "Test 1 · Words from Passages 6 and 7", "Words from Passages 6 and 7", "IELTS Reading · Vocabulary (words from our lessons)"),
+        holNew("i6-words2", "Test 2 · Linking words", "Linking words", "IELTS Writing and Speaking · Linking words (from our lessons)"),
+        holNew("i6-words3", "Test 3 · Idioms", "Idioms", "IELTS Speaking · Idioms (from our lessons)")
+      ] }
+    ]
+  });
 })();

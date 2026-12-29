@@ -481,13 +481,13 @@
 
   function list(course) {
     var ls = LS.filter(function (l) { return courseOf(l) === course; }), cur = current(ls), t = today();
-    var h = '<div style="--c:' + COLOR + '"><div class="tabtop"></div><div class="album"><span class="sq" aria-hidden="true">🗣️</span><div><span class="eyebrow" style="color:#DADADA">Speaking practice</span><h1>IELTS</h1><p>' + ls.length + (ls.length === 1 ? ' topic' : ' topics') + ' · 60 minutes each</p></div></div>';
+    var h = '<div style="--c:' + COLOR + '"><div class="tabtop"></div><div class="album"><span class="sq" aria-hidden="true">🗣️</span><div><span class="eyebrow" style="color:#DADADA">Speaking practice</span><h1>IELTS</h1><p>' + ls.length + (ls.length === 1 ? ' topic' : ' topics') + ' · 60 minutes each' + (ls.some(function (x) { return x.span; }) ? ', plus holiday practice' : '') + '</p></div></div>';
     h += A.streakBadge ? '<div class="ls-streakrow">' + A.streakBadge() + '</div>' : '';
     ls.forEach(function (l) {
       var dp = dateParts(l.date), isCur = l === cur, past = l.date < t && !isCur;
       var badge = isCur ? '<span class="ls-badge now">' + (l.date === t ? 'Today' : 'Next') + '</span>' : past ? '<span class="ls-badge done">✓ done</span>' : '<span class="ls-badge soon">soon</span>';
       h += '<a class="ls-card' + (isCur ? ' today' : '') + '" href="' + home(l) + '/' + l.id + '">' + (l.cover ? '<img class="ls-thumb" src="' + esc(thumb(l.cover)) + '" alt="" loading="lazy">' : '<span class="ls-date"><b>' + dp[0] + '</b><small>' + dp[1] + '</small></span>') +
-        '<span><span class="ls-when">' + dp[0] + ' ' + dp[1] + (l.emoji ? ' · ' + l.emoji : '') + '</span><span class="ls-title">' + esc(l.title) + '</span><span class="ls-sub">' + (l.steps ? l.steps.length + ' steps · ' + classMinutes(l) + ' min' : (l.summary || l.links ? 'Summary and links' : 'Coming soon')) + '</span></span>' + badge + '</a>';
+        '<span><span class="ls-when">' + dp[0] + ' ' + dp[1] + (l.emoji ? ' · ' + l.emoji : '') + '</span><span class="ls-title">' + esc(l.title) + '</span><span class="ls-sub">' + (l.steps ? l.steps.length + ' steps · ' + (l.span || classMinutes(l) + ' min') : (l.summary || l.links ? 'Summary and links' : 'Coming soon')) + '</span></span>' + badge + '</a>';
     });
     return h + '</div>';
   }
@@ -495,7 +495,7 @@
   function lesson(l) {
     var dp = dateParts(l.date);
     var h = '<div style="--c:' + COLOR + '"><a class="back" href="' + home(l) + '">← ' + (l.course === "ielts" ? "IELTS" : "Lessons") + '</a>' +
-      '<div class="taskhead"><span class="sq" aria-hidden="true">' + (l.course === "ielts" ? "🗣️" : "🎓") + '</span><div><span class="eyebrow">' + (l.course === "ielts" ? "IELTS" : "Lesson") + ' · ' + dp[0] + ' ' + dp[1] + (l.steps ? ' · ' + classMinutes(l) + ' min' : '') + '</span><h1>' + esc(l.title) + '</h1></div></div>';
+      '<div class="taskhead"><span class="sq" aria-hidden="true">' + (l.course === "ielts" ? "🗣️" : "🎓") + '</span><div><span class="eyebrow">' + (l.course === "ielts" ? "IELTS" : "Lesson") + ' · ' + dp[0] + ' ' + dp[1] + (l.steps ? ' · ' + (l.span || classMinutes(l) + ' min') : '') + '</span><h1>' + esc(l.title) + '</h1></div></div>';
     if (!l.steps) {
       if (l.cover) h += '<img class="ls-hero" src="' + esc(l.cover) + '" alt="" loading="lazy">';
       if (l.summary) h += '<p class="ls-text">' + rich(l.summary) + '</p>';

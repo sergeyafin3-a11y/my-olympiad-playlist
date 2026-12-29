@@ -11,3 +11,5 @@ media/memes/u04-festive-table.jpg - "Festive holiday table setting with golden c
   https://unsplash.com/photos/9b1Jum6uw2g  (Unsplash License)
 media/memes/u05-fireworks.jpg - "Fireworks over city skyline" (Boston), @mlanders87.
   https://unsplash.com/photos/v_Ydqd4ckSM  (Unsplash License)
+media/memes/u06-book-and-tea.jpg - "Open book with a cup of tea on white sheets", Stacy (@stacysuxx).
+  https://unsplash.com/photos/n0TUzExwAQI  (Unsplash License)
