@@ -211,8 +211,8 @@
         { n: 14, q: "For scientists who study adaptation, a city works like a ______ that nobody planned.", accept: ["laboratory"] },
         { n: 15, q: "The deeper notes of a bird’s song may be hard to hear because of ______.", accept: ["traffic"] },
         { n: 16, q: "In louder areas, the songs of male great tits had a higher ______.", accept: ["pitch"] },
-        { n: 17, q: "Cliff swallows in Nebraska frequently nest underneath road ______.", accept: ["bridges"] },
-        { n: 18, q: "Over about three decades, the swallows’ ______ became shorter.", accept: ["wings"] },
+        { n: 17, q: "Cliff swallows in Nebraska frequently nest underneath road ______.", accept: ["bridges", "bridge"] },
+        { n: 18, q: "Over about three decades, the swallows’ ______ became shorter.", accept: ["wings", "wing"] },
         { n: 19, q: "City centres are hotter partly because man-made structures and surfaces retain ______.", accept: ["heat"] }
       ] },
     { id: "i3-tfng2", type: "choice", title: "True / False / Not Given", textTitle: "Wild in the city", text: CITY,
@@ -318,28 +318,28 @@
   ];
   var HELP_ROB4 = {
     "27": [
-        "Official clue words for Paragraph A: “…journalists working on the upper floors and the printing presses going on the ground floor.” … “…a totally different building or maybe even in a different city.” … “…compiled at the editorial headquarters, known as the pre-press centre, in the heart of the city, but printed far away in the suburbs…”",
-        "Heading v: Split location for newspaper production."
+        "Paragraph A says how the paper was made in the old days and how it is made now. Where is the paper made today?",
+        "“these days the editor, sub-editors and journalists who put the paper together are likely to find themselves in a totally different building or maybe even in a different city” — the paper is made in one place and printed in another → v: Split location for newspaper production."
     ],
     "28": [
-        "Official clue words for Paragraph B: “…transmitted electronically from the pre-press centre to the printing centre” … “delivers…” … “are sent…”",
-        "Heading vii: Getting the newspaper to the printing centre."
+        "In paragraph B, how do the finished pages travel, and where to?",
+        "“all the pages are transmitted electronically from the pre-press centre to the printing centre” → vii: Getting the newspaper to the printing centre."
     ],
     "29": [
-        "Official clue words for Paragraph D: “…the LGVs are programmed to go about their work…” … “The LGVs collect…and take them…” … “…fulfilling their two key functions - to collect …”",
-        "Heading iv: The LGVs’ main functions."
+        "Look for the robots’ two key jobs in paragraph D.",
+        "“The robots’ principal job, however, is to shift the newsprint” and “their two key functions”: the LGVs collect the reels and take them where they have to go → iv: The LGVs’ main functions."
     ],
     "30": [
-        "Official clue words for Paragraph E: “Then one of the four…robots moves in.” … “An LGV…another LGV…”",
-        "Heading i: Robots working together."
+        "In paragraph E, which machines work on the same reel, one after the other?",
+        "A paster robot prepares the reel, then an LGV takes it away: “one of the four paster robots moves in”, “an LGV takes it to the storage area”. The robots work together, one after another → i: Robots working together. Heading ii is a trap: the paster robot prepares the reel, but nothing in the paragraph prepares the LGVs."
     ],
     "31": [
-        "Official clue words for Paragraph F: “The company has chosen a laser-guide function system for the vehicles…” … “…if you want to change the routes, you can work out a new route on your computer and lay it down for them to follow.”",
-        "Heading viii: Controlling the robots."
+        "Paragraph F: how can people tell the robots where to go? Safety is only one detail.",
+        "“if you want to change the routes, you can work out a new route on your computer and lay it down for them to follow” → viii: Controlling the robots. Safety (sensors) is mentioned, but it is not the main idea, so ix ‘Beware of robots!’ is wrong."
     ],
     "32": [
-        "Official prompt for the last paragraph: “how long will it be before…”",
-        "Heading iii: Looking ahead."
+        "What do the workers ask in the last paragraph: about now or about the future?",
+        "“how long will it be before the robots are writing the newspapers” — a question about the future → iii: Looking ahead."
     ]
   };
   var HELP_WORDS4 = {
@@ -2464,7 +2464,7 @@
       4: ["Look at the survey of primary schools near an airport (second paragraph).", "“pupils in the noisiest classrooms were, on average, several months behind in reading” — the statement says the same."],
       5: ["Find “electric buses” in the last paragraph. What does the text say about them?", "Electric buses are only mentioned as one reason why noise “levels on some streets” went down. Nothing is said about what they cost to run."],
       6: ["Find “most complaints”. Who do they concern?", "“most complaints from residents concern neighbours rather than traffic” — the statement says the opposite."],
-      7: ["Find the smartphone project. Is a reason given for why it stopped?", "The text says only that the council “later withdrew funding”. It does not say that residents stopped using the app."],
+      7: ["Find the smartphone project. Is a reason given for why it stopped?", "The text says only that the council “later withdrew funding”. It does not say why, and it never says that residents stopped using the app. Money was taken away, but the reason is not given → NG, not F."],
       8: ["Read the last sentence. What do some architects do instead of removing noise?", "“instead of removing noise altogether” they use pleasant sounds that “mask the sound of traffic” — mask = cover."]
     },
     "i2-endings": {
@@ -2488,13 +2488,13 @@
       8: ["Look at the end of the first paragraph. What did von Frisch’s research earn him?", "“earned him a share of a Nobel Prize” — a share means he did not receive it alone."],
       9: ["Go to the start of the third paragraph. What are the conditions in the hive?", "“All of this takes place in darkness, so the audience cannot simply watch.”"],
       10: ["Read the first sentence of the fourth paragraph. What did some researchers suggest about new foragers?", "“new foragers simply followed the smell of flowers” — odour = smell."],
-      11: ["Find the radar study. Does the text say what these scientists had thought before?", "The text says only what the radar study showed. It does not say that those researchers had doubted the dance themselves."],
+      11: ["Find the radar study. Does the text say what these scientists had thought before?", "Doubts: “some researchers doubted” the dance. Radar: “scientists used radar”. These are not the same people in the text: nothing connects them → NG."],
       12: ["Fourth paragraph: what happened when the bees reached the area?", "“they spent some time searching and few found the feeder itself” — so not always, and not immediately."],
       13: ["Read the last paragraph. What did the young bees never learn to signal?", "“they never learned to signal distance correctly” — practice improved the angle, but not the distance."]
     },
     "i3-sent": {
       14: ["First paragraph, last sentence: for biologists the city has become an unplanned … what?", "“the city has become an unplanned laboratory”."],
-      15: ["Second paragraph, second sentence: what produces a low rumble?", "“Traffic produces a low rumble that can drown out the deeper notes of birdsong.”"],
+      15: ["Second paragraph, second sentence: what produces a low rumble? Write the source of the noise.", "“Traffic produces a low rumble that can drown out the deeper notes of birdsong.”"],
       16: ["Second paragraph: the males in noisy neighbourhoods sing at a higher … what?", "“sing at a higher pitch”."],
       17: ["Third paragraph: where do cliff swallows in Nebraska often build their nests?", "“build their nests under road bridges”."],
       18: ["Third paragraph: what had become shorter in the surviving birds?", "“the wings of the surviving population had become shorter”."],
@@ -2503,9 +2503,9 @@
     "i3-tfng2": {
       20: ["Third paragraph: what happened to the number of birds killed by traffic?", "“the number killed by traffic fell sharply”."],
       21: ["Find the swallows. Does the text mention how many young they raise?", "The text speaks about deaths on the road and about wing length. It never says how many young the swallows raise."],
-      22: ["Fourth paragraph: where can a whole acorn ant colony live?", "“whose whole colony can live inside a single acorn”."],
+      22: ["Fourth paragraph: where can a whole acorn ant colony live?", "“whose whole colony can live inside a single acorn” — a whole colony in one acorn means very little space → T."],
       23: ["Fourth paragraph: what happened to the difference in young ants raised in the laboratory?", "“the difference remained in young raised in the laboratory” — so they still differed."],
-      24: ["Fifth paragraph: how were the moths from lit and dark places compared — by size or by something else?", "The moths were compared by how strongly a lamp attracted them. The text says nothing about their size."],
+      24: ["Fifth paragraph: how were the moths from lit and dark places compared — by size or by something else?", "The moths were compared by how strongly a lamp attracted them. Less attracted to a lamp does not tell us anything about size, and the text never mentions size → NG."],
       25: ["Read the last paragraph. How can a new habit spread?", "“Such behaviour can spread through a population by imitation without any change in its genes.”"],
       26: ["Last paragraph: is it easy to tell learned habits from inherited changes?", "“Telling the two apart is difficult”."]
     },
@@ -2517,8 +2517,8 @@
       5: ["What international event does the first sentence of Section F mention?", "“A result of the Uruguay Round of world trade negotiations is likely to be a reduction” → i: The probable effects of the new international trade agreement (probable = likely)."]
     },
     "i4-info": {
-      14: ["Look for a paragraph that talks about horses and then about motor vehicles.", "Paragraph C: “Until a hundred years ago, most journeys were in the 20km range, the distance conveniently accessible by horse.” Then the motor vehicle brought “personal mobility to the masses”."],
-      15: ["Look for the paragraph about which cars people choose and how they drive them.", "Paragraph F: “Many people buy larger cars than they need for daily purposes or waste fuel by driving aggressively.”"],
+      14: ["Look for a paragraph that talks about horses and then about motor vehicles.", "Paragraph C: “Until a hundred years ago, most journeys were in the 20km range, the distance conveniently accessible by horse.” Then the motor vehicle brought “personal mobility to the masses”. Paragraph A also gives numbers (1965 and 1995), but it compares distances people drive, not methods of transport."],
+      15: ["Look for the paragraph about which cars people choose and how they drive them.", "Paragraph F: “Many people buy larger cars than they need for daily purposes or waste fuel by driving aggressively.” Paragraph D mentions “aggressive human behaviour”, but that is an effect of cars on people, not driving habits that cause pollution."],
       16: ["Look for the paragraph that compares cars with trains and buses.", "Paragraph E: “cars easily surpass trains or buses as a flexible and convenient mode of personal transport”, but car transport is “seven times as costly as rail travel”."],
       17: ["Look for words that show a prediction.", "Paragraph H: “A more likely scenario seems to be a combination of mass transit systems”."],
       18: ["Look for numbers: how many vehicles there are and how fast the number grows.", "Paragraph A: “over 700 million motor vehicles in the world - and the number is rising by more than 40 million each year”."],
@@ -2555,11 +2555,11 @@
       { n: 1, q: "If I ______ (see) him tomorrow, I will tell him.", accept: ["see"] },
       { n: 2, q: "If we ______ (have) more time, we would visit the old town.", accept: ["had"] },
       { n: 3, q: "If the road ______ (be) quieter last night, the journey would have been faster.", accept: ["had been"] },
-      { n: 4, q: "She ______ (be) happy if you came to her party.", accept: ["would be", "'d be"] },
+      { n: 4, q: "She ______ (be) happy if you came to her party.", accept: ["would be", "'d be", "might be", "could be"] },
       { n: 5, q: "If you ______ (cool) water to 0 °C, it freezes.", accept: ["cool"] },
       { n: 6, q: "If I ______ (be) you, I would take the job.", accept: ["were", "was"] },
-      { n: 7, q: "We ______ (miss) the plane if we had left later.", accept: ["would have missed", "would've missed", "'d have missed"] },
-      { n: 8, q: "If I have time this evening, I ______ (call) you.", accept: ["will call", "'ll call"] }
+      { n: 7, q: "We ______ (miss) the plane if we had left later.", accept: ["would have missed", "would've missed", "'d have missed", "might have missed", "could have missed"] },
+      { n: 8, q: "If I have time this evening, I ______ (call) you.", accept: ["will call", "'ll call", "am going to call", "can call", "may call"] }
     ] },
     { id: "i6-words1", type: "choice", title: "Words from Passages 6 and 7", intro: "Choose the word or phrase for each gap, A–J. There are two extra words.", opts: [
       { k: "A", t: "diversify" }, { k: "B", t: "drive up" }, { k: "C", t: "excessive" }, { k: "D", t: "give rise to" }, { k: "E", t: "go hand in hand" },
@@ -2646,10 +2646,10 @@
       5: ["The second sentence goes against what you expect.", "Even so = but, although that is true."],
       6: ["Which phrase means “only if”?", "Provided that = only if. It is followed by a full clause."],
       7: ["The second sentence gives an example of the first.", "For instance = to give an example."],
-      8: ["The second sentence says the same thing in simpler words.", "In other words = to explain something again, more simply."]
+      8: ["The second sentence explains what the first one means in practice.", "In other words = to explain something again, more simply."]
     },
     "i6-words3": {
-      1: ["It means: I suddenly understood.", "“It suddenly clicked” = I suddenly understood."],
+      1: ["It means: I suddenly understood. The missing word is a short sound, like a lock or a button.", "“It suddenly clicked” = I suddenly understood."],
       2: ["It means: to learn how a job or an activity works.", "To learn the ropes = to learn how a job or an activity works."],
       3: ["It means: you get better by doing something often.", "Practice makes perfect."],
       4: ["It means: to be very expensive. Two parts of the body.", "To cost an arm and a leg = to be very expensive."],
@@ -2687,7 +2687,7 @@
         { "type": "list", "title": "🗓 Your plan", "items": [
           "This lesson is for you, at home, with no teacher. Do one section a day: about 20–30 minutes.",
           "**Week 1 · Reading** — Sections 2–6: five texts from our lessons of 7 and 14 December.",
-          "**Week 2 · Reading, grammar, words** — Sections 7–10: matching tasks, conditionals and words from our lessons.",
+          "**Week 2 · Reading, grammar, words** — Sections 7–11: matching tasks, conditionals and words from our lessons.",
           "A day off between sections is fine. Do not do everything in one evening."] },
         TRIES,
         { "type": "list", "title": "✍️ While you work", "items": ["Read every 💡 hint, then look at the text again.", "Read every “why” after the second try: this is where you learn.", "Write down new words and say them aloud."] }
@@ -2696,28 +2696,29 @@
         REM_TFNG, holBlock("i2-tfng"), holBlock("i2-endings")
       ] },
       { "stage": "practice", "title": "Pen or keyboard?", "minutes": 12, "home": true, "tries": 2, "blocks": [holBlock("i2-tfng2")] },
-      { "stage": "practice", "title": "The language of the honeybee", "minutes": 25, "home": true, "tries": 2, "blocks": [
+      { "stage": "practice", "title": "The language of the honeybee", "minutes": 26, "home": true, "tries": 2, "blocks": [
         { "type": "list", "title": "📌 Remember", "items": ["Note completion: write ONE WORD ONLY, copied exactly from the passage.", "Check the spelling: the answer must be a word from the text."] },
         holBlock("i3-notes"), holBlock("i3-tfng1")
       ] },
       { "stage": "practice", "title": "Wild in the city", "minutes": 25, "home": true, "tries": 2, "blocks": [holBlock("i3-sent"), holBlock("i3-tfng2")] },
-      { "stage": "practice", "title": "The octopus", "minutes": 12, "home": true, "tries": 2, "blocks": [holBlock("i3-home")] },
-      { "stage": "practice", "title": "Matching headings", "minutes": 25, "home": true, "tries": 2, "blocks": [
+      { "stage": "practice", "title": "The octopus", "minutes": 10, "home": true, "tries": 2, "blocks": [holBlock("i3-home")] },
+      { "stage": "practice", "title": "Matching headings 1", "minutes": 22, "home": true, "tries": 2, "blocks": [
         { "type": "list", "title": "📌 Remember", "items": ["Read the first sentence of each section: it often holds the main idea.", "Cross out each heading you use. There are more headings than sections.", "If a heading is true for only one example in the section, it is too narrow."] },
-        holBlock("i4-head1"), holBlock("i4-headhome")
+        holBlock("i4-head1")
       ] },
-      { "stage": "practice", "title": "Matching information", "minutes": 15, "home": true, "tries": 2, "blocks": [
+      { "stage": "practice", "title": "Matching headings 2", "minutes": 18, "home": true, "tries": 2, "blocks": [holBlock("i4-headhome")] },
+      { "stage": "practice", "title": "Matching information", "minutes": 17, "home": true, "tries": 2, "blocks": [
         { "type": "list", "title": "📌 Remember", "items": ["First read the statements, then scan the paragraphs for the same idea in other words.", "A letter can be used more than once."] },
         holBlock("i4-info")
       ] },
-      { "stage": "practice", "title": "Grammar: conditionals", "minutes": 25, "home": true, "tries": 2, "blocks": [
+      { "stage": "practice", "title": "Grammar: conditionals", "minutes": 28, "home": true, "tries": 2, "blocks": [
         JSON.parse(JSON.stringify(GRAM4[0])), JSON.parse(JSON.stringify(GRAM4[1])),
         holNew("i6-gram1", "Test 1 · Which conditional?", "Which conditional?", "Grammar"),
         holNew("i6-gram2", "Test 2 · Choose the correct form", "Choose the correct form", "Grammar"),
         holNew("i6-gram3", "Test 3 · Put the verb in the correct form", "Put the verb in the correct form", "Grammar"),
         JSON.parse(JSON.stringify(GRAM4[4]))
       ] },
-      { "stage": "practice", "title": "Words", "minutes": 20, "home": true, "tries": 2, "blocks": [
+      { "stage": "practice", "title": "Words", "minutes": 27, "home": true, "tries": 2, "blocks": [
         { "type": "list", "title": "📌 Remember", "items": ["These words and phrases come from our lessons.", "After you check a sentence, read it aloud once: it stays in your head better."] },
         holNew("i6-words1", "Test 1 · Words from Passages 6 and 7", "Words from Passages 6 and 7", "IELTS Reading · Vocabulary (words from our lessons)"),
         holNew("i6-words2", "Test 2 · Linking words", "Linking words", "IELTS Writing and Speaking · Linking words (from our lessons)"),
