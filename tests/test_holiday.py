@@ -176,6 +176,34 @@ class HolidayLesson(unittest.TestCase):
         self.assertIn(b["help"]["1"][1], second)
         self.assertIn("Answer:", second)
 
+    # ---------- замечания ревью ----------
+    def test_review_fixes(self):
+        sent = self.l["steps"][4]["blocks"][0]["help"]
+        self.assertIn("second sentence", sent["15"][0])
+        self.assertIn("second sentence", sent["19"][0])
+        self.assertNotIn("was", [o["t"] for o in self.tasks["i6-gram2"]["items"][8]["opts"]])
+        acc = {it["n"]: it["accept"] for it in self.tasks["i6-gram3"]["items"]}
+        for n, a in ((4, "'d be"), (7, "would've missed"), (7, "'d have missed"), (8, "'ll call")):
+            self.assertIn(a, acc[n])
+        self.assertIn("last night", self.tasks["i6-gram3"]["items"][2]["q"])
+
+    def test_repeated_tasks_give_points_once(self):
+        # Те же вопросы Reading в i6 и в прежних уроках не удваивают очки: считается лучший результат.
+        right = dict((str(n), it["a"][0]) for n, it in enumerate(self.tasks["i2-tfng"]["items"]))
+        wrong = dict((str(n), "NG" if it["a"][0] != "NG" else "T") for n, it in enumerate(self.tasks["i2-tfng"]["items"]))
+        games = {"i2:3:0": {"pick": right, "checked": True}, "i6:1:1": {"pick": wrong, "checked": True, "first": 0, "tries": 2}}
+        both = ielts("i6", 0, init={"i1rev": 3, "i2rev": 3, "games": games}, expose="window.App.ieltsPoints()")["exposed"]
+        only_old = ielts("i6", 0, init={"i1rev": 3, "i2rev": 3, "games": {"i2:3:0": games["i2:3:0"]}}, expose="window.App.ieltsPoints()")["exposed"]
+        self.assertEqual(both, only_old)
+        self.assertEqual(both["got"], 8)
+        unique = {}
+        for l in self.lessons:
+            for st in l.get("steps", []):
+                for b in st["blocks"]:
+                    if b["type"] == "minitask":
+                        unique[b["task"]] = len(b["items"])
+        self.assertEqual(both["max"], sum(unique.values()))
+
 
 if __name__ == "__main__":
     unittest.main()

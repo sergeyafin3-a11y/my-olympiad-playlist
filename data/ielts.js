@@ -2494,11 +2494,11 @@
     },
     "i3-sent": {
       14: ["First paragraph, last sentence: for biologists the city has become an unplanned … what?", "“the city has become an unplanned laboratory”."],
-      15: ["Second paragraph, first sentence: what produces a low rumble?", "“Traffic produces a low rumble that can drown out the deeper notes of birdsong.”"],
+      15: ["Second paragraph, second sentence: what produces a low rumble?", "“Traffic produces a low rumble that can drown out the deeper notes of birdsong.”"],
       16: ["Second paragraph: the males in noisy neighbourhoods sing at a higher … what?", "“sing at a higher pitch”."],
       17: ["Third paragraph: where do cliff swallows in Nebraska often build their nests?", "“build their nests under road bridges”."],
       18: ["Third paragraph: what had become shorter in the surviving birds?", "“the wings of the surviving population had become shorter”."],
-      19: ["Fourth paragraph, first sentence: what do buildings and pavements store? ‘Retain’ is a synonym of ‘store’.", "“buildings and pavements store heat” — retain = store."]
+      19: ["Fourth paragraph, second sentence: what do buildings and pavements store? ‘Retain’ is a synonym of ‘store’.", "“buildings and pavements store heat” — retain = store."]
     },
     "i3-tfng2": {
       20: ["Third paragraph: what happened to the number of birds killed by traffic?", "“the number killed by traffic fell sharply”."],
@@ -2548,23 +2548,23 @@
       { n: 6, q: "As long as you ______ the rules, you will be fine.", opts: opt3("follow", "followed", "will follow"), a: ["A"] },
       { n: 7, q: "If the museum ______ free, more tourists would visit it.", opts: opt3("is", "were", "will be"), a: ["B"] },
       { n: 8, q: "If he had left earlier, he ______ the meeting.", opts: opt3("wouldn’t miss", "won’t miss", "wouldn’t have missed"), a: ["C"] },
-      { n: 9, q: "If I ______ you, I wouldn’t buy that coat.", opts: opt3("was", "am", "were"), a: ["C"] },
+      { n: 9, q: "If I ______ you, I wouldn’t buy that coat.", opts: opt3("would be", "am", "were"), a: ["C"] },
       { n: 10, q: "Unless it ______ raining soon, the match will be cancelled.", opts: opt3("doesn’t stop", "stops", "won’t stop"), a: ["B"] }
     ] },
     { id: "i6-gram3", type: "text", title: "Put the verb in the correct form", intro: "Write the correct form of the verb in brackets. Write only the missing words.", items: [
       { n: 1, q: "If I ______ (see) him tomorrow, I will tell him.", accept: ["see"] },
       { n: 2, q: "If we ______ (have) more time, we would visit the old town.", accept: ["had"] },
-      { n: 3, q: "If the road ______ (be) quieter, the journey would have been faster.", accept: ["had been"] },
-      { n: 4, q: "She ______ (be) happy if you came to her party.", accept: ["would be"] },
+      { n: 3, q: "If the road ______ (be) quieter last night, the journey would have been faster.", accept: ["had been"] },
+      { n: 4, q: "She ______ (be) happy if you came to her party.", accept: ["would be", "'d be"] },
       { n: 5, q: "If you ______ (cool) water to 0 °C, it freezes.", accept: ["cool"] },
       { n: 6, q: "If I ______ (be) you, I would take the job.", accept: ["were", "was"] },
-      { n: 7, q: "We ______ (miss) the plane if we had left later.", accept: ["would have missed"] },
-      { n: 8, q: "If I have time this evening, I ______ (call) you.", accept: ["will call"] }
+      { n: 7, q: "We ______ (miss) the plane if we had left later.", accept: ["would have missed", "would've missed", "'d have missed"] },
+      { n: 8, q: "If I have time this evening, I ______ (call) you.", accept: ["will call", "'ll call"] }
     ] },
     { id: "i6-words1", type: "choice", title: "Words from Passages 6 and 7", intro: "Choose the word or phrase for each gap, A–J. There are two extra words.", opts: [
       { k: "A", t: "diversify" }, { k: "B", t: "drive up" }, { k: "C", t: "excessive" }, { k: "D", t: "give rise to" }, { k: "E", t: "go hand in hand" },
       { k: "F", t: "in terms of" }, { k: "G", t: "scrap" }, { k: "H", t: "sustainable" }, { k: "I", t: "vested interest" }, { k: "J", t: "be locked into" }], items: [
-      { n: 1, q: "Fast growth in car use can ______ serious pollution in cities.", a: ["D"] },
+      { n: 1, q: "Fast growth in car use can ______ serious health problems in cities.", a: ["D"] },
       { n: 2, q: "Many farmers decided to ______ and began to offer holidays on their farms as well.", a: ["A"] },
       { n: 3, q: "The company has a ______ in keeping oil cheap, because it earns money from it.", a: ["I"] },
       { n: 4, q: "The city decided to ______ its plan for a new motorway because of the cost.", a: ["G"] },
@@ -2581,7 +2581,7 @@
       { n: 5, q: "Electric cars are expensive. ______, more people are buying them.", opts: opt3("Even so", "For this reason", "In the same way"), a: ["A"] },
       { n: 6, q: "Public transport will attract passengers, ______ it is cheap and frequent.", opts: opt3("in other words", "provided that", "as a consequence"), a: ["B"] },
       { n: 7, q: "Many cities are greener now. ______, they have green roofs.", opts: opt3("For instance", "In contrast", "To sum up"), a: ["A"] },
-      { n: 8, q: "Cities need fewer cars. ______, people should walk, cycle or use public transport more.", opts: opt3("On top of that", "Despite this", "In other words"), a: ["C"] }
+      { n: 8, q: "Cities need fewer cars. ______, people should walk, cycle or use public transport more.", opts: opt3("In contrast", "Despite this", "In other words"), a: ["C"] }
     ] },
     { id: "i6-words3", type: "text", title: "Idioms", intro: "Type the missing word to complete the idiom.", items: [
       { n: 1, q: "I was lost for weeks, and then it suddenly ______.", accept: ["clicked"] },
@@ -2622,10 +2622,10 @@
       1: ["“I will tell” is the first conditional. Which form goes after if?", "First conditional: if + present simple (see)."],
       2: ["“Would visit”: second conditional. Use the past simple.", "Second conditional: if + past simple (had), would + verb."],
       3: ["“Would have been” is the third conditional. Use the past perfect.", "Third conditional: if + past perfect (had been), would have + past participle."],
-      4: ["“You came” is the past simple, so the other part needs “would” + verb.", "Second conditional: would + base verb (would be)."],
+      4: ["“You came” is the past simple. Which form of the main verb fits the second conditional?", "Second conditional: would + base verb (would be)."],
       5: ["A scientific fact: the present tense in both parts.", "Zero conditional: if + present simple (cool), present simple (freezes)."],
       6: ["Advice with “I would”: which form of be is used after if?", "if + were: “If I were you…” (was is also heard in speech, but were is the form for writing)."],
-      7: ["“Had left” is the past perfect: the third conditional needs would have + past participle.", "Third conditional: would have + past participle (would have missed)."],
+      7: ["“Had left” is the past perfect. What does the third conditional need in the other part?", "Third conditional: would have + past participle (would have missed)."],
       8: ["“If I have”: first conditional. Which future form comes in the other part?", "First conditional: if + present, will + verb (will call)."]
     },
     "i6-words1": {

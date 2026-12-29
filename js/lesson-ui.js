@@ -447,12 +447,17 @@
   }
   // Очки для вкладки Results: верные ответы в проверенных заданиях всех уроков (где две попытки — только с первой).
   A.ieltsPoints = function () {
-    var got = 0, max = 0, done = 0;
+    // Одно и то же задание в разных уроках (каникулярный i6 повторяет Reading прежних уроков) считается один раз: лучший результат.
+    var best = {};
     LS.forEach(function (l) { (l.steps || []).forEach(function (s, i) { s.blocks.forEach(function (b, k) {
       if (b.type !== "minitask") return;
-      var ms = miniScore(l, i, k, b); max += ms.max;
-      if (ms.checked) { got += s.tries ? ms.first || 0 : ms.got; done++; }
+      var ms = miniScore(l, i, k, b), g = ms.checked ? (s.tries ? ms.first || 0 : ms.got) : 0, o = best[b.task];
+      if (!o) o = best[b.task] = { got: 0, max: ms.max, done: 0 };
+      if (ms.max > o.max) o.max = ms.max;
+      if (ms.checked) { o.done = 1; if (g > o.got) o.got = g; }
     }); }); });
+    var got = 0, max = 0, done = 0;
+    Object.keys(best).forEach(function (t) { got += best[t].got; max += best[t].max; done += best[t].done; });
     return { got: got, max: max, done: done };
   };
   function miniItem(mi, num) { return mi.items.filter(function (x) { return x.n === num; })[0]; }
