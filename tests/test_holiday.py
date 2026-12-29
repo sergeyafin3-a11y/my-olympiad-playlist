@@ -39,7 +39,7 @@ class HolidayLesson(unittest.TestCase):
         self.assertIn("u06-book-and-tea", (ROOT / "media" / "CREDITS.txt").read_text(encoding="utf-8"))
         self.assertEqual([s["title"] for s in self.l["steps"]], [
             "Your two weeks", "The sound of the city", "Pen or keyboard?", "The language of the honeybee", "Wild in the city",
-            "The octopus", "Matching headings", "Matching information", "Grammar: conditionals", "Words"])
+            "The octopus", "Matching headings 1", "Matching headings 2", "Matching information", "Grammar: conditionals", "Words"])
 
     def test_every_section_is_at_home_with_two_tries(self):
         for s in self.l["steps"][1:]:
@@ -49,7 +49,7 @@ class HolidayLesson(unittest.TestCase):
         self.assertTrue(self.l["steps"][0].get("home"))
 
     def test_reading_comes_in_lesson_order_unchanged(self):
-        got = [b["task"] for i, k, b in self.blocks() if 1 <= i <= 7]
+        got = [b["task"] for i, k, b in self.blocks() if 1 <= i <= 8]
         self.assertEqual(got, READING)
         originals = {b["task"]: b for l in self.lessons if l["id"] in ("i2", "i3", "i4") for s in l["steps"] for b in s["blocks"] if b["type"] == "minitask"}
         for i, k, b in self.blocks():
@@ -99,8 +99,8 @@ class HolidayLesson(unittest.TestCase):
     def test_new_tasks_have_the_planned_size(self):
         sizes = {t: len(self.tasks[t]["items"]) for t in NEW}
         self.assertEqual(sizes, {"i6-gram1": 8, "i6-gram2": 10, "i6-gram3": 8, "i6-words1": 8, "i6-words2": 8, "i6-words3": 8})
-        self.assertEqual([b["task"] for i, k, b in self.blocks() if i == 8], NEW[:3])
-        self.assertEqual([b["task"] for i, k, b in self.blocks() if i == 9], NEW[3:])
+        self.assertEqual([b["task"] for i, k, b in self.blocks() if i == 9], NEW[:3])
+        self.assertEqual([b["task"] for i, k, b in self.blocks() if i == 10], NEW[3:])
 
     def test_answers_are_valid_and_spread_over_the_letters(self):
         for t in NEW:
@@ -146,7 +146,7 @@ class HolidayLesson(unittest.TestCase):
     def test_list_and_lesson_say_two_weeks_not_zero_minutes(self):
         d = ielts("i6", 0, expose="{list: window.App.routes.ielts(['ielts']), page: " + PAGE + "}")["exposed"]
         card = d["list"].split('href="#/ielts/i6"')[1].split("</a>")[0]
-        self.assertIn("10 steps · 2 weeks at home", card)
+        self.assertIn("11 steps · 2 weeks at home", card)
         self.assertNotIn("0 min", card)
         self.assertIn("u06-book-and-tea", card)
         self.assertIn("60 minutes each, plus holiday practice", d["list"])
@@ -157,13 +157,13 @@ class HolidayLesson(unittest.TestCase):
     def test_every_section_opens_in_english_without_errors(self):
         for i, s in enumerate(self.l["steps"]):
             html = ielts("i6", i, expose=PAGE)["exposed"]
-            self.assertIn("Section %d of 10" % (i + 1), html)
+            self.assertIn("Section %d of 11" % (i + 1), html)
             self.assertNotIn("undefined", html, s["title"])
             body = html.split('class="ls-head"')[1]
             self.assertNotRegex(body, "[А-Яа-яЁё]", s["title"])
 
     def test_two_tries_work_on_a_new_task(self):
-        i = 8
+        i = 9
         k = [j for j, b in enumerate(self.l["steps"][i]["blocks"]) if b.get("task") == "i6-gram2"][0]
         key = "i6:%d:%d" % (i, k)
         task = self.tasks["i6-gram2"]
@@ -203,6 +203,37 @@ class HolidayLesson(unittest.TestCase):
                     if b["type"] == "minitask":
                         unique[b["task"]] = len(b["items"])
         self.assertEqual(both["max"], sum(unique.values()))
+
+    # ---------- проверка «ученицей B1–B2» (агенты 29.12): объём и спорные места ----------
+    def test_no_section_is_too_long_for_a_holiday_day(self):
+        minutes = [s["minutes"] for s in self.l["steps"]]
+        self.assertLessEqual(max(minutes), 30)
+        self.assertTrue(170 <= sum(minutes) <= 230, sum(minutes))
+        self.assertIn("Sections 7–11", self.l["steps"][0]["blocks"][0]["items"][2])
+
+    def test_correct_english_is_not_marked_wrong(self):
+        acc = {it["n"]: it["accept"] for it in self.tasks["i6-gram3"]["items"]}
+        for n, a in ((4, "might be"), (4, "could be"), (7, "might have missed"), (7, "could have missed"),
+                     (8, "am going to call"), (8, "can call"), (8, "may call")):
+            self.assertIn(a, acc[n])
+        sent = dict((it["n"], it["accept"]) for it in self.tasks["i3-sent"]["items"])
+        self.assertIn("bridge", sent[17])
+        self.assertIn("wing", sent[18])
+
+    def test_weak_hints_were_rewritten(self):
+        rob = self.blocks()[8][2]["help"] if False else [b for i, k, b in self.blocks() if b["task"] == "i4-headhome"][0]["help"]
+        self.assertNotIn("Official clue words", " ".join(h + w for h, w in rob.values()))
+        self.assertIn("paster robot", rob["30"][1])
+        self.assertIn("ii", rob["30"][1])
+        self.assertIn("safety", rob["31"][1].lower())
+        h = dict((b["task"], b["help"]) for i, k, b in self.blocks())
+        self.assertIn("NG", h["i2-tfng"]["7"][1])
+        self.assertIn("not the same", h["i3-tfng1"]["11"][1])
+        self.assertIn("little space", h["i3-tfng2"]["22"][1])
+        self.assertIn("size", h["i3-tfng2"]["24"][1])
+        self.assertIn("distances", h["i4-info"]["14"][1])
+        self.assertIn("short sound", h["i6-words3"]["1"][0])
+        self.assertIn("in practice", h["i6-words2"]["8"][0])
 
 
 if __name__ == "__main__":
